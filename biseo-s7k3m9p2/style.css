@@ -508,12 +508,12 @@ a:hover { text-decoration: underline; }
 }
 .cd.urgent { border-color: #ffc7b0; background: #fff8f4; }
 .cd .dday {
-  flex: 0 0 auto; min-width: 44px; text-align: center;
+  flex: 0 0 auto; min-width: 48px; text-align: center;
   font-family: var(--pixel); font-size: 10px; line-height: 1.25;
   border-radius: 9px; padding: 5px 4px;
   background: var(--cream); color: #a9825a; border: 1px dashed #ecd6b4;
 }
-.cd .dday b { display: block; font-size: 12px; font-weight: 400; }
+.cd .dday b { display: block; font-size: 10.5px; font-weight: 400; letter-spacing: -.3px; white-space: nowrap; }
 .cd .dday.d0 { background: #ffe3da; color: #c4502f; border-color: #ffc7b0; }
 .cd .dday.d3 { background: #fff0d6; color: #a2701c; border-color: #ffe0ae; }
 .cd .dday.done { background: #eee9e0; color: #9c9284; border-color: #e2dacd; }
@@ -627,9 +627,17 @@ a:hover { text-decoration: underline; }
   .room img { max-height: 420px; object-fit: cover; }
 }
 
+@media (max-width: 430px) {
+  .tabs { gap: 3px; padding: 6px 5px 0; }
+  .tab { font-size: 9.5px; padding: 7px 6px 6px; letter-spacing: -.3px; }
+  .tab .em { margin-right: 1px; font-size: 11px; }
+  .mh-meta { font-size: 10.5px; gap: 5px; }
+  .chip { padding: 2px 7px; font-size: 10.5px; }
+}
+
 @media (max-width: 380px) {
   body { padding-left: 7px; padding-right: 7px; }
   .mh-title { font-size: 13.5px; }
-  .tab { font-size: 10px; padding: 8px 9px 7px; }
+  .tab { font-size: 9px; padding: 7px 5px 6px; }
   .card { padding: 10px; }
 }
