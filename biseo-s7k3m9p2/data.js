@@ -140,8 +140,8 @@ window.BISEO_DATA = {
   /* 체험단·서포터즈·설문 */
   chekhumdan: {
     summary: [
-      { label: "진행 중", value: "12건" },
-      { label: "이번 주 마감", value: "4건" },
+      { label: "마감 건", value: "8건" },
+      { label: "이번 주 마감", value: "6건" },
       { label: "기프티콘 설문", value: "123건" }
     ],
     items: [

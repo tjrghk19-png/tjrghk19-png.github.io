@@ -275,8 +275,19 @@
         '</div></div>';
     }).join("");
 
-    var summary = (k.summary || []).map(function (s) {
-      return '<span class="chip warm">' + s.label + ' <b>' + s.value + '</b></span>';
+    var summary = (k.summary || []).map(function (s, i) {
+      var v = s.value;
+      if (i === 0) {
+        var dated = items.filter(function (x) { return !!x.deadline; }).length;
+        v = dated + "건";
+      } else if (i === 1) {
+        var n = items.filter(function (x) {
+          var d = x.deadline ? daysUntil(x.deadline) : null;
+          return d !== null && d >= 0 && d <= 6;
+        }).length;
+        v = n + "건";
+      }
+      return '<span class="chip warm">' + s.label + ' <b>' + v + '</b></span>';
     }).join(" ");
 
     var pending = (k.pending || []).map(function (p) {
