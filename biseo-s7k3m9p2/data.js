@@ -254,8 +254,8 @@ window.BISEO_DATA = {
       ]
     },
     ingredients: {
-      count: "291종",
-      note: "매일 5종씩 업데이트 중 · 11-30 기준"
+      count: "296종",
+      note: "매일 5종씩 업데이트 중 · 12-01 기준"
     },
     links: [
       { label: "주원이 전용 이유식 노트", url: "https://tjrghk19-png.github.io/f71wi5zdo2w/", note: "PIN 1013 · 15일치 추천 메뉴·사진" },
