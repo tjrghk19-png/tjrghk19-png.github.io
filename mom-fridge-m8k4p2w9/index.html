@@ -916,10 +916,10 @@ function renderFridge(){
   var low = S.items.filter(function(i){ return i.status === "부족"; }).length;
   var cold = S.items.filter(function(i){ return i.loc.indexOf("냉동실") === 0; }).length;
   $("fridgeBadges").innerHTML =
-    '<span class="peach">냉장 재료 ' + (S.items.length - cold) + '</span>' +
-    '<span class="red">빨리 먹기 ' + fast + '</span>' +
-    '<span class="amber">부족 ' + low + '</span>' +
-    '<span>냉동 ' + cold + '</span>';
+    '<span class="pill peach">냉장 재료 ' + (S.items.length - cold) + '</span>' +
+    '<span class="pill red">빨리 먹기 ' + fast + '</span>' +
+    '<span class="pill amber">부족 ' + low + '</span>' +
+    '<span class="pill blue">냉동 ' + cold + '</span>';
 
   $("fridgeFilters").innerHTML = FILTERS.map(function(f){
     return '<button type="button" class="' + (fFilter === f ? "on" : "") + '" data-act="ffilter" data-f="' + f + '">' + f + '</button>';
