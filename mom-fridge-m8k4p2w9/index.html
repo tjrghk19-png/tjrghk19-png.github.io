@@ -1103,6 +1103,10 @@ function renderFridge(){
     '<span class="pill blue">냉동 ' + cold + '</span>';
 
   var cats = catsInUse();
+  /* 고른 종류의 마지막 재료를 다 먹어서 칩이 사라졌으면 전체로 돌아가요 */
+  var okCat = (fFilter === "전체" || fFilter === "빨리 먹기");
+  for(var ci = 0; ci < cats.length; ci++) if(cats[ci].key === fFilter) okCat = true;
+  if(!okCat) fFilter = "전체";
   $("fridgeFilters").innerHTML =
     '<button type="button" class="' + (fFilter === "전체" ? "on" : "") + '" data-act="ffilter" data-f="전체">전체</button>' +
     '<button type="button" class="' + (fFilter === "빨리 먹기" ? "on" : "") + '" data-act="ffilter" data-f="빨리 먹기">🔥 빨리 먹기</button>' +
@@ -1404,6 +1408,10 @@ $("itemForm").addEventListener("submit", function(e){
       qty: $("fQty").value.trim(), exp: $("fExp").value, memo: $("fMemo").value.trim(), warn: false
     });
     toast("냉장고에 넣어 뒀어요");
+    /* 새로 넣은 재료가 보이도록 그 종류를 펼쳐서 보여 줘요 */
+    fFilter = "전체";
+    fLoc = "전체 칸";
+    openCats[cat] = true;
   }
   save();
   resetForm();
