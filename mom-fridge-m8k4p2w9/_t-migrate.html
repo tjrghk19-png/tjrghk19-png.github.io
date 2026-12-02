@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<title>migrate test</title></head>
+<body>
+<p id="out">setting…</p>
+<script>
+/* 예전(v1) 저장값을 심어 두고 앱으로 넘어간다. 검증 끝나면 이 파일은 지운다. */
+var v1 = {
+  v: 1,
+  items: [
+    { id:"iA", name:"달걀", emoji:"🥚", loc:"냉장실 위칸", status:"신선", qty:"한 케이스", exp:"", memo:"어머님이 고친 메모" },
+    { id:"iB", name:"매생이", emoji:"🍃", loc:"냉동실", status:"빨리", qty:"소분 팩", exp:"2026-02-08", expCheck:true, warn:true, memo:"통에 적힌 소비기한이 2026-02-08이에요" },
+    { id:"iC", name:"우유", emoji:"🍽", loc:"냉장실 위칸", status:"신선", qty:"1팩", exp:"", memo:"직접 넣은 것" }
+  ],
+  shop: [{ id:"s1", name:"두부", done:false }]
+};
+try{
+  localStorage.setItem("mom_fridge_v1", JSON.stringify(v1));
+  document.getElementById("out").textContent = "v1 심음 · 앱으로 이동";
+  location.replace("index.html?_mig=1");
+}catch(e){
+  document.getElementById("out").textContent = "실패: " + e;
+}
+</script>
+</body></html>
