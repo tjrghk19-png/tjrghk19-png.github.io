@@ -214,6 +214,8 @@ details.card[open] .rsum .arrow{transform:rotate(90deg);color:var(--peach-deep)}
 
     <div class="card menu-card" id="menuCard"></div>
 
+    <div id="warnCard"></div>
+
     <div class="card" id="fastCard"></div>
 
     <div class="card" style="background:#FFFDFB">
@@ -366,9 +368,10 @@ function daysTo(exp){
   if(isNaN(a.getTime())) return null;
   return Math.round((a - b) / 86400000);
 }
-function ddayHTML(exp){
+function ddayHTML(exp, soft){
   var n = daysTo(exp);
   if(n === null) return "";
+  if(soft && n < -30) return '<span class="dday soon">표기 ' + esc(exp.slice(5)) + ' · 확인</span>';
   if(n < 0) return '<span class="dday">기한 ' + Math.abs(n) + '일 지남</span>';
   if(n === 0) return '<span class="dday">오늘까지</span>';
   if(n <= 3) return '<span class="dday soon">D-' + n + '</span>';
@@ -416,7 +419,7 @@ var SEED = [
   {name:"소분 대파", emoji:"🌿", loc:"냉동실", status:"신선", qty:"소분 팩", memo:""},
   {name:"문어", emoji:"🐙", loc:"냉동실", status:"신선", qty:"", memo:""},
   {name:"풀무원 한식잡채", emoji:"🍜", loc:"냉동실", status:"신선", qty:"1봉", memo:""},
-  {name:"매생이", emoji:"🍃", loc:"냉동실", status:"신선", qty:"소분 팩", exp:"2026-02-08", memo:"소분 팩 · 소비기한 2026-02-08 표기"},
+  {name:"매생이", emoji:"🍃", loc:"냉동실", status:"신선", qty:"소분 팩", exp:"2026-02-08", expCheck:true, warn:true, memo:"소분 팩 · 통에 적힌 소비기한이 2026-02-08이에요. 냄새·색을 꼭 확인해 주세요"},
   {name:"나또 (검정약콩 흑마늘)", emoji:"🫘", loc:"냉동실", status:"신선", qty:"1팩", memo:"풀무원 살아있는 실의힘 국산 검정약콩 흑마늘 나또"},
   {name:"들깨가루", emoji:"🥣", loc:"냉동실", status:"신선", qty:"통 1개", warn:true, memo:"곰곰 백명란젓갈 통에 담아 두셨어요 · 통에 2024-07-11이 적혀 있어 상태를 확인해 주세요"},
   {name:"건새우", emoji:"🦐", loc:"냉동실", status:"신선", qty:"파란 지퍼백", memo:""},
@@ -727,7 +730,7 @@ function makeSeed(){
     v: 1,
     items: SEED.map(function(x){
       return { id: uid(), name: x.name, emoji: x.emoji, loc: x.loc, status: x.status,
-               qty: x.qty || "", exp: x.exp || "", memo: x.memo || "", warn: !!x.warn };
+               qty: x.qty || "", exp: x.exp || "", memo: x.memo || "", warn: !!x.warn, expCheck: !!x.expCheck };
     }),
     shop: []
   };
@@ -850,6 +853,19 @@ function renderToday(){
     '<div class="note mint">💡 ' + esc(r.tip) + '</div>' +
     '<div class="actions"><button type="button" class="btn" data-act="shake">🎲 다른 메뉴 추천받기</button></div>';
 
+  var warnings = S.items.filter(function(i){ return i.warn; });
+  $("warnCard").innerHTML = warnings.length
+    ? '<div class="card" style="border-color:#F8CDBF;background:#FFFBF9">' +
+        '<h2 class="card-title" style="color:#B0503F">확인해 주실 것이 있어요</h2>' +
+        warnings.map(function(w){
+          return '<div style="padding:9px 0;border-top:1px solid #FBEDE8">' +
+            '<p style="font-size:15px;font-weight:800">' + esc(w.name) + ' <span class="pill red">확인 필요</span></p>' +
+            '<p class="item-memo" style="margin-top:2px">' + esc(w.loc) + (w.memo ? ' · ' + esc(w.memo) : '') + '</p>' +
+          '</div>';
+        }).join("") +
+      '</div>'
+    : "";
+
   var fi = fastItems();
   if(!fi.length){
     $("fastCard").innerHTML = '<h2 class="card-title">먼저 먹을 재료</h2>' +
@@ -864,7 +880,7 @@ function renderToday(){
             '<div style="flex:1;min-width:0">' +
               '<p class="item-name" style="font-size:15.5px">' + esc(it.name) +
                 (it.warn ? ' <span class="pill red">확인 필요</span>' : '') + '</p>' +
-              '<p class="item-meta">' + esc(it.loc) + (it.qty ? " · " + esc(it.qty) : "") + ddayHTML(it.exp) + '</p>' +
+              '<p class="item-meta">' + esc(it.loc) + (it.qty ? " · " + esc(it.qty) : "") + ' ' + ddayHTML(it.exp, it.expCheck) + '</p>' +
               (it.memo ? '<p class="item-memo">' + esc(it.memo) + '</p>' : '') +
             '</div>' +
           '</div>' +
@@ -925,7 +941,7 @@ function renderFridge(){
           '<p class="item-name">' + esc(it.name) +
             (it.warn ? ' <span class="pill red">확인 필요</span>' : '') +
             (it.status === "부족" ? ' <span class="pill amber">부족</span>' : '') + '</p>' +
-          '<p class="item-meta">' + esc(it.loc) + (it.qty ? " · " + esc(it.qty) : "") + ddayHTML(it.exp) + '</p>' +
+          '<p class="item-meta">' + esc(it.loc) + (it.qty ? " · " + esc(it.qty) : "") + ' ' + ddayHTML(it.exp, it.expCheck) + '</p>' +
           (it.memo ? '<p class="item-memo">' + esc(it.memo) + '</p>' : '') +
         '</div>' +
       '</div>' +
@@ -1082,7 +1098,7 @@ document.addEventListener("click", function(e){
       var st = btn.getAttribute("data-st");
       it.status = st;
       save(); renderAll();
-      toast(it.name + " · " + (st === "빨리" ? "빨리 먹기" : st === "부족" ? "거의 없음" : "신선") + "으로 바꿨어요");
+      toast(it.name + " · " + (st === "빨리" ? "빨리 먹기로" : st === "부족" ? "거의 없음으로" : "신선으로") + " 바꿨어요");
       return;
     }
     if(act === "done"){
