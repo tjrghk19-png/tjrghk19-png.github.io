@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFF8F2">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="엄마 냉장고">
+<meta name="application-name" content="엄마 냉장고 노트">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>엄마 냉장고 노트</title>
+<style>
+:root{
+  --cream:#FFF8F2; --cream2:#FDF0E6; --card:#FFFFFF;
+  --peach:#F6AE95; --peach-deep:#E58A6C; --peach-soft:#FDEDE6;
+  --mint:#8FCFBB; --mint-soft:#EAF7F2;
+  --butter:#FFE7B5; --butter-soft:#FFF7E3;
+  --blue:#7FA6D6; --blue-soft:#EEF4FC;
+  --text:#4A3F38; --muted:#93857A; --line:#F2E5DA;
+  --red:#DB6B58; --red-soft:#FDEDEA; --amber:#C98A32; --amber-soft:#FFF5E4;
+  --green:#4C9678; --green-soft:#EAF6F0;
+  --shadow:0 6px 20px rgba(198,152,124,.13);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif;
+  background:linear-gradient(180deg,#FFF8F2 0%,#FDF1E8 40%,#FFF9F4 100%);
+  background-attachment:fixed;
+  color:var(--text); line-height:1.62; font-size:16.5px;
+  padding-bottom:calc(86px + env(safe-area-inset-bottom)); min-height:100vh;
+  -webkit-text-size-adjust:100%;
+}
+h1,h2,h3,h4,p,ul,ol{margin:0}
+ul,ol{padding-left:20px}
+small,.small{font-size:13px}
+.muted{color:var(--muted)}
+[hidden]{display:none!important}
+button{font-family:inherit;font-size:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,select,textarea{font-family:inherit;font-size:16.5px;color:var(--text)}
+
+/* ── top bar ── */
+.topbar{position:sticky;top:0;z-index:30;background:rgba(255,248,242,.93);backdrop-filter:blur(10px);border-bottom:1px solid rgba(242,229,218,.8);padding-top:env(safe-area-inset-top)}
+.topbar-inner{max-width:640px;margin:0 auto;padding:12px 18px 11px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.topbar-date{font-size:13px;color:var(--muted);letter-spacing:.2px}
+.topbar-title{font-size:19px;font-weight:800;letter-spacing:-.4px}
+.icon-btn{width:42px;height:42px;border-radius:50%;background:#fff;box-shadow:var(--shadow);font-size:17px;display:flex;align-items:center;justify-content:center}
+.icon-btn:active{transform:scale(.94)}
+
+main{max-width:640px;margin:0 auto;padding:16px 16px 26px}
+.tab{animation:fade .22s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow);margin-bottom:14px}
+.card-title{font-size:17.5px;font-weight:800;letter-spacing:-.3px;margin-bottom:4px}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.card-head h2{font-size:17.5px;font-weight:800;letter-spacing:-.3px}
+.section-sub{font-size:13px;color:var(--muted);margin-bottom:12px}
+
+/* ── hero ── */
+.hero{background:linear-gradient(140deg,#FFE6D8 0%,#FFF3E9 55%,#F5FBF7 100%);border:1px solid #FBE3D5;border-radius:24px;padding:20px;box-shadow:var(--shadow);margin-bottom:14px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.45);right:-45px;top:-55px}
+.hero-kicker{font-size:13px;color:#A98E7C;font-weight:600}
+.hero h1{font-size:25px;font-weight:800;letter-spacing:-.6px;margin-top:3px;line-height:1.35}
+.hero h1 em{font-style:normal;color:var(--peach-deep)}
+.hero-sub{font-size:13.5px;color:#8E7A6C;margin-top:6px;position:relative}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px;position:relative}
+.hero-stats div{background:rgba(255,255,255,.75);border-radius:14px;padding:10px 6px;text-align:center}
+.hero-stats b{display:block;font-size:19px;font-weight:800;letter-spacing:-.3px}
+.hero-stats span{display:block;font-size:11.5px;color:var(--muted);margin-top:1px;line-height:1.3}
+
+/* ── pills / chips ── */
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;letter-spacing:-.1px;vertical-align:middle}
+.pill.peach{background:var(--peach-soft);color:#B96A4D}
+.pill.mint{background:var(--mint-soft);color:#3F8269}
+.pill.butter{background:var(--butter-soft);color:#9A7523}
+.pill.blue{background:var(--blue-soft);color:#4A76B0}
+.pill.red{background:var(--red-soft);color:var(--red)}
+.pill.amber{background:var(--amber-soft);color:var(--amber)}
+.pill.green{background:var(--green-soft);color:var(--green)}
+.pill.gray{background:#F5F0EC;color:#8D8076}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
+.chips button{font-size:13.5px;font-weight:700;padding:9px 14px;border-radius:999px;background:#FBF5F0;color:#87776C;border:1px solid #F2E5DA;min-height:40px}
+.chips button.on{background:var(--peach-deep);color:#fff;border-color:var(--peach-deep);box-shadow:0 4px 10px rgba(229,138,108,.28)}
+
+/* ── menu card ── */
+.menu-card{scroll-margin-top:70px}
+.menu-title{font-size:23px;font-weight:800;letter-spacing:-.5px;margin:8px 0 3px;line-height:1.32}
+.menu-sub{font-size:13.5px;color:var(--muted);line-height:1.55}
+.menu-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.fridge-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0 2px}
+.fridge-tag{font-size:12px;font-weight:800;color:#4A76B0}
+.fridge-chip{font-size:12px;font-weight:700;padding:4px 9px;border-radius:8px;background:var(--blue-soft);color:#4A76B0}
+.plan-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:16px}
+.plan-head b{font-size:13px;font-weight:800;color:#A98E7C}
+.step-ol{font-size:15px;line-height:1.75;padding-left:22px;margin-top:8px}
+.step-ol li{margin-bottom:9px}
+.note{background:var(--butter-soft);border-radius:12px;padding:11px 13px;font-size:13.5px;color:#8A6B22;margin-top:12px;line-height:1.55}
+.note.mint{background:var(--mint-soft);color:#3C7C65}
+.note.red{background:var(--red-soft);color:#B0503F}
+.btn{flex:1;min-height:52px;padding:13px 16px;border-radius:15px;background:linear-gradient(135deg,#F2A184,#E58A6C);color:#fff;font-weight:800;font-size:16px;box-shadow:0 8px 18px rgba(229,138,108,.28);transition:transform .1s}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:#FBF5F0;color:#87776C;box-shadow:none;border:1px solid #F2E5DA}
+.btn.small{flex:0 0 auto;min-height:44px;padding:10px 14px;font-size:14px}
+.btn.danger{background:linear-gradient(135deg,#E88474,#D4614C);box-shadow:0 8px 18px rgba(212,97,76,.22)}
+.actions{display:flex;gap:8px;margin-top:12px}
+
+/* ── lists ── */
+.item{display:flex;flex-direction:column;padding:15px 0;border-top:1px solid #F7EEE7}
+.item:first-child{border-top:0}
+.item-top{display:flex;gap:11px;align-items:flex-start}
+.item-emoji{width:44px;height:44px;flex:0 0 auto;border-radius:14px;background:#FFF7F1;display:flex;align-items:center;justify-content:center;font-size:23px;line-height:1}
+.item-name{font-size:16.5px;font-weight:800;letter-spacing:-.2px;line-height:1.35}
+.item-meta{font-size:13px;color:var(--muted);margin-top:3px;line-height:1.45}
+.item-memo{font-size:13px;color:#7D6E63;margin-top:4px;line-height:1.5;white-space:pre-wrap}
+.item-actions{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-top:11px}
+.st{font-size:13px;font-weight:700;padding:8px 12px;border-radius:11px;background:#F8F3EE;color:#8D8076;border:1.5px solid transparent;min-height:40px}
+.st:active{transform:scale(.97)}
+.st.on.fresh{background:var(--mint-soft);color:#3F8269;border-color:#CBEBDF}
+.st.on.fast{background:var(--red-soft);color:var(--red);border-color:#F8CDBF}
+.st.on.low{background:var(--butter-soft);color:#9A7523;border-color:#F3E1B7}
+.mini-btn{font-size:13px;font-weight:700;padding:8px 12px;border-radius:11px;background:#FBF3EC;color:#8B7466;min-height:40px}
+.mini-btn:active{transform:scale(.97)}
+.mini-btn.warn{background:var(--red-soft);color:var(--red)}
+.mini-btn.mint{background:var(--mint-soft);color:#3F8269}
+.dday{font-size:12px;font-weight:800;padding:2px 8px;border-radius:8px;background:var(--red-soft);color:var(--red);margin-left:4px;white-space:nowrap}
+.dday.soon{background:var(--amber-soft);color:var(--amber)}
+.dday.ok{background:#F1F6F3;color:#6E8C80}
+.empty{padding:24px 10px;text-align:center;color:var(--muted);font-size:14px;line-height:1.65}
+.empty span{display:block;font-size:26px;margin-bottom:6px;opacity:.6}
+
+/* ── forms ── */
+.form{margin-top:8px}
+.form-title{font-size:15px;font-weight:800;color:#8B7466;margin-bottom:10px}
+.field{display:block;margin-bottom:11px}
+.field>span{display:block;font-size:13px;font-weight:700;color:#8B7A6E;margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;padding:13px 13px;border-radius:14px;border:1.5px solid var(--line);background:#FFFDFB;outline:none;transition:border-color .15s;min-height:48px}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--peach)}
+.field textarea{resize:vertical}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+details.card>summary{list-style:none;cursor:pointer;font-size:16.5px;font-weight:800;letter-spacing:-.3px;display:flex;align-items:center;justify-content:space-between;min-height:32px}
+details.card>summary::-webkit-details-marker{display:none}
+details.card>summary::after{content:"＋";font-size:18px;color:var(--peach-deep);font-weight:700}
+details.card[open]>summary::after{content:"－"}
+details.card[open]>summary{margin-bottom:12px}
+
+/* ── recipe ── */
+.match{font-size:12.5px;font-weight:800;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.match.full{background:var(--green-soft);color:var(--green)}
+.match.part{background:#F5F0EC;color:#8D8076}
+.rsum{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.rsum .rn{font-size:16.5px;font-weight:800;letter-spacing:-.3px;padding-right:6px;line-height:1.35}
+.rsum-r{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+details.card>summary.rsum::after{content:none}
+.rsum .arrow{font-size:15px;color:#C7B5A8;transition:transform .2s}
+details.card[open] .rsum .arrow{transform:rotate(90deg);color:var(--peach-deep)}
+.r-intro{font-size:13.5px;color:#7D6E63;line-height:1.6;margin-bottom:10px}
+.ing{display:inline-flex;align-items:center;gap:3px;font-size:13px;font-weight:700;padding:6px 11px;border-radius:999px;margin:4px 4px 0 0}
+.ing.have{background:var(--green-soft);color:var(--green);border:1px solid #CFE9DD}
+.ing.miss{background:#F6F2EE;color:#A99C92;border:1px solid #EFE6DE}
+.legend{font-size:12.5px;color:var(--muted);margin-top:8px}
+
+/* ── shopping ── */
+.shop-item{display:flex;align-items:center;gap:11px;padding:12px 0;border-top:1px solid #F7EEE7}
+.shop-item:first-child{border-top:0}
+.shop-check{width:30px;height:30px;flex:0 0 auto;border-radius:10px;border:2px solid #EBD9CB;background:#FFFDFB;display:flex;align-items:center;justify-content:center;font-size:16px;color:transparent}
+.shop-item.done .shop-check{background:var(--mint);border-color:var(--mint);color:#fff}
+.shop-name{flex:1;font-size:16px;font-weight:700;line-height:1.4}
+.shop-item.done .shop-name{color:#B3A69C;text-decoration:line-through}
+.shop-del{font-size:15px;color:#C3B3A8;padding:8px 10px;min-height:40px}
+
+/* ── tab bar ── */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,251,247,.97);backdrop-filter:blur(12px);border-top:1px solid #F2E5DA;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+.tabbar-inner{max-width:640px;margin:0 auto;display:flex}
+.tabbar button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px 6px;font-size:12.5px;color:#A2938A;font-weight:700;border-radius:12px;min-height:56px}
+.tabbar button i{font-style:normal;font-size:22px;line-height:1.1;filter:grayscale(.35);opacity:.85}
+.tabbar button.on{color:var(--peach-deep);background:#FDF0E8}
+.tabbar button.on i{filter:none;opacity:1}
+
+/* ── toast ── */
+.toast{position:fixed;left:50%;bottom:calc(100px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(10px);background:rgba(74,63,56,.94);color:#fff;font-size:14px;padding:11px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:.24s;z-index:80;max-width:86vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.foot{text-align:center;font-size:12px;color:#B4A69B;padding:6px 10px 2px;line-height:1.6}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div>
+      <p class="topbar-date" id="topDate"></p>
+      <h1 class="topbar-title">엄마 냉장고 노트</h1>
+    </div>
+    <button class="icon-btn" id="goToday" title="오늘 메뉴" aria-label="오늘 메뉴">🍚</button>
+  </div>
+</header>
+
+<main>
+  <!-- 오늘 -->
+  <section class="tab" id="tab-today">
+    <div class="hero">
+      <p class="hero-kicker">오늘도 냉장고부터</p>
+      <h1>엄마의 <em>냉장고</em> 노트</h1>
+      <p class="hero-sub">냉장고에 있는 재료로 오늘 뭐 해 먹을지 알려 드려요.</p>
+      <div class="hero-stats" id="heroStats"></div>
+    </div>
+
+    <div class="card menu-card" id="menuCard"></div>
+
+    <div class="card" id="fastCard"></div>
+
+    <div class="card" style="background:#FFFDFB">
+      <h2 class="card-title">이렇게 쓰시면 돼요</h2>
+      <ol style="font-size:14.5px;line-height:1.75;margin-top:6px;color:#6E6055">
+        <li>재료를 다 드시면 <b>냉장고</b>에서 <b>다 먹었어요</b>를 눌러 주세요.</li>
+        <li>새로 산 것은 <b>+ 재료 추가</b>로 넣으시면 돼요.</li>
+        <li>레시피를 누르면 <b>있는 재료</b>와 <b>없는 재료</b>를 초록·회색으로 보여 드려요.</li>
+      </ol>
+    </div>
+    <p class="foot">석화가 만들어 드린 냉장고 수첩 · 재료는 이 폰에만 저장돼요</p>
+  </section>
+
+  <!-- 냉장고 -->
+  <section class="tab" id="tab-fridge" hidden>
+    <div class="card">
+      <div class="card-head">
+        <h2>냉장고 재료</h2>
+        <span class="pill gray" id="fridgeCount"></span>
+      </div>
+      <p class="section-sub">칸을 눌러서 골라 보세요. <b>빨리 먹기</b>는 먼저 드실 재료예요.</p>
+      <div class="badge-row" id="fridgeBadges" style="display:flex;flex-wrap:wrap;gap:7px;margin:0 0 12px"></div>
+      <div class="chips" id="fridgeFilters"></div>
+      <div id="fridgeList"></div>
+    </div>
+
+    <details class="card" id="itemFormBox">
+      <summary>+ 재료 추가하기</summary>
+      <form class="form" id="itemForm" autocomplete="off" novalidate>
+        <input type="hidden" id="editId">
+        <p class="form-title" id="itemFormTitle">새 재료 넣기</p>
+        <label class="field"><span>재료 이름</span>
+          <input id="fName" placeholder="예: 두부, 우유, 애호박" autocomplete="off">
+        </label>
+        <div class="row2">
+          <label class="field"><span>보관칸</span>
+            <select id="fLoc">
+              <option>냉장실 위칸</option>
+              <option>냉장실 중간칸</option>
+              <option>냉장실 아래칸</option>
+              <option>냉장실</option>
+              <option selected>신선야채실</option>
+              <option>문칸(왼쪽)</option>
+              <option>문칸(오른쪽)</option>
+              <option>냉동실</option>
+              <option>실온</option>
+            </select>
+          </label>
+          <label class="field"><span>상태</span>
+            <select id="fStatus">
+              <option selected>신선</option>
+              <option>빨리</option>
+              <option>부족</option>
+            </select>
+          </label>
+        </div>
+        <div class="row2">
+          <label class="field"><span>수량 (선택)</span>
+            <input id="fQty" placeholder="예: 2개, 1팩" autocomplete="off">
+          </label>
+          <label class="field"><span>소비기한 (선택)</span>
+            <input type="date" id="fExp">
+          </label>
+        </div>
+        <label class="field"><span>메모 (선택)</span>
+          <textarea id="fMemo" rows="2" placeholder="예: 김치찌개에 쓰기, 12/5까지"></textarea>
+        </label>
+        <div class="actions">
+          <button type="submit" class="btn">저장</button>
+          <button type="button" class="btn ghost" id="itemCancel" hidden>취소</button>
+        </div>
+      </form>
+    </details>
+
+    <div class="card" style="background:#FFFDFB">
+      <p style="font-size:14px;color:#6E6055;line-height:1.65">📷 <b>냉장고 사진을 보내주시면</b> 제가 보고 재료 목록을 대신 채워 드려요. 석화에게 사진만 보내 주세요.</p>
+    </div>
+
+    <details class="card">
+      <summary>처음 재료로 되돌리기</summary>
+      <p class="small muted" style="margin-bottom:10px">냉장고 칸과 메모를 처음 상태로 돌려요. 직접 넣으신 재료는 사라져요.</p>
+      <button type="button" class="btn danger" data-act="reset">처음 재료로 되돌리기</button>
+    </details>
+  </section>
+
+  <!-- 레시피 -->
+  <section class="tab" id="tab-recipes" hidden>
+    <div class="card" style="padding-bottom:8px">
+      <h2 class="card-title">집밥 레시피</h2>
+      <p class="section-sub">초록은 <b>지금 있는 재료</b>, 회색은 <b>없는 재료</b>예요.</p>
+      <div class="chips" id="recipeFilters"></div>
+    </div>
+    <div id="recipeList"></div>
+  </section>
+
+  <!-- 장보기 -->
+  <section class="tab" id="tab-shop" hidden>
+    <div class="card">
+      <h2 class="card-title">장보기 목록</h2>
+      <p class="section-sub">떨어지거나 부족한 것을 적어 두고, 사 오면 체크해 주세요.</p>
+      <form id="shopForm" autocomplete="off" novalidate style="display:flex;gap:8px;margin-bottom:6px">
+        <input id="shopName" placeholder="예: 우유, 두부" autocomplete="off"
+          style="flex:1;padding:13px;border-radius:14px;border:1.5px solid var(--line);background:#FFFDFB;outline:none;min-height:50px">
+        <button type="submit" class="btn small" style="flex:0 0 auto;padding:12px 18px">추가</button>
+      </form>
+      <div id="shopList"></div>
+      <div class="actions">
+        <button type="button" class="btn ghost" data-act="shopclear">체크한 것 지우기</button>
+      </div>
+    </div>
+    <div class="card" style="background:#FFFDFB">
+      <p style="font-size:14px;color:#6E6055;line-height:1.65">재료가 <b>부족</b>으로 바뀌면 여기에 바로 적어 두시면 좋아요. 장 볼 때 편해요.</p>
+    </div>
+  </section>
+</main>
+
+<nav class="tabbar">
+  <div class="tabbar-inner">
+    <button type="button" data-tab="today" class="on"><i>🏠</i>오늘</button>
+    <button type="button" data-tab="fridge"><i>🧊</i>냉장고</button>
+    <button type="button" data-tab="recipes"><i>🍲</i>레시피</button>
+    <button type="button" data-tab="shop"><i>🛒</i>장보기</button>
+  </div>
+</nav>
+
+<div class="toast" id="toast" role="status"></div>
+<noscript>이 노트를 보려면 브라우저의 자바스크립트를 켜 주세요.</noscript>
+
+<script>
+"use strict";
+(function(){
+/* ══════════════════════ 기본 ══════════════════════ */
+var KEY = "mom_fridge_v1";
+var $ = function(id){ return document.getElementById(id); };
+
+function esc(s){
+  return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];
+  });
+}
+function uid(){ return "i" + Date.now().toString(36) + Math.random().toString(36).slice(2,6); }
+function todayStr(){
+  var d = new Date();
+  return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+}
+function daysTo(exp){
+  if(!exp) return null;
+  var a = new Date(exp + "T00:00:00");
+  var b = new Date(todayStr() + "T00:00:00");
+  if(isNaN(a.getTime())) return null;
+  return Math.round((a - b) / 86400000);
+}
+function ddayHTML(exp){
+  var n = daysTo(exp);
+  if(n === null) return "";
+  if(n < 0) return '<span class="dday">기한 ' + Math.abs(n) + '일 지남</span>';
+  if(n === 0) return '<span class="dday">오늘까지</span>';
+  if(n <= 3) return '<span class="dday soon">D-' + n + '</span>';
+  return '<span class="dday ok">D-' + n + '</span>';
+}
+
+/* ══════════════════════ 처음 재료 (사진에서 확인한 것) ══════════════════════ */
+var SEED = [
+  /* 냉장실 위칸 */
+  {name:"달걀", emoji:"🥚", loc:"냉장실 위칸", status:"신선", qty:"한 케이스", memo:"소형 계란 케이스에 담겨 있어요"},
+  {name:"떠먹는 요거트", emoji:"🥛", loc:"냉장실 위칸", status:"신선", qty:"여러 컵", memo:""},
+  {name:"당근", emoji:"🥕", loc:"냉장실 위칸", status:"신선", qty:"여러 개", memo:""},
+  {name:"배", emoji:"🍐", loc:"냉장실 위칸", status:"신선", qty:"2개", memo:""},
+  /* 냉장실 중간칸 */
+  {name:"딸기", emoji:"🍓", loc:"냉장실 중간칸", status:"빨리", qty:"1팩", memo:"먼저 드세요"},
+  {name:"끓여둔 국·찌개", emoji:"🍲", loc:"냉장실 중간칸", status:"신선", qty:"냄비 1개", memo:"냄비째 넣어 둔 국·찌개"},
+  /* 냉장실 아래칸 */
+  {name:"풀무원 한끼 연두부", emoji:"🍥", loc:"냉장실 아래칸", status:"빨리", qty:"1개", memo:"먼저 드세요"},
+  {name:"양상추", emoji:"🥬", loc:"냉장실 아래칸", status:"빨리", qty:"1통", memo:"먼저 드세요"},
+  {name:"김치", emoji:"🫙", loc:"냉장실 아래칸", status:"신선", qty:"김치통", memo:""},
+  {name:"반찬통 반찬", emoji:"🍱", loc:"냉장실 아래칸", status:"신선", qty:"여러 통", memo:""},
+  /* 냉장실 */
+  {name:"참송이 버섯", emoji:"🍄", loc:"냉장실", status:"빨리", qty:"250g", exp:"2026-12-03", memo:"유통기한이 12/3로 적혀 있었어요"},
+  /* 신선야채실 */
+  {name:"파프리카", emoji:"🫑", loc:"신선야채실", status:"신선", qty:"빨강·노랑", memo:""},
+  {name:"사과", emoji:"🍎", loc:"신선야채실", status:"신선", qty:"여러 개", memo:""},
+  {name:"브로콜리", emoji:"🥦", loc:"신선야채실", status:"신선", qty:"1송이", memo:""},
+  {name:"콜라비", emoji:"🥬", loc:"신선야채실", status:"신선", qty:"1개", memo:""},
+  {name:"콩나물", emoji:"🌱", loc:"신선야채실", status:"신선", qty:"", memo:""},
+  {name:"무", emoji:"🧅", loc:"신선야채실", status:"신선", qty:"", memo:""},
+  /* 문칸 */
+  {name:"통째로 갈아만든 토마토즙", emoji:"🧃", loc:"문칸(오른쪽)", status:"신선", qty:"4팩", memo:""},
+  {name:"감말랭이", emoji:"🍂", loc:"문칸(오른쪽)", status:"신선", qty:"1봉", memo:"지퍼백에 한 봉"},
+  {name:"초고추장", emoji:"🌶️", loc:"문칸(오른쪽)", status:"신선", qty:"1병", memo:""},
+  {name:"식초", emoji:"🧴", loc:"문칸(오른쪽)", status:"신선", qty:"1병", memo:""},
+  {name:"간장·소스류", emoji:"🍶", loc:"문칸(오른쪽)", status:"신선", qty:"여러 병", memo:""},
+  {name:"새우젓", emoji:"🦐", loc:"문칸(왼쪽)", status:"신선", qty:"1통", memo:"원통에 담겨 있어요"},
+  {name:"기네스 0.0 논알코올", emoji:"🍺", loc:"문칸(왼쪽)", status:"신선", qty:"1캔", memo:""},
+  /* 냉동실 */
+  {name:"수협 은갈치", emoji:"🐟", loc:"냉동실", status:"신선", qty:"2팩", memo:""},
+  {name:"조기·굴비", emoji:"🐠", loc:"냉동실", status:"신선", qty:"", memo:""},
+  {name:"냉동 고기", emoji:"🥩", loc:"냉동실", status:"신선", qty:"고기팩", memo:"돼지고기·소고기 등"},
+  {name:"돼지고기", emoji:"🥓", loc:"냉동실", status:"신선", qty:"트레이 팩 + 소분", memo:"검은 트레이 팩과 소분한 것"},
+  {name:"소분 냉동 갈비·고기", emoji:"🍖", loc:"냉동실", status:"신선", qty:"", memo:"지퍼백·비닐에 소분"},
+  {name:"소분 대파", emoji:"🌿", loc:"냉동실", status:"신선", qty:"소분 팩", memo:""},
+  {name:"문어", emoji:"🐙", loc:"냉동실", status:"신선", qty:"", memo:""},
+  {name:"풀무원 한식잡채", emoji:"🍜", loc:"냉동실", status:"신선", qty:"1봉", memo:""},
+  {name:"매생이", emoji:"🍃", loc:"냉동실", status:"신선", qty:"소분 팩", exp:"2026-02-08", memo:"소분 팩 · 소비기한 2026-02-08 표기"},
+  {name:"나또 (검정약콩 흑마늘)", emoji:"🫘", loc:"냉동실", status:"신선", qty:"1팩", memo:"풀무원 살아있는 실의힘 국산 검정약콩 흑마늘 나또"},
+  {name:"들깨가루", emoji:"🥣", loc:"냉동실", status:"신선", qty:"통 1개", warn:true, memo:"곰곰 백명란젓갈 통에 담아 두셨어요 · 통에 2024-07-11이 적혀 있어 상태를 확인해 주세요"},
+  {name:"건새우", emoji:"🦐", loc:"냉동실", status:"신선", qty:"파란 지퍼백", memo:""},
+  {name:"멸치", emoji:"🐟", loc:"냉동실", status:"신선", qty:"지퍼백", memo:""}
+];
+
+/* ══════════════════════ 레시피 ══════════════════════ */
+var RECIPES = [
+  {id:"r01", name:"연두부 양념장", cat:"반찬", time:"5분", need:["연두부","간장"], opt:["대파"],
+   intro:"연두부에 양념장만 얹으면 바로 반찬이 돼요. 불도 거의 안 써요.",
+   steps:[
+     "연두부는 팩에서 꺼내 접시에 담아요. 차게 드셔도 되고, 전자레인지에 30초 데우면 더 부드러워요.",
+     "간장 2큰술, 참기름 반 큰술, 다진 대파 1큰술, 깨를 섞어 양념장을 만들어요.",
+     "연두부 위에 양념장을 끼얹어요."
+   ],
+   tip:"간장은 조금씩 넣어 간을 맞춰요. 매콤하게 드시려면 고춧가루 반 티스푼을 더해요."},
+  {id:"r02", name:"연두부 달걀찜", cat:"반찬", time:"10분", need:["연두부","달걀"], opt:["대파","새우젓"],
+   intro:"연두부를 으깨 달걀찜에 넣으면 부드럽고 든든해요.",
+   steps:[
+     "연두부 1개를 그릇에 넣고 숟가락으로 으깨요.",
+     "달걀 3개에 물 150ml, 소금 한 꼬집을 넣어 골고루 풀어요.",
+     "으깬 연두부에 달걀물을 부어 섞고 다진 대파를 뿌려요.",
+     "뚜껑을 덮고 약불에서 8분(전자레인지면 4분) 익혀요. 젓가락으로 찔러 묻어나지 않으면 다 익은 거예요."
+   ],
+   tip:"물을 달걀 무게의 1.5배쯤 넣으면 푸딩처럼 부드러워요."},
+  {id:"r03", name:"달걀찜", cat:"반찬", time:"10분", need:["달걀","간장"], opt:["대파","새우젓"],
+   intro:"달걀만 있으면 되는 기본 반찬이에요.",
+   steps:[
+     "달걀 4개를 풀어 물 200ml와 소금 한 꼬집을 넣어요.",
+     "체에 한 번 걸러 냄비에 부으면 더 고와요.",
+     "약불에서 뚜껑을 덮고 8~10분 익혀요.",
+     "다진 대파와 간장 반 숟가락을 올려요."
+   ],
+   tip:"불이 세면 구멍이 생겨요. 약불을 꼭 지켜 주세요."},
+  {id:"r04", name:"당근 달걀말이", cat:"반찬", time:"13분", need:["당근","달걀"], opt:["대파"],
+   intro:"당근을 볶아 넣어 색도 예쁘고 단맛도 있어요.",
+   steps:[
+     "당근은 곱게 채 썰어요.",
+     "기름 두른 팬에 당근을 2~3분 볶고 소금 한 꼬집으로 간해요.",
+     "달걀 3개를 풀어 팬에 부어 반쯤 익으면 한쪽부터 말아요.",
+     "달걀물을 한 번 더 부어 두툼하게 말고, 한 김 식혀 썰어요."
+   ],
+   tip:"당근을 먼저 볶아야 당근 단맛이 살아요."},
+  {id:"r05", name:"파프리카 달걀볶음", cat:"반찬", time:"10분", need:["파프리카","달걀"], opt:["대파"],
+   intro:"색이 곱고 5분이면 되는 반찬이에요.",
+   steps:[
+     "파프리카는 채 썰어요.",
+     "기름 두른 팬에 파프리카를 센 불에서 2분 볶고 소금 한 꼬집을 넣어요.",
+     "달걀 2개를 풀어 붓고 반숙이 되도록 가볍게 저어요.",
+     "후추를 살짝 뿌려 마무리해요."
+   ],
+   tip:"달걀은 마지막에 넣어야 부드러워요."},
+  {id:"r06", name:"양상추 요거트 샐러드", cat:"반찬", time:"7분", need:["양상추","요거트"], opt:["사과","당근"],
+   intro:"떠먹는 요거트로 드레싱을 만들면 따로 살 것이 없어요.",
+   steps:[
+     "양상추는 손으로 뜯어 찬물에 씻고 물기를 빼요.",
+     "요거트 3큰술, 식초 1작은술, 소금 한 꼬집, 참기름 반 티스푼을 섞어 드레싱을 만들어요.",
+     "양상추에 드레싱을 끼얹어 가볍게 버무려요."
+   ],
+   tip:"양상추는 먹기 직전에 무쳐야 아삭해요."},
+  {id:"r07", name:"양상추 겉절이", cat:"반찬", time:"7분", need:["양상추","초고추장","식초"], opt:["대파"],
+   intro:"초고추장 하나로 새콤달콤 겉절이가 돼요.",
+   steps:[
+     "양상추는 손으로 뜯어 찬물에 5분 담갔다가 물기를 빼요.",
+     "초고추장 1.5큰술, 식초 1큰술, 설탕 반 티스푼, 참기름 반 큰술을 섞어요.",
+     "먹기 5분 전에 양상추에 양념을 살짝 버무려요."
+   ],
+   tip:"초고추장이 짜니까 양상추 1통에 1.5큰술부터 넣어 보세요."},
+  {id:"r08", name:"콩나물무침", cat:"반찬", time:"10분", need:["콩나물","간장"], opt:["대파"],
+   intro:"콩나물은 금방 익어서 10분이면 반찬이 돼요.",
+   steps:[
+     "콩나물을 씻어 끓는 물에 뚜껑을 덮고 3분 데쳐요.",
+     "찬물에 헹궈 물기를 짜요.",
+     "간장 1큰술, 소금 한 꼬집, 참기름 1큰술, 고춧가루 반 티스푼, 다진 대파를 넣고 버무려요."
+   ],
+   tip:"뚜껑을 덮고 데쳐야 콩나물 비린내가 없어요."},
+  {id:"r09", name:"무생채", cat:"반찬", time:"12분", need:["무","식초"], opt:["당근"],
+   intro:"무 하나로 새콤한 반찬을 만들 수 있어요.",
+   steps:[
+     "무는 채 썰어 소금 반 큰술에 10분 절여요.",
+     "물기를 살짝만 짜요.",
+     "식초 2큰술, 설탕 1큰술, 고춧가루 1큰술, 참기름 반 큰술을 넣고 버무려요.",
+     "당근이 있으면 채 썰어 함께 버무려요."
+   ],
+   tip:"물기를 너무 꽉 짜면 뻣뻣해져요. 살짝만 짜 주세요."},
+  {id:"r10", name:"무나물", cat:"반찬", time:"15분", need:["무"], opt:["대파"],
+   intro:"무만 있으면 되는 담백한 나물이에요.",
+   steps:[
+     "무는 나박하게 썰어요.",
+     "참기름 두른 팬에 무를 3분 볶아요.",
+     "물 3큰술을 넣고 뚜껑을 덮어 5분 익혀요.",
+     "소금으로 간하고 대파와 깨를 뿌려요."
+   ],
+   tip:"무가 익으면서 단물이 나와요. 물을 너무 많이 넣지 마세요."},
+  {id:"r11", name:"브로콜리 숙회", cat:"반찬", time:"10분", need:["브로콜리","초고추장"], opt:["식초"],
+   intro:"브로콜리는 데쳐서 초고추장에 찍으면 그게 반찬이에요.",
+   steps:[
+     "브로콜리는 송이로 자르고 굵은 줄기는 껍질을 벗겨요.",
+     "끓는 소금물에 2~3분 데쳐요.",
+     "찬물에 헹궈 물기를 빼요.",
+     "초고추장 2큰술, 식초 1큰술, 설탕 조금을 섞어 찍어 드세요."
+   ],
+   tip:"데친 뒤 찬물에 담가야 초록색이 예쁘게 남아요."},
+  {id:"r12", name:"콜라비 생채", cat:"반찬", time:"10분", need:["콜라비","사과","식초"], opt:["당근"],
+   intro:"콜라비와 사과를 채 썰면 아삭하고 달콤한 생채가 돼요.",
+   steps:[
+     "콜라비는 껍질을 벗기고 곱게 채 썰어요.",
+     "사과도 껍질째 채 썰어요.",
+     "식초 2큰술, 설탕 1큰술, 소금 한 꼬집을 넣고 5분 버무려요."
+   ],
+   tip:"콜라비 잎도 부드러운 것은 같이 무쳐도 돼요."},
+  {id:"r13", name:"참송이버섯 들기름구이", cat:"반찬", time:"10분", need:["버섯","파프리카"], opt:["대파"],
+   intro:"버섯은 손으로 찢어 굽기만 해도 향이 좋아요.",
+   steps:[
+     "참송이 버섯은 손으로 결대로 찢어요(칼보다 손이 좋아요).",
+     "팬에 들기름(없으면 참기름)을 두르고 버섯을 3~4분 볶아요.",
+     "파프리카를 채 썰어 넣고 1분 더 볶아요.",
+     "소금과 깨로 마무리해요."
+   ],
+   tip:"참송이 버섯은 12/3까지라 오늘 드시면 딱이에요."},
+  {id:"r14", name:"맑은 콩나물국", cat:"국·찌개", time:"15분", need:["콩나물","무","새우젓"], opt:["대파","건새우"],
+   intro:"무와 콩나물만 넣어도 시원한 국이 돼요.",
+   steps:[
+     "냄비에 물 800ml를 붓고 끓여요.",
+     "무를 두툼하게 썰어 넣고 5분 끓여요.",
+     "콩나물을 넣고 뚜껑을 덮어 5분 더 끓여요.",
+     "새우젓 반 큰술로 간하고 대파를 넣어요."
+   ],
+   tip:"새우젓은 마지막에 넣고 간을 봐요. 짜면 물을 더 넣으면 돼요."},
+  {id:"r15", name:"갈치무조림", cat:"반찬", time:"30분", need:["은갈치","무","대파","간장"], opt:["파프리카"],
+   intro:"무를 바닥에 깔면 갈치가 눌어붙지 않고 무에 간이 배요.",
+   steps:[
+     "은갈치는 냉장실에서 미리 꺼내 해동하고, 키친타월로 물기를 닦아요.",
+     "냄비 바닥에 무를 두툼하게 깔고 그 위에 갈치를 올려요.",
+     "간장 3큰술, 물 250ml, 고춧가루 1큰술, 다진 마늘 반 숟가락을 넣고 중불에서 15~20분 조려요.",
+     "국물이 졸면 대파를 넣고 한 번 더 끓여요."
+   ],
+   tip:"국물이 졸 때 국자를 기울여 갈치 위에 끼얹으면 간이 고루 배요."},
+  {id:"r16", name:"돼지고기 김치찌개", cat:"국·찌개", time:"25분", need:["돼지고기","김치","대파"], opt:["연두부","무"],
+   intro:"냉동실 돼지고기와 김치만 있으면 든든한 찌개가 돼요.",
+   steps:[
+     "돼지고기는 한입 크기로 썰어 기름 두른 냄비에 3분 볶아요.",
+     "김치 한 컵을 잘게 썰어 넣고 2분 더 볶아요.",
+     "물 600ml를 붓고 15분 끓여요.",
+     "대파와 연두부를 넣고 2분 더 끓여요."
+   ],
+   tip:"김치를 먼저 볶아야 국물이 깊어요. 김치국물도 2큰술 넣으면 좋아요."},
+  {id:"r17", name:"돼지고기 무국", cat:"국·찌개", time:"30분", need:["돼지고기","무","대파"], opt:["새우젓"],
+   intro:"무가 익으면서 국물이 달아지는 국이에요.",
+   steps:[
+     "돼지고기를 냄비에 볶다가 물 800ml를 부어요.",
+     "무를 나박하게 썰어 넣고 20분 끓여요.",
+     "새우젓이나 국간장으로 간을 해요.",
+     "대파와 후추를 넣어 마무리해요."
+   ],
+   tip:"무는 20분 이상 끓여야 달아져요."},
+  {id:"r18", name:"매생이국", cat:"국·찌개", time:"10분", need:["매생이","새우젓"], opt:["대파","달걀","건새우"],
+   intro:"매생이는 넣고 1~2분만 끓여야 해요. 오래 끓이면 흐물해져요.",
+   steps:[
+     "매생이는 찬물에 살살 3~4번 헹궈 체에 받쳐요.",
+     "냄비에 물 700ml를 끓이고 새우젓 반 큰술과 국간장 반 숟가락을 넣어요.",
+     "매생이를 넣고 1~2분만 끓여요.",
+     "다진 마늘 조금과 대파를 넣어요."
+   ],
+   tip:"매생이는 씻을 때 문지르지 말고 물에 흔들어 헹궈요."},
+  {id:"r19", name:"들깨 무국", cat:"국·찌개", time:"20분", need:["들깨가루","무","대파"], opt:["감자","새우젓"],
+   intro:"들깨가루를 넣으면 국물이 고소하고 부드러워져요.",
+   steps:[
+     "무는 나박하게 썰고 대파는 송송 썰어요.",
+     "냄비에 물 700ml와 무를 넣고 10분 끓여요.",
+     "들깨가루 2큰술을 물에 한 번 개어 넣으면 덩어리지지 않아요.",
+     "5분 더 끓이고 국간장이나 새우젓으로 간한 뒤 대파를 넣어요."
+   ],
+   tip:"들깨가루는 마지막에 넣어야 고소한 향이 남아요. 끓이다 보면 걸쭉해져요."},
+  {id:"r19b", name:"들깨 버섯볶음", cat:"반찬", time:"10분", need:["들깨가루","버섯"], opt:["파프리카","대파"],
+   intro:"버섯을 볶아 들깨가루에 버무리면 고소한 반찬이 돼요.",
+   steps:[
+     "버섯은 손으로 찢어요.",
+     "기름 두른 팬에 버섯을 3~4분 볶아요.",
+     "불을 줄이고 들깨가루 1.5큰술과 소금 한 꼬집을 넣어 고루 버무려요.",
+     "파프리카나 대파를 넣고 1분 더 볶아요."
+   ],
+   tip:"들깨가루는 불을 줄인 뒤에 넣어야 타지 않아요."},
+  {id:"r19c", name:"들깨 콩나물무침", cat:"반찬", time:"10분", need:["들깨가루","콩나물"], opt:["대파"],
+   intro:"콩나물무침에 들깨가루를 더하면 고소함이 확 살아요.",
+   steps:[
+     "콩나물은 끓는 물에 뚜껑을 덮고 3분 데쳐 찬물에 헹궈요.",
+     "물기를 짜고 소금과 참기름으로 먼저 간해요.",
+     "들깨가루 1큰술과 다진 대파를 넣고 가볍게 버무려요."
+   ],
+   tip:"들깨가루는 먹기 직전에 넣어야 고소한 향이 좋아요."},
+  {id:"r20", name:"멸치육수 콩나물국", cat:"국·찌개", time:"20분", need:["멸치","콩나물","대파"], opt:["건새우","무"],
+   intro:"멸치와 건새우로 육수를 내면 국물이 깊어요.",
+   steps:[
+     "마른 팬에 멸치 10마리를 살짝 볶아요.",
+     "물 800ml와 건새우를 넣고 10분 끓인 뒤 체에 걸러요.",
+     "육수에 콩나물을 넣고 5분 끓여요.",
+     "국간장이나 소금으로 간하고 대파를 넣어요."
+   ],
+   tip:"멸치는 머리와 내장을 빼고 볶으면 잡내가 없어요."},
+  {id:"r21", name:"건새우 무국", cat:"국·찌개", time:"25분", need:["건새우","무","대파"], opt:["달걀"],
+   intro:"건새우만으로도 국물이 진해요.",
+   steps:[
+     "건새우는 물에 5분 불려요.",
+     "냄비에 건새우와 무를 넣고 살짝 볶다가 물 800ml를 부어요.",
+     "15분 끓이고 국간장으로 간해요.",
+     "대파를 넣고 마무리해요."
+   ],
+   tip:"무를 얇게 썰면 15분이면 충분히 익어요."},
+  {id:"r22", name:"조기구이", cat:"반찬", time:"15분", need:["조기"], opt:["간장"],
+   intro:"냉동 조기는 물기를 잘 닦아야 살이 안 부서져요.",
+   steps:[
+     "조기는 냉장실에서 2~3시간 해동해요. 급하면 비닐에 든 채 찬물에 20분 담가요.",
+     "키친타월로 물기를 꼭 닦아요.",
+     "소금을 살짝 뿌려 5분 두었다가 다시 닦아요.",
+     "기름 두른 팬에서 중약불로 앞뒤 4~5분씩 구워요."
+   ],
+   tip:"뚜껑을 덮고 구우면 속까지 고르게 익어요."},
+  {id:"r23", name:"문어숙회", cat:"반찬", time:"10분", need:["문어","초고추장"], opt:["대파"],
+   intro:"냉동 문어는 데치기만 하면 숙회가 돼요.",
+   steps:[
+     "문어는 냉장실에서 해동해요.",
+     "끓는 물에 문어를 넣고 30초~1분만 데쳐요.",
+     "바로 찬물에 담가 식혀요.",
+     "먹기 좋게 썰어 초고추장에 찍어 드세요."
+   ],
+   tip:"오래 끓이면 질겨져요. 데치기만 하세요."},
+  {id:"r24", name:"김치볶음밥", cat:"밥·면", time:"15분", need:["김치","달걀"], opt:["대파","간장"],
+   intro:"김치와 달걀만 있으면 되는 한 그릇이에요.",
+   steps:[
+     "김치는 잘게 썰어 참기름 두른 팬에 3분 볶아요.",
+     "밥 1공기와 김치국물 2큰술을 넣고 볶아요.",
+     "간장 반 티스푼으로 간을 맞춰요.",
+     "달걀 프라이를 올려요."
+   ],
+   tip:"찬밥이 더 고슬고슬해서 볶기 좋아요."},
+  {id:"r25", name:"나또 달걀 덮밥", cat:"밥·면", time:"5분", need:["나또","달걀","간장"], opt:["대파"],
+   intro:"나또는 밥에 올리기만 하면 되는 간단한 한 끼예요.",
+   steps:[
+     "나또는 먹기 30분 전에 냉동실에서 꺼내 두세요.",
+     "따뜻한 밥에 나또 한 팩을 올려요.",
+     "달걀 노른자나 반숙 달걀을 올려요.",
+     "간장 반 티스푼과 참기름 몇 방울을 뿌려요."
+   ],
+   tip:"나또는 100번쯤 저어 주면 더 부드러워져요. 간장은 조금만 넣으세요."},
+  {id:"r26", name:"토마토즙 파스타", cat:"밥·면", time:"20분", need:["토마토즙"], opt:["파프리카","양상추"],
+   intro:"토마토즙 2팩이면 1인분 소스가 딱 나와요.",
+   steps:[
+     "마늘이나 양파가 있으면 기름에 볶아요. 없으면 바로 토마토즙 2팩을 부어요.",
+     "소금과 설탕 조금을 넣고 10분 졸여요.",
+     "삶은 면에 소스를 버무려요.",
+     "파프리카나 양상추를 채 썰어 올려요."
+   ],
+   tip:"토마토즙은 4팩이라 두 번 만들 수 있어요. 남은 소스는 냉장 2일 안에 드세요."},
+  {id:"r27", name:"한식잡채", cat:"밥·면", time:"15분", need:["한식잡채","파프리카","당근"], opt:["양상추"],
+   intro:"풀무원 한식잡채에 채소만 더하면 양도 늘고 덜 짜요.",
+   steps:[
+     "파프리카와 당근을 채 썰어 기름에 살짝 볶아요.",
+     "한식잡채는 봉투 그대로 데우거나 팬에 옮겨 볶아요.",
+     "볶은 채소를 넣고 참기름과 깨로 마무리해요."
+   ],
+   tip:"채소를 반 컵 더 넣으면 두 명이 먹기 좋아요."},
+  {id:"r28", name:"끓여둔 국·찌개 데우기", cat:"국·찌개", time:"7분", need:["국·찌개"], opt:["대파"],
+   intro:"냉장실에 있는 국·찌개를 오늘 드시면 가장 간단한 한 끼예요.",
+   steps:[
+     "냄비째 중불에 올려요.",
+     "가운데가 보글보글 끓어오를 때까지 충분히 데워요.",
+     "간을 보고 싱거우면 소금을 조금 넣어요.",
+     "대파를 송송 넣으면 향이 살아나요."
+   ],
+   tip:"끓여 둔 국은 3일 안에 드세요. 오늘 한 번 끓이면 더 좋아요."},
+  {id:"r29", name:"딸기 요거트볼", cat:"간식", time:"5분", need:["딸기","요거트"], opt:["감말랭이"],
+   intro:"딸기와 요거트만 있으면 되는 간식이에요.",
+   steps:[
+     "딸기는 꼭지를 떼고 흐르는 물에 씻어 물기를 빼요.",
+     "그릇에 요거트를 담고 딸기를 썰어 올려요.",
+     "감말랭이가 있으면 잘게 잘라 뿌려요."
+   ],
+   tip:"딸기는 씻어 두면 금방 물러져요. 먹기 직전에 씻으세요."},
+  {id:"r30", name:"감말랭이 요거트", cat:"간식", time:"3분", need:["감말랭이","요거트"], opt:["배"],
+   intro:"달콤한 감말랭이를 요거트에 넣으면 후식이 돼요.",
+   steps:[
+     "감말랭이는 가위로 먹기 좋게 잘라요.",
+     "요거트에 올려요."
+   ],
+   tip:"배를 썰어 같이 넣으면 더 시원해요."},
+  {id:"r31", name:"배·감말랭이 접시", cat:"간식", time:"5분", need:["배","감말랭이"], opt:["사과"],
+   intro:"배와 감말랭이를 접시에 담기만 하면 되는 간식이에요.",
+   steps:[
+     "배는 껍질을 벗겨 먹기 좋게 썰어요.",
+     "접시에 배와 감말랭이를 담아요.",
+     "사과가 있으면 같이 담아요."
+   ],
+   tip:"배는 썰고 나면 갈색이 돼요. 먹기 직전에 썰어 주세요."},
+  {id:"r32", name:"사과 요거트 샐러드", cat:"간식", time:"7분", need:["사과","요거트"], opt:["콜라비"],
+   intro:"사과를 채 썰어 요거트에 버무리면 산뜻한 간식이에요.",
+   steps:[
+     "사과는 껍질째 채 썰어요.",
+     "요거트 3큰술에 식초 한 방울과 소금 한 꼬집을 섞어요.",
+     "사과에 버무려요. 콜라비가 있으면 함께 채 썰어 넣어요."
+   ],
+   tip:"사과가 갈색이 될 때는 요거트를 빨리 버무리면 덜해요."}
+];
+
+/* ══════════════════════ 저장 ══════════════════════ */
+function makeSeed(){
+  return {
+    v: 1,
+    items: SEED.map(function(x){
+      return { id: uid(), name: x.name, emoji: x.emoji, loc: x.loc, status: x.status,
+               qty: x.qty || "", exp: x.exp || "", memo: x.memo || "", warn: !!x.warn };
+    }),
+    shop: []
+  };
+}
+var S = load();
+
+function load(){
+  try{
+    var raw = localStorage.getItem(KEY);
+    if(raw){
+      var d = JSON.parse(raw);
+      if(d && Array.isArray(d.items)) return d;
+    }
+  }catch(e){}
+  return makeSeed();
+}
+function save(){
+  try{ localStorage.setItem(KEY, JSON.stringify(S)); }
+  catch(e){ toast("저장하지 못했어요. 저장 공간을 확인해 주세요."); }
+}
+
+/* ══════════════════════ 재료 있음/없음 ══════════════════════ */
+var ALIAS = { "계란":"달걀", "두부":"연두부" };
+function norm(s){ return String(s || "").replace(/\s+/g, ""); }
+function itemHas(it, token){
+  var t = norm(token);
+  return norm(it.name).indexOf(t) !== -1;
+}
+function hasIng(name){
+  var toks = ALIAS[name] ? [ALIAS[name]] : [name];
+  return S.items.some(function(it){
+    if(it.status === "부족") return false;
+    return toks.some(function(t){ return itemHas(it, t); });
+  });
+}
+function needState(r){
+  var have = [], miss = [];
+  (r.need || []).forEach(function(n){ (hasIng(n) ? have : miss).push(n); });
+  return { have: have, miss: miss, ratio: (r.need && r.need.length) ? have.length / r.need.length : 1 };
+}
+function fastCount(r){
+  return (r.need || []).filter(function(n){
+    return S.items.some(function(it){ return it.status === "빨리" && itemHas(it, n); });
+  }).length;
+}
+function cookable(){ return RECIPES.filter(function(r){ return needState(r).ratio === 1; }); }
+function fastItems(){
+  return S.items.filter(function(i){ return i.status === "빨리"; })
+    .sort(function(a, b){
+      if(!!b.warn - !!a.warn) return (b.warn ? 1 : 0) - (a.warn ? 1 : 0);
+      var da = daysTo(a.exp), db = daysTo(b.exp);
+      if(da === null && db === null) return 0;
+      if(da === null) return 1;
+      if(db === null) return -1;
+      return da - db;
+    });
+}
+
+/* ══════════════════════ 오늘 추천 ══════════════════════ */
+var pickId = null;
+function pickRecipe(forceNew){
+  var list = cookable();
+  if(!list.length){
+    list = RECIPES.filter(function(r){ return needState(r).ratio >= 0.5; });
+  }
+  if(!list.length) list = RECIPES.slice();
+  var scored = list.map(function(r){
+    var ratio = needState(r).ratio;
+    return { r: r, s: ratio * 100 + fastCount(r) * 45 + Math.random() * 30 };
+  });
+  scored.sort(function(a, b){ return b.s - a.s; });
+  var chosen = scored[0].r;
+  if(forceNew && scored.length > 1){
+    var alt = scored.filter(function(x){ return x.r.id !== pickId; });
+    if(alt.length) chosen = alt[0].r;
+  }
+  pickId = chosen.id;
+  return chosen;
+}
+
+function renderToday(){
+  var total = S.items.length;
+  var fast = fastItems().length;
+  var can = cookable().length;
+  $("heroStats").innerHTML =
+    '<div><b>' + total + '</b><span>보유 재료</span></div>' +
+    '<div><b>' + fast + '</b><span>빨리 먹을 것</span></div>' +
+    '<div><b>' + can + '</b><span>만들 수 있는 메뉴</span></div>';
+
+  if(!pickId) pickId = pickRecipe(false).id;
+  var r = RECIPES.filter(function(x){ return x.id === pickId; })[0] || pickRecipe(false);
+  var st = needState(r);
+  var fc = fastCount(r);
+
+  var ingHTML = st.have.map(function(n){ return '<span class="ing have">✓ ' + esc(n) + '</span>'; }).join("") +
+                st.miss.map(function(n){ return '<span class="ing miss">' + esc(n) + '</span>'; }).join("");
+
+  var tags = '<span class="pill peach">' + esc(r.cat) + '</span>' +
+             '<span class="pill mint">' + esc(r.time) + '</span>' +
+             (fc ? '<span class="pill red">빨리 먹을 재료 ' + fc + '개</span>' : '<span class="pill blue">있는 재료로 가능</span>');
+
+  var fastNames = (r.need || []).filter(function(n){
+    return S.items.some(function(it){ return it.status === "빨리" && itemHas(it, n); });
+  });
+
+  $("menuCard").innerHTML =
+    '<div class="card-head" style="margin-bottom:2px">' +
+      '<h2>오늘 뭐 해 먹지?</h2>' +
+      '<button type="button" class="mini-btn mint" data-act="shake">🎲 다른 메뉴</button>' +
+    '</div>' +
+    '<p class="menu-title">' + esc(r.name) + '</p>' +
+    '<p class="menu-sub">' + esc(r.intro) + '</p>' +
+    '<div class="menu-chips">' + tags + '</div>' +
+    (fastNames.length ? '<div class="fridge-row"><span class="fridge-tag">먼저 쓸 재료</span>' +
+      fastNames.map(function(n){ return '<span class="fridge-chip">' + esc(n) + '</span>'; }).join("") + '</div>' : '') +
+    '<div class="plan-head"><b>재료</b><span class="small muted">초록은 있는 재료</span></div>' +
+    '<div style="margin-top:6px">' + ingHTML + '</div>' +
+    '<div class="plan-head"><b>만드는 법</b><span class="small muted">' + r.steps.length + '단계</span></div>' +
+    '<ol class="step-ol">' + r.steps.map(function(s){ return '<li>' + esc(s) + '</li>'; }).join("") + '</ol>' +
+    '<div class="note mint">💡 ' + esc(r.tip) + '</div>' +
+    '<div class="actions"><button type="button" class="btn" data-act="shake">🎲 다른 메뉴 추천받기</button></div>';
+
+  var fi = fastItems();
+  if(!fi.length){
+    $("fastCard").innerHTML = '<h2 class="card-title">먼저 먹을 재료</h2>' +
+      '<p class="empty" style="padding:14px 6px">지금은 빨리 드실 재료가 없어요.<br>냉장고 탭에서 재료를 <b>빨리</b>로 바꾸면 여기에 보여요.</p>';
+  }else{
+    $("fastCard").innerHTML = '<div class="card-head"><h2>먼저 먹을 재료</h2>' +
+      '<span class="pill red">' + fi.length + '개</span></div>' +
+      fi.map(function(it){
+        return '<div class="item" style="padding:11px 0">' +
+          '<div class="item-top">' +
+            '<div class="item-emoji" style="width:38px;height:38px;font-size:20px">' + (it.emoji || "🍽") + '</div>' +
+            '<div style="flex:1;min-width:0">' +
+              '<p class="item-name" style="font-size:15.5px">' + esc(it.name) +
+                (it.warn ? ' <span class="pill red">확인 필요</span>' : '') + '</p>' +
+              '<p class="item-meta">' + esc(it.loc) + (it.qty ? " · " + esc(it.qty) : "") + ddayHTML(it.exp) + '</p>' +
+              (it.memo ? '<p class="item-memo">' + esc(it.memo) + '</p>' : '') +
+            '</div>' +
+          '</div>' +
+          '<div class="item-actions"><button type="button" class="mini-btn" data-act="done" data-id="' + it.id + '">다 먹었어요</button></div>' +
+        '</div>';
+      }).join("") +
+      '<div class="actions"><button type="button" class="btn ghost" data-act="gofast">냉장고에서 보기</button></div>';
+  }
+}
+
+/* ══════════════════════ 냉장고 ══════════════════════ */
+var fFilter = "전체";
+var FILTERS = ["전체", "빨리 먹기", "냉장실", "야채실·문칸", "냉동실"];
+
+function inFilter(it, f){
+  if(f === "전체") return true;
+  if(f === "빨리 먹기") return it.status === "빨리";
+  if(f === "냉장실") return it.loc.indexOf("냉장실") === 0;
+  if(f === "야채실·문칸") return it.loc.indexOf("신선야채실") === 0 || it.loc.indexOf("문칸") === 0;
+  if(f === "냉동실") return it.loc.indexOf("냉동실") === 0;
+  return true;
+}
+function statusChips(it){
+  return '<button type="button" class="st ' + (it.status === "신선" ? "on fresh" : "") + '" data-act="status" data-st="신선" data-id="' + it.id + '">신선</button>' +
+         '<button type="button" class="st ' + (it.status === "빨리" ? "on fast" : "") + '" data-act="status" data-st="빨리" data-id="' + it.id + '">빨리 먹기</button>' +
+         '<button type="button" class="st ' + (it.status === "부족" ? "on low" : "") + '" data-act="status" data-st="부족" data-id="' + it.id + '">거의 없음</button>';
+}
+function renderFridge(){
+  $("fridgeCount").textContent = S.items.length + "가지";
+  var fast = S.items.filter(function(i){ return i.status === "빨리"; }).length;
+  var low = S.items.filter(function(i){ return i.status === "부족"; }).length;
+  var cold = S.items.filter(function(i){ return i.loc.indexOf("냉동실") === 0; }).length;
+  $("fridgeBadges").innerHTML =
+    '<span class="peach">냉장 재료 ' + (S.items.length - cold) + '</span>' +
+    '<span class="red">빨리 먹기 ' + fast + '</span>' +
+    '<span class="amber">부족 ' + low + '</span>' +
+    '<span>냉동 ' + cold + '</span>';
+
+  $("fridgeFilters").innerHTML = FILTERS.map(function(f){
+    return '<button type="button" class="' + (fFilter === f ? "on" : "") + '" data-act="ffilter" data-f="' + f + '">' + f + '</button>';
+  }).join("");
+
+  var list = S.items.filter(function(it){ return inFilter(it, fFilter); });
+  if(!list.length){
+    $("fridgeList").innerHTML = '<p class="empty"><span>🧊</span>여기에 담긴 재료가 없어요.<br>아래 <b>+ 재료 추가하기</b>로 넣으실 수 있어요.</p>';
+    return;
+  }
+  var order = { "빨리":0, "신선":1, "부족":2 };
+  list = list.slice().sort(function(a, b){
+    if(!!b.warn - !!a.warn) return (b.warn ? 1 : 0) - (a.warn ? 1 : 0);
+    return (order[a.status] || 0) - (order[b.status] || 0);
+  });
+  $("fridgeList").innerHTML = list.map(function(it){
+    return '<article class="item">' +
+      '<div class="item-top">' +
+        '<div class="item-emoji">' + (it.emoji || "🍽") + '</div>' +
+        '<div style="flex:1;min-width:0">' +
+          '<p class="item-name">' + esc(it.name) +
+            (it.warn ? ' <span class="pill red">확인 필요</span>' : '') +
+            (it.status === "부족" ? ' <span class="pill amber">부족</span>' : '') + '</p>' +
+          '<p class="item-meta">' + esc(it.loc) + (it.qty ? " · " + esc(it.qty) : "") + ddayHTML(it.exp) + '</p>' +
+          (it.memo ? '<p class="item-memo">' + esc(it.memo) + '</p>' : '') +
+        '</div>' +
+      '</div>' +
+      '<div class="item-actions">' + statusChips(it) +
+        '<button type="button" class="mini-btn" data-act="edit" data-id="' + it.id + '">고치기</button>' +
+        '<button type="button" class="mini-btn warn" data-act="done" data-id="' + it.id + '">다 먹었어요</button>' +
+      '</div>' +
+    '</article>';
+  }).join("");
+}
+
+/* ══════════════════════ 레시피 ══════════════════════ */
+var rFilter = "전체";
+var RFILTERS = ["전체", "지금 바로 가능", "반찬", "국·찌개", "밥·면", "간식"];
+
+function renderRecipes(){
+  $("recipeFilters").innerHTML = RFILTERS.map(function(f){
+    return '<button type="button" class="' + (rFilter === f ? "on" : "") + '" data-act="rfilter" data-f="' + f + '">' + f + '</button>';
+  }).join("");
+
+  var list = RECIPES.map(function(r){
+    var s = needState(r);
+    return { r: r, s: s, fast: fastCount(r) };
+  }).filter(function(x){
+    if(rFilter === "전체") return true;
+    if(rFilter === "지금 바로 가능") return x.s.ratio === 1;
+    return x.r.cat === rFilter;
+  }).sort(function(a, b){
+    if(b.s.ratio !== a.s.ratio) return b.s.ratio - a.s.ratio;
+    return b.fast - a.fast;
+  });
+
+  if(!list.length){
+    $("recipeList").innerHTML = '<div class="card"><p class="empty"><span>🍲</span>해당하는 레시피가 없어요.</p></div>';
+    return;
+  }
+
+  $("recipeList").innerHTML = list.map(function(x){
+    var r = x.r, s = x.s;
+    var badge = s.ratio === 1
+      ? '<span class="match full">지금 바로 가능</span>'
+      : '<span class="match part">' + s.have.length + '/' + r.need.length + '</span>';
+    var ing = s.have.map(function(n){ return '<span class="ing have">✓ ' + esc(n) + '</span>'; }).join("") +
+              s.miss.map(function(n){ return '<span class="ing miss">' + esc(n) + '</span>'; }).join("") +
+              (r.opt || []).map(function(n){
+                return '<span class="ing ' + (hasIng(n) ? "have" : "miss") + '">' + (hasIng(n) ? "✓ " : "") + esc(n) + '</span>';
+              }).join("");
+    return '<details class="card">' +
+      '<summary class="rsum">' +
+        '<span class="rn">' + esc(r.name) + '</span>' +
+        '<span class="rsum-r">' + badge + '<span class="arrow">›</span></span>' +
+      '</summary>' +
+      '<p class="r-intro">' + esc(r.intro) + '</p>' +
+      '<div class="menu-chips" style="margin-bottom:6px"><span class="pill peach">' + esc(r.cat) + '</span>' +
+        '<span class="pill mint">' + esc(r.time) + '</span>' +
+        (x.fast ? '<span class="pill red">빨리 먹을 재료 ' + x.fast + '개</span>' : '') + '</div>' +
+      '<div class="plan-head" style="margin-top:10px"><b>재료</b></div>' +
+      '<div>' + ing + '</div>' +
+      '<p class="legend">✓ 초록 = 지금 있는 재료 · 회색 = 없는 재료</p>' +
+      '<div class="plan-head"><b>만드는 법</b><span class="small muted">' + r.steps.length + '단계</span></div>' +
+      '<ol class="step-ol">' + r.steps.map(function(st){ return '<li>' + esc(st) + '</li>'; }).join("") + '</ol>' +
+      '<div class="note mint">💡 ' + esc(r.tip) + '</div>' +
+    '</details>';
+  }).join("");
+}
+
+/* ══════════════════════ 장보기 ══════════════════════ */
+function renderShop(){
+  if(!S.shop.length){
+    $("shopList").innerHTML = '<p class="empty"><span>🛒</span>적어 둔 것이 없어요.<br>사야 할 것을 위에 적어 보세요.</p>';
+    return;
+  }
+  $("shopList").innerHTML = S.shop.map(function(s){
+    return '<div class="shop-item ' + (s.done ? "done" : "") + '">' +
+      '<button type="button" class="shop-check" data-act="shopcheck" data-id="' + s.id + '" aria-label="체크">✓</button>' +
+      '<span class="shop-name">' + esc(s.name) + '</span>' +
+      '<button type="button" class="shop-del" data-act="shopdel" data-id="' + s.id + '" aria-label="삭제">✕</button>' +
+    '</div>';
+  }).join("");
+}
+
+/* ══════════════════════ 공통 ══════════════════════ */
+var toastTimer = null;
+function toast(msg){
+  var t = $("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2200);
+}
+function showTab(name){
+  ["today", "fridge", "recipes", "shop"].forEach(function(t){
+    var el = $("tab-" + t);
+    if(el) el.hidden = (t !== name);
+  });
+  var btns = document.querySelectorAll(".tabbar button");
+  for(var i = 0; i < btns.length; i++){
+    btns[i].classList.toggle("on", btns[i].getAttribute("data-tab") === name);
+  }
+  window.scrollTo(0, 0);
+}
+function findItem(id){
+  for(var i = 0; i < S.items.length; i++) if(S.items[i].id === id) return S.items[i];
+  return null;
+}
+function editItem(id){
+  var it = findItem(id);
+  if(!it) return;
+  $("editId").value = it.id;
+  $("fName").value = it.name;
+  $("fLoc").value = it.loc;
+  $("fStatus").value = it.status;
+  $("fQty").value = it.qty || "";
+  $("fExp").value = it.exp || "";
+  $("fMemo").value = it.memo || "";
+  $("itemFormTitle").textContent = "재료 고치기";
+  $("itemCancel").hidden = false;
+  $("itemFormBox").open = true;
+  $("itemFormBox").scrollIntoView({behavior:"smooth", block:"start"});
+}
+function resetForm(){
+  $("editId").value = "";
+  $("fName").value = "";
+  $("fQty").value = "";
+  $("fExp").value = "";
+  $("fMemo").value = "";
+  $("fStatus").value = "신선";
+  $("itemFormTitle").textContent = "새 재료 넣기";
+  $("itemCancel").hidden = true;
+}
+function renderAll(){
+  renderToday();
+  renderFridge();
+  renderRecipes();
+  renderShop();
+}
+
+/* ══════════════════════ 이벤트 ══════════════════════ */
+document.addEventListener("click", function(e){
+  var btn = e.target.closest("[data-act]");
+  if(btn){
+    var act = btn.getAttribute("data-act");
+    var id = btn.getAttribute("data-id");
+
+    if(act === "shake"){
+      pickRecipe(true);
+      renderToday();
+      $("menuCard").scrollIntoView({behavior:"smooth", block:"start"});
+      return;
+    }
+    if(act === "status"){
+      var it = findItem(id);
+      if(!it) return;
+      var st = btn.getAttribute("data-st");
+      it.status = st;
+      save(); renderAll();
+      toast(it.name + " · " + (st === "빨리" ? "빨리 먹기" : st === "부족" ? "거의 없음" : "신선") + "으로 바꿨어요");
+      return;
+    }
+    if(act === "done"){
+      var d = findItem(id);
+      if(!d) return;
+      if(!confirm('"' + d.name + '"을(를) 다 드셨나요?\n목록에서 지울게요.')) return;
+      S.items = S.items.filter(function(x){ return x.id !== id; });
+      save(); renderAll();
+      toast("목록에서 지웠어요");
+      return;
+    }
+    if(act === "edit"){ editItem(id); return; }
+    if(act === "ffilter"){ fFilter = btn.getAttribute("data-f"); renderFridge(); return; }
+    if(act === "rfilter"){ rFilter = btn.getAttribute("data-f"); renderRecipes(); return; }
+    if(act === "gofast"){ fFilter = "빨리 먹기"; showTab("fridge"); renderFridge(); return; }
+    if(act === "reset"){
+      if(!confirm("처음 재료로 되돌릴까요?\n직접 넣으신 재료와 장보기 목록이 사라져요.")) return;
+      S = makeSeed(); save(); resetForm(); renderAll();
+      toast("처음 재료로 되돌렸어요");
+      return;
+    }
+    if(act === "shopcheck"){
+      var s = S.shop.filter(function(x){ return x.id === id; })[0];
+      if(!s) return;
+      s.done = !s.done; save(); renderShop();
+      return;
+    }
+    if(act === "shopdel"){
+      S.shop = S.shop.filter(function(x){ return x.id !== id; });
+      save(); renderShop();
+      return;
+    }
+    if(act === "shopclear"){
+      var n = S.shop.filter(function(x){ return x.done; }).length;
+      if(!n){ toast("체크한 것이 없어요"); return; }
+      S.shop = S.shop.filter(function(x){ return !x.done; });
+      save(); renderShop();
+      toast(n + "개를 지웠어요");
+      return;
+    }
+  }
+
+  var tabBtn = e.target.closest("[data-tab]");
+  if(tabBtn){
+    showTab(tabBtn.getAttribute("data-tab"));
+    return;
+  }
+});
+
+$("goToday").addEventListener("click", function(){
+  showTab("today");
+  pickRecipe(true);
+  renderToday();
+});
+
+$("itemForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var name = $("fName").value.trim();
+  if(!name){ toast("재료 이름을 적어 주세요"); $("fName").focus(); return; }
+  var editId = $("editId").value;
+  if(editId){
+    var it = findItem(editId);
+    if(it){
+      it.name = name;
+      it.loc = $("fLoc").value;
+      it.status = $("fStatus").value;
+      it.qty = $("fQty").value.trim();
+      it.exp = $("fExp").value;
+      it.memo = $("fMemo").value.trim();
+      if(!it.emoji) it.emoji = "🍽";
+    }
+    toast("고쳤어요");
+  }else{
+    S.items.unshift({
+      id: uid(), name: name, emoji: "🍽", loc: $("fLoc").value, status: $("fStatus").value,
+      qty: $("fQty").value.trim(), exp: $("fExp").value, memo: $("fMemo").value.trim(), warn: false
+    });
+    toast("냉장고에 넣어 뒀어요");
+  }
+  save();
+  resetForm();
+  $("itemFormBox").open = false;
+  renderAll();
+});
+
+$("itemCancel").addEventListener("click", function(){
+  resetForm();
+  $("itemFormBox").open = false;
+});
+
+$("shopForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var n = $("shopName").value.trim();
+  if(!n){ toast("살 것을 적어 주세요"); $("shopName").focus(); return; }
+  S.shop.push({ id: uid(), name: n, done: false });
+  $("shopName").value = "";
+  save(); renderShop();
+  toast("장보기 목록에 넣었어요");
+});
+
+/* ══════════════════════ 시작 ══════════════════════ */
+(function init(){
+  var d = new Date();
+  var wd = ["일","월","화","수","목","금","토"][d.getDay()];
+  $("topDate").textContent = (d.getMonth() + 1) + "월 " + d.getDate() + "일 " + wd + "요일";
+  pickRecipe(false);
+  renderAll();
+})();
+})();
+</script>
+</body>
+</html>
