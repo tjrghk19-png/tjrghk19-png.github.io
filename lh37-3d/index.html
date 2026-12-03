@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>김해율하2 LH 1단지 37형 · 3D 집 배치 뷰어</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; height: 100%; overflow: hidden; font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; background: #141820; color: #f8fafc; }
+    #canvas-wrap { position: fixed; inset: 0; }
+    .top-bar {
+      position: fixed; top: 10px; left: 10px; right: 10px; z-index: 20;
+      display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: space-between;
+      pointer-events: none;
+    }
+    .pill {
+      pointer-events: auto;
+      background: rgba(20, 24, 32, 0.84); backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.14); border-radius: 14px;
+      padding: 8px 12px; font-size: 12px; line-height: 1.35;
+    }
+    .title-pill b { font-size: 13px; color: #fde68a; }
+    .controls {
+      position: fixed; bottom: 12px; left: 10px; right: 10px; z-index: 20;
+      display: flex; flex-wrap: wrap; gap: 6px; justify-content: center;
+      pointer-events: none;
+    }
+    .btn {
+      pointer-events: auto;
+      background: rgba(25, 30, 42, 0.9); color: #e2e8f0;
+      border: 1px solid rgba(255,255,255,0.16); border-radius: 999px;
+      padding: 8px 12px; font-size: 12px; font-weight: 600; cursor: pointer;
+      backdrop-filter: blur(8px);
+    }
+    .btn.active { background: #f472b6; color: #111827; border-color: #f472b6; }
+    #info-card {
+      position: fixed; left: 12px; right: 12px; bottom: 64px; z-index: 30;
+      max-width: 420px; margin: 0 auto;
+      background: rgba(17, 24, 39, 0.95); border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 16px; padding: 13px 15px; display: none;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+    }
+    #info-card h3 { font-size: 14px; color: #fde68a; margin-bottom: 4px; }
+    #info-card .dim { font-size: 12px; color: #93c5fd; margin-bottom: 6px; font-weight: 600; }
+    #info-card p { font-size: 12.5px; color: #e5e7eb; line-height: 1.45; }
+    #info-card .close-btn {
+      position: absolute; top: 10px; right: 12px; background: none; border: none;
+      color: #9ca3af; font-size: 16px; cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div id="canvas-wrap"></div>
+
+  <div class="top-bar">
+    <div class="pill title-pill">
+      <b>🏠 김해율하2 LH 1단지 37형 (104동 107호)</b><br/>
+      손가락/마우스로 360° 회전 · 두 손가락 확대 · 가구 터치 시 치수/추천템 표시
+    </div>
+    <button class="btn" id="toggle-walls">벽 낮추기</button>
+  </div>
+
+  <div id="info-card">
+    <button class="close-btn" id="close-info">✕</button>
+    <h3 id="info-title"></h3>
+    <div class="dim" id="info-dim"></div>
+    <p id="info-desc"></p>
+  </div>
+
+  <div class="controls">
+    <button class="btn active" data-view="all">전체 3D</button>
+    <button class="btn" data-view="bedroom">작은방(침대·행거)</button>
+    <button class="btn" data-view="kitchen">주방(냉장고·인덕션)</button>
+    <button class="btn" data-view="balcony">베란다(세탁기·팬트리)</button>
+    <button class="btn" data-view="entrance">현관(도어맨·도어가드)</button>
+    <button class="btn" data-view="living">거실(아기방·커튼)</button>
+  </div>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+    const wrap = document.getElementById('canvas-wrap');
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x141820);
+
+    const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
+    camera.position.set(5.8, 6.2, 6.4);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.shadowMap.enabled = true;
+    wrap.appendChild(renderer.domElement);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.07;
+    controls.maxPolarAngle = Math.PI / 2 - 0.04;
+    controls.target.set(0, 0.4, 0);
+
+    // Lights
+    scene.add(new THREE.AmbientLight(0xffffff, 0.72));
+    const dirLight = new THREE.DirectionalLight(0xfff7ed, 0.95);
+    dirLight.position.set(5, 9, 5);
+    dirLight.castShadow = true;
+    scene.add(dirLight);
+
+    // Scale: 1 unit = 1m (centered around house 6.2m x 6.0m)
+    const floorGroup = new THREE.Group();
+    const wallGroup = new THREE.Group();
+    const interactiveMeshes = [];
+    scene.add(floorGroup, wallGroup);
+
+    function addFloor(x, z, w, d, color) {
+      const geo = new THREE.BoxGeometry(w, 0.06, d);
+      const mat = new THREE.MeshStandardMaterial({ color, roughness: 0.85 });
+      const m = new THREE.Mesh(geo, mat);
+      m.position.set(x, -0.03, z);
+      m.receiveShadow = true;
+      floorGroup.add(m);
+    }
+
+    function addWall(x, z, w, h, d, color = 0xe2e8f0) {
+      const geo = new THREE.BoxGeometry(w, h, d);
+      const mat = new THREE.MeshStandardMaterial({ color, roughness: 0.7, transparent: true, opacity: 0.9 });
+      const m = new THREE.Mesh(geo, mat);
+      m.position.set(x, h / 2, z);
+      wallGroup.add(m);
+      return m;
+    }
+
+    function addItem({ x, y = 0, z, w, h, d, color, title, dim, desc }) {
+      const geo = new THREE.BoxGeometry(w, h, d);
+      const mat = new THREE.MeshStandardMaterial({ color, roughness: 0.55 });
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.position.set(x, y + h / 2, z);
+      mesh.castShadow = true;
+      mesh.receiveShadow = true;
+      mesh.userData = { title, dim, desc };
+      scene.add(mesh);
+
+      const edges = new THREE.EdgesGeometry(geo);
+      const line = new THREE.LineSegments(edges, new THREE.LineBasicMaterial({ color: 0x0f172a, transparent: true, opacity: 0.35 }));
+      mesh.add(line);
+
+      interactiveMeshes.push(mesh);
+      return mesh;
+    }
+
+    // House footprint (x: -3.0 ~ +3.0, z: -3.0 ~ +3.0)
+    // Top-left: 작은방 (x: -3.0 ~ -0.8, z: -2.8 ~ -0.25) -> 2.2m x 2.55m
+    addFloor(-1.9, -1.525, 2.2, 2.55, 0xd6bfa3);
+    // Top-right: 거실/아기방 (x: -0.8 ~ +2.3, z: -2.8 ~ +0.8) -> 3.1m x 3.6m
+    addFloor(0.75, -1.0, 3.1, 3.6, 0xe7d3b7);
+    // Balcony (베란다, 창가 밖 x: -0.8 ~ +2.3, z: -4.0 ~ -2.8) -> 3.1m x 1.2m
+    addFloor(0.75, -3.4, 3.1, 1.2, 0xcbd5e1);
+    // Bottom-left: 주방/식당 (x: -3.0 ~ -0.2, z: -0.25 ~ +2.4) -> 2.8m x 2.65m
+    addFloor(-1.6, 1.075, 2.8, 2.65, 0xd8c3a5);
+    // Bottom-right: 욕실 + 현관 (x: -0.2 ~ +2.3, z: +0.8 ~ +2.4)
+    addFloor(1.05, 1.6, 2.5, 1.6, 0x94a3b8);
+
+    // Outer & inner walls (height 2.2m)
+    const H = 2.2;
+    addWall(-3.0, -0.2, 0.1, H, 5.2); // left wall
+    addWall(2.3, -0.8, 0.1, H, 6.4);  // right wall
+    addWall(-0.8, -1.65, 0.08, H, 2.3); // bedroom-living divider
+    addWall(-1.9, -2.8, 2.2, H, 0.1);   // bedroom top
+    addWall(-1.9, -0.25, 1.2, H, 0.08); // bedroom bottom (door on right side)
+    addWall(0.75, -4.0, 3.1, H, 0.1);   // balcony outer
+
+    // 1. 작은방: 코웨이 퀸 침대 (150x200cm) + 시스템 행거 (100x40x210cm)
+    addItem({
+      x: -1.9, z: -1.95, w: 2.0, h: 0.45, d: 1.5, color: 0xf8fafc,
+      title: '🛏️ 코웨이 헤드리스 퀸 침대 (CFQ-F04)',
+      dim: '150 × 200 cm (작은방 내경 215×255cm)',
+      desc: '창가 쪽에 가로로 붙이면 문 쪽으로 세로 약 105cm가 남아 동선이 여유로워요.'
+    });
+    addItem({
+      x: -2.4, z: -0.5, w: 1.0, h: 2.05, d: 0.4, color: 0x334155,
+      title: '👔 작은방 시스템 행거 (슈랙엣홈 3단)',
+      dim: '폭 100 × 깊이 40 × 높이 210 cm · 79,800원~',
+      desc: '오른쪽 방문 열림 반경(80~85cm)을 피한 왼쪽 아래 벽면 배치! 문과 부딪히지 않아요.'
+    });
+
+    // 2. 베란다: 통돌이 세탁기 + 큰 팬트리 선반
+    addItem({
+      x: 1.85, z: -3.55, w: 0.63, h: 0.97, d: 0.67, color: 0xf1f5f9,
+      title: '🧺 LG 통돌이 세탁기 15kg (TR15WV5)',
+      dim: '가로 63.2 × 깊이 67 × 높이 97 cm · 428,610원',
+      desc: '베란다 배수구 쪽 배치. 이불 빨래까지 가능한 15kg 슬림 폭 모델이에요.'
+    });
+    addItem({
+      x: -0.1, z: -3.72, w: 1.2, h: 1.8, d: 0.4, color: 0x64748b,
+      title: '📦 베란다 큰 팬트리 (스피드랙 5단)',
+      dim: '가로 120 × 깊이 40 × 높이 180 cm · 약 8~13만 원대',
+      desc: '세탁기 반대편 베란다 벽면 배치. 무볼트 조립식이라 LH 임대주택에서도 벽 손상 없이 써요.'
+    });
+
+    // 3. 거실(아기방) + 무타공 커튼
+    addItem({
+      x: 0.75, z: -2.75, w: 2.6, h: 2.1, d: 0.08, color: 0xd6ccc2,
+      title: '🪟 거실 무타공 암막커튼 (생활백서 ver.4)',
+      dim: '안뚫어고리 + 커튼봉 풀세트 · 44,900원',
+      desc: '창틀 틈에 끼우는 안뚫어고리 방식이라 못 박지 않고 튼튼하게 달 수 있어요.'
+    });
+    addItem({
+      x: 1.65, z: -2.0, w: 0.75, h: 0.85, d: 1.25, color: 0xfef3c7,
+      title: '👶 주원이 아기침대',
+      dim: '75 × 125 cm (거실 안쪽 코너)',
+      desc: '거실 한쪽 코너에 아기침대와 베이비장을 나란히 배치하는 구성이에요.'
+    });
+    addItem({
+      x: 0.2, z: -0.7, w: 2.0, h: 0.04, d: 1.4, color: 0xfde68a,
+      title: '🧸 거실 놀이매트 (아기 놀이존)',
+      dim: '200 × 140 cm',
+      desc: '남서향 햇빛이 잘 드는 거실 중앙 공간이에요.'
+    });
+
+    // 4. 주방: 단차형 스탠드 인덕션 + 슬림 냉장고 + 식탁
+    addItem({
+      x: -2.6, z: 0.6, w: 0.6, h: 0.85, d: 1.6, color: 0xf8fafc,
+      title: '🚰 기존 싱크대 (IMG_4203 실측)',
+      dim: '깊이 약 60 cm',
+      desc: '싱크대 오른쪽이 한 단 내려간 단차형 레인지 자리예요.'
+    });
+    addItem({
+      x: -2.6, z: 1.75, w: 0.6, h: 0.15, d: 0.52, color: 0x1e293b,
+      title: '🍳 스탠드형 3구 인덕션 (경동나비엔 ERI-4003AN)',
+      dim: '59 × 52 cm (220V 코드식 프리스탠딩) · 479,000원',
+      desc: '타공 없는 단차 자리에 그대로 올려 오른쪽 벽 2구 콘센트에 바로 꽂아 써요.'
+    });
+    addItem({
+      x: -1.4, z: 2.05, w: 0.9, h: 1.77, d: 0.66, color: 0xcbd5e1,
+      title: '🧊 슬림 냉장고 (위니아 521L / 쿠쿠 477L)',
+      dim: '폭 90 × 깊이 66~69.8 × 높이 177 cm · 62.8만~85.5만 원',
+      desc: '싱크대~중문 사이 배치. 깊이 66~70cm 슬림형이라 중문 앞 통로를 막지 않아요.'
+    });
+    addItem({
+      x: -1.2, z: 0.55, w: 0.9, h: 0.74, d: 0.7, color: 0xd97706,
+      title: '🍽️ 2인 식탁',
+      dim: '90 × 70 cm',
+      desc: '주방 중앙 식사 공간이에요.'
+    });
+
+    // 5. 현관: 무타공 도어맨 + 강아지 도어가드
+    addItem({
+      x: 1.3, z: 2.32, w: 0.9, h: 2.05, d: 0.08, color: 0x475569,
+      title: '🚪 현관문 + 무타공 도어맨 (도어클로저)',
+      dim: '무타공마켓 자동 문닫힘 · 4,900원 (예산 5만 원 이하)',
+      desc: '못 없이 붙이는 와이어/도어클로저로 현관문·중문이 자동으로 닫혀요.'
+    });
+    addItem({
+      x: 0.5, z: 1.15, w: 1.1, h: 0.84, d: 0.05, color: 0xf472b6,
+      title: '🐶 현관 강아지 도어가드 (레브망/무타공 안전문)',
+      dim: '폭 최대 140 × 높이 84 cm · 25,000~55,000원',
+      desc: '중문 앞에 무타공으로 설치해 해삼이·주원이 현관 돌발 외출을 막아줘요.'
+    });
+
+    // Toggle walls
+    let wallsLow = false;
+    const toggleBtn = document.getElementById('toggle-walls');
+    toggleBtn.addEventListener('click', () => {
+      wallsLow = !wallsLow;
+      wallGroup.children.forEach(w => {
+        w.scale.y = wallsLow ? 0.18 : 1;
+        w.position.y = (2.2 * w.scale.y) / 2;
+      });
+      toggleBtn.textContent = wallsLow ? '벽 세우기' : '벽 낮추기';
+    });
+
+    // Camera presets
+    const views = {
+      all: { pos: [5.8, 6.2, 6.4], target: [-0.2, 0.4, -0.3] },
+      bedroom: { pos: [-3.8, 3.4, -3.2], target: [-1.9, 0.5, -1.3] },
+      kitchen: { pos: [-4.0, 3.2, 3.2], target: [-1.7, 0.6, 1.3] },
+      balcony: { pos: [2.2, 3.4, -5.8], target: [0.8, 0.6, -3.4] },
+      entrance: { pos: [2.8, 2.8, 4.2], target: [0.8, 0.6, 1.7] },
+      living: { pos: [3.6, 3.6, 1.2], target: [0.8, 0.5, -1.2] }
+    };
+
+    document.querySelectorAll('.btn[data-view]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.btn[data-view]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const v = views[btn.dataset.view];
+        camera.position.set(...v.pos);
+        controls.target.set(...v.target);
+        controls.update();
+      });
+    });
+
+    // Raycaster for item click/tap
+    const raycaster = new THREE.Raycaster();
+    const pointer = new THREE.Vector2();
+    const infoCard = document.getElementById('info-card');
+    document.getElementById('close-info').addEventListener('click', () => { infoCard.style.display = 'none'; });
+
+    let downPos = { x: 0, y: 0 };
+    renderer.domElement.addEventListener('pointerdown', e => { downPos = { x: e.clientX, y: e.clientY }; });
+    renderer.domElement.addEventListener('pointerup', e => {
+      if (Math.hypot(e.clientX - downPos.x, e.clientY - downPos.y) > 8) return;
+      pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
+      pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
+      raycaster.setFromCamera(pointer, camera);
+      const hits = raycaster.intersectObjects(interactiveMeshes);
+      if (hits.length > 0) {
+        const d = hits[0].object.userData;
+        document.getElementById('info-title').textContent = d.title;
+        document.getElementById('info-dim').textContent = d.dim;
+        document.getElementById('info-desc').textContent = d.desc;
+        infoCard.style.display = 'block';
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    function animate() {
+      requestAnimationFrame(animate);
+      controls.update();
+      renderer.render(scene, camera);
+    }
+    animate();
+  </script>
+</body>
+</html>
