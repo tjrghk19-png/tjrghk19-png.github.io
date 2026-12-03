@@ -314,7 +314,7 @@
           <input type="number" id="newPrice" placeholder="가격 (원)" inputmode="numeric">
           <select id="newCat">
             <option value="FRUIT">과일</option>
-            <option value="SNACKS" selected>과자/간식</option>
+            <option value="SNACKS" selected>과자·간식</option><option value="BAKERY">빵·디저트</option>
             <option value="FOOD">푸드</option>
             <option value="DRINKS">음료</option>
             <option value="MILK">우유</option>
@@ -395,40 +395,102 @@
 <script>
 const CAT_LABELS = {
   ALL: "전체",
-  FRUIT: "🍎 과일",
-  SNACKS: "🍪 과자/간식",
-  FOOD: "🍙 푸드",
+  FRUIT: "🍎 과일·채소",
+  SNACKS: "🍪 과자·간식",
+  BAKERY: "🥐 빵·디저트",
+  FOOD: "🍙 도시락·푸드",
   DRINKS: "🥤 음료",
-  MILK: "🥛 우유",
+  MILK: "🥛 우유·유제품",
   ICE_CREAM: "🍦 아이스크림",
-  HOUSEHOLD: "🧻 생활용품"
+  HOUSEHOLD: "🧻 생활·문구"
 };
 
 const DEFAULT_PRODUCTS = [
-  { id: "apple", name: "사과", price: 800, category: "FRUIT", emoji: "🍎", barcode: "" },
-  { id: "banana", name: "바나나", price: 1000, category: "FRUIT", emoji: "🍌", barcode: "" },
-  { id: "strawberry", name: "딸기", price: 1500, category: "FRUIT", emoji: "🍓", barcode: "" },
+  // 과일·채소 (10)
+  { id: "apple", name: "사과", price: 1500, category: "FRUIT", emoji: "🍎", barcode: "" },
+  { id: "banana", name: "바나나", price: 2000, category: "FRUIT", emoji: "🍌", barcode: "" },
+  { id: "strawberry", name: "딸기", price: 3500, category: "FRUIT", emoji: "🍓", barcode: "" },
+  { id: "grape", name: "포도", price: 3000, category: "FRUIT", emoji: "🍇", barcode: "" },
+  { id: "tangerine", name: "귤", price: 1200, category: "FRUIT", emoji: "🍊", barcode: "" },
+  { id: "watermelon", name: "수박", price: 5000, category: "FRUIT", emoji: "🍉", barcode: "" },
+  { id: "peach", name: "복숭아", price: 2500, category: "FRUIT", emoji: "🍑", barcode: "" },
+  { id: "pineapple", name: "파인애플", price: 3500, category: "FRUIT", emoji: "🍍", barcode: "" },
+  { id: "tomato", name: "방울토마토", price: 2000, category: "FRUIT", emoji: "🍅", barcode: "" },
+  { id: "corn", name: "옥수수", price: 1500, category: "FRUIT", emoji: "🌽", barcode: "" },
+
+  // 과자·간식 (12)
+  { id: "chips", name: "감자칩", price: 1700, category: "SNACKS", emoji: "🥔", barcode: "" },
+  { id: "cookies", name: "초코쿠키", price: 1500, category: "SNACKS", emoji: "🍪", barcode: "" },
+  { id: "gummy", name: "과일젤리", price: 1200, category: "SNACKS", emoji: "🍬", barcode: "" },
+  { id: "chocolate", name: "초콜릿", price: 1500, category: "SNACKS", emoji: "🍫", barcode: "" },
+  { id: "popcorn", name: "팝콘", price: 1800, category: "SNACKS", emoji: "🍿", barcode: "" },
+  { id: "lollipop", name: "막대사탕", price: 500, category: "SNACKS", emoji: "🍭", barcode: "" },
+  { id: "pretzel", name: "프레첼", price: 1500, category: "SNACKS", emoji: "🥨", barcode: "" },
+  { id: "ricecracker", name: "아기 떡뻥", price: 2500, category: "SNACKS", emoji: "🍘", barcode: "" },
+  { id: "pudding", name: "푸딩", price: 1800, category: "SNACKS", emoji: "🍮", barcode: "" },
+  { id: "peanuts", name: "견과류믹스", price: 2000, category: "SNACKS", emoji: "🥜", barcode: "" },
+  { id: "chewinggum", name: "풍선껌", price: 800, category: "SNACKS", emoji: "🫧", barcode: "" },
+  { id: "honeybutter", name: "꿀꽈배기", price: 1600, category: "SNACKS", emoji: "🍯", barcode: "" },
+
+  // 빵·디저트 (8)
+  { id: "croissant", name: "크루아상", price: 2200, category: "BAKERY", emoji: "🥐", barcode: "" },
+  { id: "donut", name: "딸기도넛", price: 1800, category: "BAKERY", emoji: "🍩", barcode: "" },
+  { id: "cupcake", name: "컵케이크", price: 2500, category: "BAKERY", emoji: "🧁", barcode: "" },
+  { id: "shortcake", name: "조각케이크", price: 4500, category: "BAKERY", emoji: "🍰", barcode: "" },
+  { id: "bread", name: "식빵", price: 3000, category: "BAKERY", emoji: "🍞", barcode: "" },
+  { id: "bagel", name: "베이글", price: 2300, category: "BAKERY", emoji: "🥯", barcode: "" },
+  { id: "waffle", name: "와플", price: 2000, category: "BAKERY", emoji: "🧇", barcode: "" },
+  { id: "pancake", name: "핫케이크", price: 2500, category: "BAKERY", emoji: "🥞", barcode: "" },
+
+  // 도시락·푸드 (10)
   { id: "rice", name: "삼각김밥", price: 1300, category: "FOOD", emoji: "🍙", barcode: "" },
   { id: "noodles", name: "컵라면", price: 1500, category: "FOOD", emoji: "🍜", barcode: "" },
-  { id: "sandwich", name: "샌드위치", price: 2000, category: "FOOD", emoji: "🥪", barcode: "" },
-  { id: "chips", name: "감자칩", price: 1200, category: "SNACKS", emoji: "🥔", barcode: "" },
-  { id: "cookies", name: "초코쿠키", price: 1000, category: "SNACKS", emoji: "🍪", barcode: "" },
-  { id: "gummy", name: "젤리", price: 800, category: "SNACKS", emoji: "🍬", barcode: "" },
-  { id: "ice-cup", name: "딸기 아이스크림", price: 1500, category: "ICE_CREAM", emoji: "🍨", barcode: "" },
-  { id: "ice-bar", name: "초코 아이스크림바", price: 1200, category: "ICE_CREAM", emoji: "🍫", barcode: "" },
-  { id: "ice-cone", name: "바닐라콘", price: 1800, category: "ICE_CREAM", emoji: "🍦", barcode: "" },
-  { id: "water", name: "생수", price: 700, category: "DRINKS", emoji: "💧", barcode: "" },
-  { id: "juice", name: "오렌지주스", price: 1400, category: "DRINKS", emoji: "🍊", barcode: "" },
-  { id: "cola", name: "콜라", price: 1200, category: "DRINKS", emoji: "🥤", barcode: "" },
+  { id: "sandwich", name: "샌드위치", price: 2800, category: "FOOD", emoji: "🥪", barcode: "" },
+  { id: "gimbap", name: "줄김밥", price: 3200, category: "FOOD", emoji: "🍣", barcode: "" },
+  { id: "bento", name: "편의점 도시락", price: 4900, category: "FOOD", emoji: "🍱", barcode: "" },
+  { id: "hotdog", name: "핫도그", price: 2200, category: "FOOD", emoji: "🌭", barcode: "" },
+  { id: "burger", name: "햄버거", price: 3500, category: "FOOD", emoji: "🍔", barcode: "" },
+  { id: "pizza", name: "피자빵", price: 2500, category: "FOOD", emoji: "🍕", barcode: "" },
+  { id: "chicken", name: "치킨너겟", price: 3000, category: "FOOD", emoji: "🍗", barcode: "" },
+  { id: "egg", name: "구운계란 2구", price: 1800, category: "FOOD", emoji: "🥚", barcode: "" },
+
+  // 음료 (9)
+  { id: "water", name: "생수", price: 800, category: "DRINKS", emoji: "💧", barcode: "" },
+  { id: "juice", name: "오렌지주스", price: 1500, category: "DRINKS", emoji: "🍊", barcode: "" },
+  { id: "applejuice", name: "사과주스", price: 1500, category: "DRINKS", emoji: "🧃", barcode: "" },
+  { id: "cola", name: "콜라", price: 1600, category: "DRINKS", emoji: "🥤", barcode: "" },
+  { id: "cider", name: "사이다", price: 1600, category: "DRINKS", emoji: "🫧", barcode: "" },
+  { id: "coffee", name: "아이스아메리카노", price: 2000, category: "DRINKS", emoji: "🧋", barcode: "" },
+  { id: "tea", name: "보리차", price: 1400, category: "DRINKS", emoji: "🍵", barcode: "" },
+  { id: "sparkling", name: "탄산수", price: 1300, category: "DRINKS", emoji: "🧊", barcode: "" },
+  { id: "smoothie", name: "딸기스무디", price: 2500, category: "DRINKS", emoji: "🍓", barcode: "" },
+
+  // 우유·유제품 (6)
   { id: "plain-milk", name: "흰 우유", price: 1200, category: "MILK", emoji: "🥛", barcode: "" },
   { id: "chocolate-milk", name: "초코우유", price: 1500, category: "MILK", emoji: "🤎", barcode: "" },
   { id: "strawberry-milk", name: "딸기우유", price: 1500, category: "MILK", emoji: "🩷", barcode: "" },
+  { id: "banana-milk", name: "바나나우유", price: 1700, category: "MILK", emoji: "💛", barcode: "" },
+  { id: "yogurt", name: "요거트", price: 1400, category: "MILK", emoji: "🥣", barcode: "" },
+  { id: "cheese", name: "스트링치즈", price: 1500, category: "MILK", emoji: "🧀", barcode: "" },
+
+  // 아이스크림 (6)
+  { id: "ice-cup", name: "딸기 아이스크림", price: 1800, category: "ICE_CREAM", emoji: "🍨", barcode: "" },
+  { id: "ice-bar", name: "초코 아이스크림바", price: 1200, category: "ICE_CREAM", emoji: "🍫", barcode: "" },
+  { id: "ice-cone", name: "바닐라콘", price: 2000, category: "ICE_CREAM", emoji: "🍦", barcode: "" },
+  { id: "shaved-ice", name: "컵빙수", price: 2800, category: "ICE_CREAM", emoji: "🍧", barcode: "" },
+  { id: "melon-bar", name: "메론바", price: 1200, category: "ICE_CREAM", emoji: "🍈", barcode: "" },
+  { id: "soda-bar", name: "소다바", price: 1000, category: "ICE_CREAM", emoji: "🩵", barcode: "" },
+
+  // 생활·문구 (6)
   { id: "paper", name: "두루마리 휴지", price: 1200, category: "HOUSEHOLD", emoji: "🧻", barcode: "" },
-  { id: "toothbrush", name: "칫솔", price: 1500, category: "HOUSEHOLD", emoji: "🪥", barcode: "" },
-  { id: "soap", name: "비누", price: 1000, category: "HOUSEHOLD", emoji: "🧼", barcode: "" }
+  { id: "wetwipe", name: "물티슈", price: 1500, category: "HOUSEHOLD", emoji: "🫧", barcode: "" },
+  { id: "toothbrush", name: "어린이 칫솔", price: 1800, category: "HOUSEHOLD", emoji: "🪥", barcode: "" },
+  { id: "soap", name: "비누", price: 1200, category: "HOUSEHOLD", emoji: "🧼", barcode: "" },
+  { id: "bandaid", name: "캐릭터 밴드", price: 2000, category: "HOUSEHOLD", emoji: "🩹", barcode: "" },
+  { id: "toy", name: "미니 자동차", price: 3500, category: "HOUSEHOLD", emoji: "🚗", barcode: "" }
 ];
 
-const K_PRODS = "juwon_store_products_v1";
+const K_PRODS = "juwon_store_products_v2";
 const K_HIST = "juwon_store_history_v1";
 
 function loadProducts() {
