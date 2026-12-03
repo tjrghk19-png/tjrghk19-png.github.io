@@ -450,11 +450,75 @@
     '</section>';
   }
 
+  /* ---------- 이유식 ---------- */
+  function renderIyusik() {
+    var iy = D.iyusik || {};
+    var menu = (iy.menuItems || []).map(function (m) { return '<li>' + m + '</li>'; }).join("");
+    var cubes = (iy.cubes || []).map(function (c) {
+      return '<div class="ins"><div class="h"><b>' + c.name + '</b><span class="state ok">' + c.days + '</span></div>' +
+        '<div class="n">' + c.tip + '</div></div>';
+    }).join("");
+    var links = (iy.links || []).map(function (l) {
+      return '<a href="' + l.url + '" target="_blank" rel="noopener"><span class="ic">🥄</span>' + l.label + '</a>';
+    }).join("");
+
+    return '<section class="panel" id="panel-iyusik">' +
+      '<div class="card pinkbg tight">' +
+        '<div class="card-head"><h2 class="card-title"><span class="dot" style="background:#ffb6c9"></span>' + (iy.menuTitle || "오늘의 이유식") + '</h2>' +
+          '<span class="card-more">' + (iy.stage || "초기 이유식") + '</span></div>' +
+        '<ul class="menu-list">' + menu + '</ul>' +
+        '<div class="links" style="margin-top:10px">' + links + '</div>' +
+      '</div>' +
+      '<div class="card tight">' +
+        '<div class="card-head"><h2 class="card-title"><span class="dot"></span>냉동 이유식 큐브 정리</h2><span class="card-more">가정용 14일 기준</span></div>' +
+        cubes +
+      '</div>' +
+      '<div class="note">' + (iy.note || "") + '</div>' +
+    '</section>';
+  }
+
+  /* ---------- 구직 ---------- */
+  function renderJobs() {
+    var jb = D.jobs || {};
+    var liveHtml = (jb.live || []).map(function (it) {
+      return '<div class="cd">' +
+        '<div class="dday ' + (it.cls || "soon") + '"><b>' + (it.dday || "모집") + '</b>' + (it.sub || "") + '</div>' +
+        '<div class="c-body">' +
+          '<div class="c-name"><a href="' + it.url + '" target="_blank" rel="noopener">' + it.title + ' →</a></div>' +
+          '<div class="c-kind">' + (it.org || "") + '</div>' +
+          '<div class="c-note">' + (it.note || "") + '</div>' +
+        '</div></div>';
+    }).join("");
+    var upcomingHtml = (jb.upcoming || []).map(function (u) {
+      return '<div class="ins"><div class="h"><b>' + u.name + '</b><span class="state wait">' + u.when + '</span></div>' +
+        '<div class="n">' + u.note + '</div></div>';
+    }).join("");
+    var portalsHtml = (jb.portals || []).map(function (p) {
+      return '<a href="' + p.url + '" target="_blank" rel="noopener"><span class="ic">' + (p.ic || "🔎") + '</span>' + p.label + '</a>';
+    }).join("");
+
+    return '<section class="panel" id="panel-jobs">' +
+      '<div class="card sky tight">' +
+        '<div class="card-head"><h2 class="card-title"><span class="dot" style="background:#5aa9dd"></span>2027년 8월 장유·대청동 이직</h2><span class="card-more">2027.06.01 자동감시</span></div>' +
+        '<p class="card-sub" style="margin-bottom:8px">' + (jb.goal || "") + '</p>' +
+        '<div class="links">' + portalsHtml + '</div>' +
+      '</div>' +
+      '<div class="card tight">' +
+        '<div class="card-head"><h2 class="card-title"><span class="dot"></span>현재 모집 중 공고 (' + (jb.live || []).length + '건)</h2><span class="card-more">누르면 공고 열림</span></div>' +
+        '<div class="cd-list">' + liveHtml + '</div>' +
+      '</div>' +
+      '<div class="card tight">' +
+        '<div class="card-head"><h2 class="card-title"><span class="dot" style="background:#ffb6c9"></span>예정·정기 채용</h2></div>' +
+        upcomingHtml +
+      '</div>' +
+    '</section>';
+  }
+
   /* ---------- 조립 ---------- */
   function renderAll(v) {
     renderHeader();
     renderProfile(v);
-    $("#content").innerHTML = renderHome() + renderChekhumdan() + renderJuwon() + renderJikgu() + renderJinong() +
+    $("#content").innerHTML = renderHome() + renderChekhumdan() + renderIyusik() + renderJuwon() + renderJikgu() + renderJobs() + renderJinong() +
       '<div class="foot">사랑이가 매일 아침 브리핑 때 갱신해요 · 마지막 업데이트 ' + (D.updatedLabel || "") +
       '<br>검색 노출 없음(noindex) · 비밀 주소로만 열려요</div>';
     paintProgress();

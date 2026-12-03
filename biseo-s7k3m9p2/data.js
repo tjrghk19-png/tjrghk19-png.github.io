@@ -305,6 +305,60 @@ window.BISEO_DATA = {
   },
 
   /* 지농 공부·브리핑 */
+  iyusik: {
+    stage: "초기 이유식 · 식재료 301종",
+    menuTitle: "12월 4일(금) · 애호박 무 미음",
+    menuItems: [
+      "애호박 무 미음 (소고기 또는 돼지고기 안심)",
+      "불린 쌀 20g · 물 200ml · 고기 10g · 애호박 10g",
+      "무 3~5g (첫날 1작은술, 먹인 뒤 2시간 관찰)",
+      "정제 카놀라유 2.5cc (식물성 오일)"
+    ],
+    cubes: [
+      { name: "쌀미음 베이스 큐브", days: "14일 이내", tip: "1회분씩 실리콘 트레이 소분 → 지퍼백 밀봉" },
+      { name: "소고기 · 돼지고기 안심 큐브", days: "14일 이내", tip: "삶아서 갈아 10~15g씩 소분, 육수는 미음용으로 분리" },
+      { name: "애호박 · 무 · 당근 채소 큐브", days: "14일 이내", tip: "무는 수분 많아 찌고 갈아 체에 살짝 걸러 소분" },
+      { name: "감자 등 전분 채소", days: "냉동 금지", tip: "냉동하면 식감·수분이 무너져 당일 조리 권장" }
+    ],
+    links: [
+      { label: "주원이 전용 이유식 노트 (301종·PIN 1013)", url: "https://tjrghk19-png.github.io/f71wi5zdo2w/" }
+    ],
+    note: "식단 변경이나 냉동실 큐브 체크할 내용 있으면 사랑이에게 바로 말씀해 주세요."
+  },
+  jobs: {
+    goal: "목표: 2027년 8월 출근 · 장유 대청동/율하 주 5일 주간 사무·총무·원무·행정·운영·지역농협/은행 계약직",
+    portals: [
+      { ic: "💼", label: "잡코리아", url: "https://www.jobkorea.co.kr/Search/?stext=%EA%B9%80%ED%95%B4+%EC%9E%A5%EC%9C%A0" },
+      { ic: "🔍", label: "사람인", url: "https://www.saramin.co.kr/zf_user/search?searchword=%EA%B9%80%ED%95%B4+%EC%9E%A5%EC%9C%A0" },
+      { ic: "📘", label: "인크루트", url: "https://search.incruit.com/list/search.asp?col=job&kw=%EA%B9%80%ED%95%B4+%EC%9E%A5%EC%9C%A0" },
+      { ic: "🏛️", label: "고용24", url: "https://www.work24.go.kr/" },
+      { ic: "🏙️", label: "김해시청", url: "https://www.gimhae.go.kr/" },
+      { ic: "🏢", label: "나라일터", url: "https://www.gojobs.go.kr/" },
+      { ic: "📋", label: "클린아이", url: "https://job.cleaneye.go.kr/" },
+      { ic: "🌾", label: "농협채용", url: "https://nonghyup.saramin.co.kr/" },
+      { ic: "📱", label: "알바몬", url: "https://www.albamon.com/total-search?keyword=%EA%B9%80%ED%95%B4+%EC%9E%A5%EC%9C%A0" },
+      { ic: "📱", label: "알바천국", url: "https://www.alba.co.kr/search?q=%EA%B9%80%ED%95%B4+%EC%9E%A5%EC%9C%A0" }
+    ],
+    live: [
+      { dday: "D-0", sub: "12/4", cls: "hot", title: "김해시도시개발공사 종합운동장팀 기간제 10명", org: "공공기관 · 연 3,000만↑", note: "11/26~12/4 오늘 마감", url: "https://gongjunmojob.com/jd/dae27b13-1b0a-4411-ada2-28df7351527d" },
+      { dday: "D-3", sub: "12/7", cls: "hot", title: "김해시 농촌활성화지원센터 직원 (인크루트)", org: "정규직 · 경력무관·초대졸↑", note: "조사·분석·통계 · ~12/7 마감", url: "https://job.incruit.com/jobdb_info/jobpost.asp?job=2611200003410" },
+      { dday: "D-4", sub: "12/8", cls: "hot", title: "김해문화의전당 하우스어셔(안내원) 기간제", org: "김해문화관광재단", note: "공연장 안내 · ~12/8 마감", url: "https://minzip.co.kr/jobs/public/81721" },
+      { dday: "D-4", sub: "12/8", cls: "hot", title: "김해시복지재단 시니어클럽 기간제 7명", org: "공공·복지 · 연 2,600만↑", note: "노인일자리 담당·시보 배부 · ~12/8 마감", url: "https://minzip.co.kr/jobs/public/81732" },
+      { dday: "D-6", sub: "12/10", cls: "soon", title: "김해시립김영원미술관 안내데스크·라운지 기간제", org: "김해문화관광재단", note: "12/3~12/10 마감 · 김해 거주자", url: "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?infoTypeCd=CLE&infoTypeGroup=tb_workinfocle&wantedAuthNo=20261130091150" },
+      { dday: "D-6", sub: "12/10", cls: "soon", title: "동부노인종합복지관 안전전담인력 기간제", org: "김해시복지재단 · 연 2,600만↑", note: "~12/10 마감", url: "https://gongjunmojob.com/jd/609d733e-b764-4839-af80-d67c0e3e599e" },
+      { dday: "D-7", sub: "12/11", cls: "soon", title: "스카이코어 수능관 율하점 독학관리 센터장", org: "율하동 · 연 ~3,500만", note: "잡코리아 · ~12/11 마감", url: "https://www.jobkorea.co.kr/Recruit/GI_Read/50350149" },
+      { dday: "D-8", sub: "12/12", cls: "soon", title: "롯데호텔앤리조트 김해 방재대리", org: "신문동 · 월 ~310만", note: "잡코리아 · ~12/12 마감", url: "https://www.jobkorea.co.kr/Recruit/GI_Read/50354952" },
+      { dday: "D-11", sub: "12/15", cls: "sky", title: "김해민속박물관 육아휴직 대체인력(학예·사무)", org: "김해문화원 · 월 ~260만", note: "잡코리아 · ~12/15 마감", url: "https://www.jobkorea.co.kr/Recruit/GI_Read/50461595" },
+      { dday: "D-21", sub: "12/25", cls: "sky", title: "마리스튜디오 김해점 상담실장", org: "연 3,000~3,300만", note: "잡코리아 · ~12/25 마감", url: "https://www.jobkorea.co.kr/Recruit/GI_Read/50429689" },
+      { dday: "상시", sub: "채용시", cls: "pink", title: "김해효사랑주간보호센터 사무원 (인크루트)", org: "계약직 · 신입·학력무관", note: "인크루트 바로지원", url: "https://job.incruit.com/jobdb_info/jobpost.asp?job=2611300003259" }
+    ],
+    upcoming: [
+      { name: "지역농협 · 은행 계약직", when: "수시/정기", note: "지역농협 금융텔러·창구 기간제 및 시중은행(농협·경남·부산) 창구 계약직" },
+      { name: "장유·김해시청·도서관 기간제", when: "연말~연초/분기", note: "행정지원·민원안내·도서관 자료실·보건소 기간제 정기 모집" },
+      { name: "대청동 사무·갑을장유병원 원무", when: "수시", note: "잡코리아·사람인·인크루트 주 5일 사무·총무·원무 수시 공고" },
+      { name: "롯데워터파크 캐스트", when: "매년 4~5월 예정", note: "겨울 비수기는 미모집, 여름 시즌 앞두고 대규모 채용" }
+    ]
+  },
   jinong: {
     dateLabel: "12월 3일 목요일 세트",
     items: [
