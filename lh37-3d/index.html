@@ -3,44 +3,44 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>김해율하2 LH 1단지 37형 · 3D 집 배치 뷰어</title>
+  <title>김해율하2 LH 1단지 37㎡ Aa · 104동 107호 실측 3D 배치도</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { width: 100%; height: 100%; overflow: hidden; font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; background: #141820; color: #f8fafc; }
+    html, body { width: 100%; height: 100%; overflow: hidden; font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; background: #111827; color: #f8fafc; }
     #canvas-wrap { position: fixed; inset: 0; }
     .top-bar {
       position: fixed; top: 10px; left: 10px; right: 10px; z-index: 20;
-      display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: space-between;
+      display: flex; flex-wrap: wrap; gap: 6px; align-items: flex-start; justify-content: space-between;
       pointer-events: none;
     }
     .pill {
       pointer-events: auto;
-      background: rgba(20, 24, 32, 0.84); backdrop-filter: blur(10px);
-      border: 1px solid rgba(255,255,255,0.14); border-radius: 14px;
-      padding: 8px 12px; font-size: 12px; line-height: 1.35;
+      background: rgba(17, 24, 39, 0.88); backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.16); border-radius: 14px;
+      padding: 8px 12px; font-size: 11.5px; line-height: 1.4;
     }
     .title-pill b { font-size: 13px; color: #fde68a; }
     .controls {
-      position: fixed; bottom: 12px; left: 10px; right: 10px; z-index: 20;
-      display: flex; flex-wrap: wrap; gap: 6px; justify-content: center;
+      position: fixed; bottom: 10px; left: 8px; right: 8px; z-index: 20;
+      display: flex; flex-wrap: wrap; gap: 5px; justify-content: center;
       pointer-events: none;
     }
     .btn {
       pointer-events: auto;
-      background: rgba(25, 30, 42, 0.9); color: #e2e8f0;
-      border: 1px solid rgba(255,255,255,0.16); border-radius: 999px;
-      padding: 8px 12px; font-size: 12px; font-weight: 600; cursor: pointer;
+      background: rgba(30, 41, 59, 0.92); color: #e2e8f0;
+      border: 1px solid rgba(255,255,255,0.18); border-radius: 999px;
+      padding: 7px 11px; font-size: 11.5px; font-weight: 600; cursor: pointer;
       backdrop-filter: blur(8px);
     }
     .btn.active { background: #f472b6; color: #111827; border-color: #f472b6; }
     #info-card {
-      position: fixed; left: 12px; right: 12px; bottom: 64px; z-index: 30;
-      max-width: 420px; margin: 0 auto;
-      background: rgba(17, 24, 39, 0.95); border: 1px solid rgba(255,255,255,0.18);
+      position: fixed; left: 12px; right: 12px; bottom: 62px; z-index: 30;
+      max-width: 440px; margin: 0 auto;
+      background: rgba(15, 23, 42, 0.96); border: 1px solid rgba(255,255,255,0.2);
       border-radius: 16px; padding: 13px 15px; display: none;
-      box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.5);
     }
-    #info-card h3 { font-size: 14px; color: #fde68a; margin-bottom: 4px; }
+    #info-card h3 { font-size: 14px; color: #fde68a; margin-bottom: 4px; padding-right: 22px; }
     #info-card .dim { font-size: 12px; color: #93c5fd; margin-bottom: 6px; font-weight: 600; }
     #info-card p { font-size: 12.5px; color: #e5e7eb; line-height: 1.45; }
     #info-card .close-btn {
@@ -54,8 +54,8 @@
 
   <div class="top-bar">
     <div class="pill title-pill">
-      <b>🏠 김해율하2 LH 1단지 37형 (104동 107호)</b><br/>
-      손가락/마우스로 360° 회전 · 두 손가락 확대 · 가구 터치 시 치수/추천템 표시
+      <b>🏠 김해율하2 LH 37㎡ Aa (104동 107호 실측 4.8×9.22m)</b><br/>
+      도면+현장사진 기준 · 드래그 360° 회전 · 가구 터치 시 치수/추천템 확인
     </div>
     <button class="btn" id="toggle-walls">벽 낮추기</button>
   </div>
@@ -69,11 +69,11 @@
 
   <div class="controls">
     <button class="btn active" data-view="all">전체 3D</button>
+    <button class="btn" data-view="entrance">현관(도어락·가드)</button>
     <button class="btn" data-view="bedroom">작은방(침대·행거)</button>
     <button class="btn" data-view="kitchen">주방(냉장고·인덕션)</button>
-    <button class="btn" data-view="balcony">베란다(세탁기·팬트리)</button>
-    <button class="btn" data-view="entrance">현관(도어맨·도어가드)</button>
     <button class="btn" data-view="living">거실(아기방·커튼)</button>
+    <button class="btn" data-view="balcony">베란다(세탁·팬트리·타일)</button>
   </div>
 
   <script type="importmap">
@@ -91,10 +91,10 @@
 
     const wrap = document.getElementById('canvas-wrap');
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x141820);
+    scene.background = new THREE.Color(0x111827);
 
-    const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
-    camera.position.set(5.8, 6.2, 6.4);
+    const camera = new THREE.PerspectiveCamera(44, window.innerWidth / window.innerHeight, 0.1, 100);
+    camera.position.set(6.8, 7.6, 7.4);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true });
     renderer.setSize(window.innerWidth, window.innerHeight);
@@ -104,36 +104,36 @@
 
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
-    controls.dampingFactor = 0.07;
+    controls.dampingFactor = 0.08;
     controls.maxPolarAngle = Math.PI / 2 - 0.04;
     controls.target.set(0, 0.4, 0);
 
-    // Lights
-    scene.add(new THREE.AmbientLight(0xffffff, 0.72));
-    const dirLight = new THREE.DirectionalLight(0xfff7ed, 0.95);
-    dirLight.position.set(5, 9, 5);
+    scene.add(new THREE.AmbientLight(0xffffff, 0.78));
+    const dirLight = new THREE.DirectionalLight(0xfffbeb, 0.95);
+    dirLight.position.set(6, 11, 7);
     dirLight.castShadow = true;
     scene.add(dirLight);
 
-    // Scale: 1 unit = 1m (centered around house 6.2m x 6.0m)
     const floorGroup = new THREE.Group();
     const wallGroup = new THREE.Group();
     const interactiveMeshes = [];
     scene.add(floorGroup, wallGroup);
 
     function addFloor(x, z, w, d, color) {
-      const geo = new THREE.BoxGeometry(w, 0.06, d);
-      const mat = new THREE.MeshStandardMaterial({ color, roughness: 0.85 });
-      const m = new THREE.Mesh(geo, mat);
+      const m = new THREE.Mesh(
+        new THREE.BoxGeometry(w, 0.06, d),
+        new THREE.MeshStandardMaterial({ color, roughness: 0.85 })
+      );
       m.position.set(x, -0.03, z);
       m.receiveShadow = true;
       floorGroup.add(m);
     }
 
-    function addWall(x, z, w, h, d, color = 0xe2e8f0) {
-      const geo = new THREE.BoxGeometry(w, h, d);
-      const mat = new THREE.MeshStandardMaterial({ color, roughness: 0.7, transparent: true, opacity: 0.9 });
-      const m = new THREE.Mesh(geo, mat);
+    function addWall(x, z, w, h, d, color = 0xe2e8f0, opacity = 0.88) {
+      const m = new THREE.Mesh(
+        new THREE.BoxGeometry(w, h, d),
+        new THREE.MeshStandardMaterial({ color, roughness: 0.75, transparent: true, opacity })
+      );
       m.position.set(x, h / 2, z);
       wallGroup.add(m);
       return m;
@@ -141,7 +141,7 @@
 
     function addItem({ x, y = 0, z, w, h, d, color, title, dim, desc }) {
       const geo = new THREE.BoxGeometry(w, h, d);
-      const mat = new THREE.MeshStandardMaterial({ color, roughness: 0.55 });
+      const mat = new THREE.MeshStandardMaterial({ color, roughness: 0.52 });
       const mesh = new THREE.Mesh(geo, mat);
       mesh.position.set(x, y + h / 2, z);
       mesh.castShadow = true;
@@ -152,145 +152,168 @@
       const edges = new THREE.EdgesGeometry(geo);
       const line = new THREE.LineSegments(edges, new THREE.LineBasicMaterial({ color: 0x0f172a, transparent: true, opacity: 0.35 }));
       mesh.add(line);
-
       interactiveMeshes.push(mesh);
       return mesh;
     }
 
-    // House footprint (x: -3.0 ~ +3.0, z: -3.0 ~ +3.0)
-    // Top-left: 작은방 (x: -3.0 ~ -0.8, z: -2.8 ~ -0.25) -> 2.2m x 2.55m
-    addFloor(-1.9, -1.525, 2.2, 2.55, 0xd6bfa3);
-    // Top-right: 거실/아기방 (x: -0.8 ~ +2.3, z: -2.8 ~ +0.8) -> 3.1m x 3.6m
-    addFloor(0.75, -1.0, 3.1, 3.6, 0xe7d3b7);
-    // Balcony (베란다, 창가 밖 x: -0.8 ~ +2.3, z: -4.0 ~ -2.8) -> 3.1m x 1.2m
-    addFloor(0.75, -3.4, 3.1, 1.2, 0xcbd5e1);
-    // Bottom-left: 주방/식당 (x: -3.0 ~ -0.2, z: -0.25 ~ +2.4) -> 2.8m x 2.65m
-    addFloor(-1.6, 1.075, 2.8, 2.65, 0xd8c3a5);
-    // Bottom-right: 욕실 + 현관 (x: -0.2 ~ +2.3, z: +0.8 ~ +2.4)
-    addFloor(1.05, 1.6, 2.5, 1.6, 0x94a3b8);
+    // ------------------------------------------------------------
+    // 실제 37㎡ Aa 도면(IMG_4220) + 104동 107호 사진(IMG_4203~4218) 실측!
+    // 전체 폭: 4.8m (x: -2.4 ~ +2.4)
+    // 전체 깊이: 9.22m (z: -4.61 복도쪽 ~ +4.61 발코니쪽)
+    //   - 북쪽 현관/작은방: z -4.61 ~ -1.91 (2.70m)
+    //   - 중간 주방/욕실:   z -1.91 ~ +0.29 (2.20m)
+    //   - 남쪽 거실/아기방: z +0.29 ~ +3.29 (3.00m)
+    //   - 맨아래 발코니:    z +3.29 ~ +4.61 (1.32m)
+    // ------------------------------------------------------------
 
-    // Outer & inner walls (height 2.2m)
+    // 1) 복도 (참고용, z: -5.8 ~ -4.61)
+    addFloor(0, -5.2, 4.8, 1.18, 0x64748b);
+
+    // 2) 현관 (x: -2.4 ~ +0.1, z: -4.61 ~ -1.91) -> AD/PD 코어(-2.4~-1.4) + 현관(1.5m)
+    addFloor(-0.65, -3.26, 1.5, 2.7, 0x94a3b8); // 현관 타일
+    addWall(-1.9, -3.26, 1.0, 2.2, 2.7, 0x475569, 0.95); // AD&PD 코어 블록
+
+    // 3) 작은방 / 부부침실 (x: +0.1 ~ +2.4, z: -4.61 ~ -1.91) -> 2.3m x 2.7m
+    addFloor(1.25, -3.26, 2.3, 2.7, 0xd6bfa3);
+
+    // 4) 주방/식당 (x: -2.4 ~ +0.7, z: -1.91 ~ +0.29) -> 3.1m x 2.2m
+    addFloor(-0.85, -0.81, 3.1, 2.2, 0xe2cfb5);
+
+    // 5) 욕실 (x: +0.7 ~ +2.4, z: -1.91 ~ +0.29) -> 1.7m x 2.2m
+    addFloor(1.55, -0.81, 1.7, 2.2, 0x93c5fd);
+
+    // 6) 거실 / 주원이 방 (x: -2.4 ~ +2.4, z: +0.29 ~ +3.29) -> 4.8m x 3.0m
+    addFloor(0, 1.79, 4.8, 3.0, 0xe8d5b7);
+
+    // 7) 발코니 (x: -2.4 ~ +2.4, z: +3.29 ~ +4.61) -> 4.8m x 1.32m
+    addFloor(0, 3.95, 4.8, 1.32, 0xcbd5e1);
+
+    // 외벽 & 내벽 (높이 2.2m)
     const H = 2.2;
-    addWall(-3.0, -0.2, 0.1, H, 5.2); // left wall
-    addWall(2.3, -0.8, 0.1, H, 6.4);  // right wall
-    addWall(-0.8, -1.65, 0.08, H, 2.3); // bedroom-living divider
-    addWall(-1.9, -2.8, 2.2, H, 0.1);   // bedroom top
-    addWall(-1.9, -0.25, 1.2, H, 0.08); // bedroom bottom (door on right side)
-    addWall(0.75, -4.0, 3.1, H, 0.1);   // balcony outer
+    addWall(-2.4, 0, 0.1, H, 9.22); // 좌측 외벽
+    addWall(2.4, 0, 0.1, H, 9.22);  // 우측 외벽
+    addWall(0, -4.61, 4.8, H, 0.1); // 상단(복도쪽) 외벽
+    addWall(0, 4.61, 4.8, 1.1, 0.1); // 하단(발코니 난간/창)
+    addWall(0.1, -3.26, 0.08, H, 2.7); // 현관-작은방 칸막이벽
+    addWall(1.6, -1.91, 1.6, H, 0.08); // 작은방-욕실 벽 (왼쪽 0.1~0.8 문 자리 비움)
+    addWall(0.7, -0.81, 0.08, H, 2.2); // 주방-욕실 벽
+    addWall(1.55, 0.29, 1.7, H, 0.08); // 욕실-거실 벽
 
-    // 1. 작은방: 코웨이 퀸 침대 (150x200cm) + 시스템 행거 (100x40x210cm)
+    // ---------------- 가구 및 입주템 실측 배치 ----------------
+
+    // [현관] 무타공 도어락 + 중문 + 강아지 도어가드
     addItem({
-      x: -1.9, z: -1.95, w: 2.0, h: 0.45, d: 1.5, color: 0xf8fafc,
+      x: -0.65, z: -4.52, w: 0.9, h: 2.05, d: 0.08, color: 0x334155,
+      title: '🔐 현관문 + 무타공 주키 도어락 (솔리티 WTS-700)',
+      dim: '61,800~64,800원 (현대HT TDL-L3002N 55,528원)',
+      desc: 'LH 제니스 방화문용 무타공 주키! 문에 구멍을 뚫지 않고 기존 손잡이 구멍만 그대로 써서 원상복구가 가능해요.'
+    });
+    addItem({
+      x: -0.65, z: -1.95, w: 1.35, h: 2.0, d: 0.06, color: 0xb45309,
+      title: '🚪 현관 3연동 중문 + 아기·해삼 도어가드',
+      dim: '레브망 롤 펫도어 23,250원 / 접이식 철제 3.5~5.5만 원',
+      desc: 'IMG_4203 사진 왼쪽의 갈색 중문 앞! 해삼이와 주원이가 현관으로 나가는 걸 막아줘요.'
+    });
+
+    // [작은방 2.3x2.7m] 코웨이 퀸 침대 + 시스템 행거 + 문 고정장치
+    addItem({
+      x: 1.58, z: -3.55, w: 1.5, h: 0.45, d: 2.0, color: 0xf8fafc,
       title: '🛏️ 코웨이 헤드리스 퀸 침대 (CFQ-F04)',
-      dim: '150 × 200 cm (작은방 내경 215×255cm)',
-      desc: '창가 쪽에 가로로 붙이면 문 쪽으로 세로 약 105cm가 남아 동선이 여유로워요.'
+      dim: '150 × 200 cm (방 내경 약 215 × 255 cm)',
+      desc: '오른쪽 벽+복도 창가 쪽으로 붙이면 왼쪽·아래쪽으로 폭 약 65cm / 문 앞 약 55cm 통로가 남아요.'
     });
     addItem({
-      x: -2.4, z: -0.5, w: 1.0, h: 2.05, d: 0.4, color: 0x334155,
-      title: '👔 작은방 시스템 행거 (슈랙엣홈 3단)',
+      x: 0.35, z: -3.85, w: 0.4, h: 2.05, d: 1.0, color: 0x475569,
+      title: '👔 시스템 행거 (슈랙엣홈 3단 슬림)',
       dim: '폭 100 × 깊이 40 × 높이 210 cm · 79,800원~',
-      desc: '오른쪽 방문 열림 반경(80~85cm)을 피한 왼쪽 아래 벽면 배치! 문과 부딪히지 않아요.'
+      desc: '방문(아래 왼쪽) 열림 반경과 겹치지 않게 위쪽 왼쪽 벽에 세로로 붙인 배치예요.'
+    });
+    addItem({
+      x: 0.55, z: -2.02, w: 0.14, h: 0.25, d: 0.08, color: 0xf472b6,
+      title: '🦶 안 떨어지는 아가드 하단형 도어스토퍼',
+      dim: '8,900원 (무타공 방문 고정장치)',
+      desc: 'U자 스펀지 대신 문 아래쪽에 붙여 발로 눌러 고정하는 방식이라 절대 빠지지 않아요.'
     });
 
-    // 2. 베란다: 통돌이 세탁기 + 큰 팬트리 선반
+    // [주방 IMG_4203 실측] 싱크대 + 단차형 인덕션 + 주방 잠금 + 슬림 냉장고 + 식탁
     addItem({
-      x: 1.85, z: -3.55, w: 0.63, h: 0.97, d: 0.67, color: 0xf1f5f9,
-      title: '🧺 LG 통돌이 세탁기 15kg (TR15WV5)',
-      dim: '가로 63.2 × 깊이 67 × 높이 97 cm · 428,610원',
-      desc: '베란다 배수구 쪽 배치. 이불 빨래까지 가능한 15kg 슬림 폭 모델이에요.'
+      x: -2.05, z: -1.15, w: 0.6, h: 0.85, d: 1.45, color: 0xf8fafc,
+      title: '🚰 기존 싱크대 + 자석 서랍 잠금장치',
+      dim: '깊이 60 cm · 아가드 자석 잠금 6입 19,900원',
+      desc: 'IMG_4203 실측 그대로! 중문 바로 아래 왼쪽 벽에 싱크대와 하부장 자석 안전잠금을 달아요.'
     });
     addItem({
-      x: -0.1, z: -3.72, w: 1.2, h: 1.8, d: 0.4, color: 0x64748b,
-      title: '📦 베란다 큰 팬트리 (스피드랙 5단)',
-      dim: '가로 120 × 깊이 40 × 높이 180 cm · 약 8~13만 원대',
-      desc: '세탁기 반대편 베란다 벽면 배치. 무볼트 조립식이라 LH 임대주택에서도 벽 손상 없이 써요.'
-    });
-
-    // 3. 거실(아기방) + 무타공 커튼
-    addItem({
-      x: 0.75, z: -2.75, w: 2.6, h: 2.1, d: 0.08, color: 0xd6ccc2,
-      title: '🪟 거실 무타공 암막커튼 (생활백서 ver.4)',
-      dim: '안뚫어고리 + 커튼봉 풀세트 · 44,900원',
-      desc: '창틀 틈에 끼우는 안뚫어고리 방식이라 못 박지 않고 튼튼하게 달 수 있어요.'
+      x: -2.05, z: -0.1, w: 0.52, h: 0.14, d: 0.55, color: 0x1e293b,
+      title: '🍳 고화력 2구 프리스탠딩 인덕션 (하츠 / 보랄)',
+      dim: '하츠 3000W 163,010원 · 보랄 2800W 79,800원',
+      desc: 'IMG_4203 싱크대 오른쪽 한 단 내려간 단차 자리! 220V 코드만 오른쪽 벽 콘센트에 꽂아 바로 써요.'
     });
     addItem({
-      x: 1.65, z: -2.0, w: 0.75, h: 0.85, d: 1.25, color: 0xfef3c7,
-      title: '👶 주원이 아기침대',
-      dim: '75 × 125 cm (거실 안쪽 코너)',
-      desc: '거실 한쪽 코너에 아기침대와 베이비장을 나란히 배치하는 구성이에요.'
-    });
-    addItem({
-      x: 0.2, z: -0.7, w: 2.0, h: 0.04, d: 1.4, color: 0xfde68a,
-      title: '🧸 거실 놀이매트 (아기 놀이존)',
-      dim: '200 × 140 cm',
-      desc: '남서향 햇빛이 잘 드는 거실 중앙 공간이에요.'
-    });
-
-    // 4. 주방: 단차형 스탠드 인덕션 + 슬림 냉장고 + 식탁
-    addItem({
-      x: -2.6, z: 0.6, w: 0.6, h: 0.85, d: 1.6, color: 0xf8fafc,
-      title: '🚰 기존 싱크대 (IMG_4203 실측)',
-      dim: '깊이 약 60 cm',
-      desc: '싱크대 오른쪽이 한 단 내려간 단차형 레인지 자리예요.'
-    });
-    addItem({
-      x: -2.6, z: 1.75, w: 0.6, h: 0.15, d: 0.52, color: 0x1e293b,
-      title: '🍳 스탠드형 3구 인덕션 (경동나비엔 ERI-4003AN)',
-      dim: '59 × 52 cm (220V 코드식 프리스탠딩) · 479,000원',
-      desc: '타공 없는 단차 자리에 그대로 올려 오른쪽 벽 2구 콘센트에 바로 꽂아 써요.'
-    });
-    addItem({
-      x: -1.4, z: 2.05, w: 0.9, h: 1.77, d: 0.66, color: 0xcbd5e1,
+      x: 0.2, z: -1.45, w: 0.85, h: 1.77, d: 0.68, color: 0xcbd5e1,
       title: '🧊 슬림 냉장고 (위니아 521L / 쿠쿠 477L)',
-      dim: '폭 90 × 깊이 66~69.8 × 높이 177 cm · 62.8만~85.5만 원',
-      desc: '싱크대~중문 사이 배치. 깊이 66~70cm 슬림형이라 중문 앞 통로를 막지 않아요.'
+      dim: '폭 85~90 × 깊이 66~69.8 × 높이 177 cm · 62.8만~85.5만',
+      desc: '주방 안쪽 동선을 막지 않는 슬림 깊이(66~70cm) 냉장고 배치예요.'
     });
     addItem({
-      x: -1.2, z: 0.55, w: 0.9, h: 0.74, d: 0.7, color: 0xd97706,
+      x: -0.8, z: 0.05, w: 0.9, h: 0.74, d: 0.7, color: 0xd97706,
       title: '🍽️ 2인 식탁',
       dim: '90 × 70 cm',
-      desc: '주방 중앙 식사 공간이에요.'
+      desc: '주방과 거실 경계 쪽 식사 공간이에요.'
     });
 
-    // 5. 현관: 무타공 도어맨 + 강아지 도어가드
+    // [거실 4.8x3.0m] 주원이 아기방 + 무타공 커튼
     addItem({
-      x: 1.3, z: 2.32, w: 0.9, h: 2.05, d: 0.08, color: 0x475569,
-      title: '🚪 현관문 + 무타공 도어맨 (도어클로저)',
-      dim: '무타공마켓 자동 문닫힘 · 4,900원 (예산 5만 원 이하)',
-      desc: '못 없이 붙이는 와이어/도어클로저로 현관문·중문이 자동으로 닫혀요.'
+      x: 1.65, z: 1.15, w: 1.25, h: 0.85, d: 0.75, color: 0xfef3c7,
+      title: '👶 주원이 아기침대 + 베이비장',
+      dim: '125 × 75 cm',
+      desc: '욕실 아래쪽 거실 코너에 아기침대를 두어 거실을 온전히 아기방으로 써요.'
     });
     addItem({
-      x: 0.5, z: 1.15, w: 1.1, h: 0.84, d: 0.05, color: 0xf472b6,
-      title: '🐶 현관 강아지 도어가드 (레브망/무타공 안전문)',
-      dim: '폭 최대 140 × 높이 84 cm · 25,000~55,000원',
-      desc: '중문 앞에 무타공으로 설치해 해삼이·주원이 현관 돌발 외출을 막아줘요.'
+      x: -0.2, z: 1.85, w: 2.2, h: 0.04, d: 1.6, color: 0xfde68a,
+      title: '🧸 거실 아기 놀이매트 존',
+      dim: '220 × 160 cm',
+      desc: '남서향 발코니 창 햇빛이 잘 들어오는 거실 중앙 놀이 공간이에요.'
+    });
+    addItem({
+      x: 0, z: 3.24, w: 3.8, h: 2.1, d: 0.08, color: 0xd6ccc2,
+      title: '🪟 거실 무타공 암막커튼 (생활백서 ver.4)',
+      dim: '안뚫어고리 + 커튼봉 풀세트 · 44,900원',
+      desc: 'IMG_4205 발코니 큰 창틀에 못 박지 않고 끼우는 안뚫어고리 커튼이에요.'
     });
 
-    // Toggle walls
-    let wallsLow = false;
-    const toggleBtn = document.getElementById('toggle-walls');
-    toggleBtn.addEventListener('click', () => {
-      wallsLow = !wallsLow;
-      wallGroup.children.forEach(w => {
-        w.scale.y = wallsLow ? 0.18 : 1;
-        w.position.y = (2.2 * w.scale.y) / 2;
-      });
-      toggleBtn.textContent = wallsLow ? '벽 세우기' : '벽 낮추기';
+    // [발코니 4.8x1.32m] 통돌이 세탁기 + 큰 팬트리 + 조립식 데크타일
+    addItem({
+      x: -1.9, z: 3.95, w: 0.65, h: 0.97, d: 0.67, color: 0xf1f5f9,
+      title: '🧺 LG 통돌이 세탁기 15kg (TR15WV5)',
+      dim: '63.2 × 67 × 97 cm · 428,610원',
+      desc: '발코니 왼쪽 배수구 쪽에 배치! 이불 빨래까지 가능한 15kg 슬림 폭이에요.'
+    });
+    addItem({
+      x: 1.65, z: 3.95, w: 1.2, h: 1.8, d: 0.45, color: 0x64748b,
+      title: '📦 베란다 큰 팬트리 (스피드랙 5단)',
+      dim: '폭 120 × 깊이 45 × 높이 180 cm · 8~13만 원대',
+      desc: 'IMG_4218 발코니 오른쪽 끝 벽면! 무볼트 조립식이라 튼튼하고 원상복구 걱정 없어요.'
+    });
+    addItem({
+      x: -0.1, z: 3.95, w: 2.3, h: 0.03, d: 1.15, color: 0x92400e,
+      title: '🟫 베란다 조립식 데크타일 (올웨이즈홈)',
+      dim: '120p (80p+40p) · 약 58,000원',
+      desc: '세탁기·팬트리 자리 뺀 발코니 실바닥(약 2.8㎡)에 깔아 맨발로 나가기 좋아요.'
     });
 
-    // Camera presets
+    // ---------------- 카메라 뷰 프리셋 ----------------
     const views = {
-      all: { pos: [5.8, 6.2, 6.4], target: [-0.2, 0.4, -0.3] },
-      bedroom: { pos: [-3.8, 3.4, -3.2], target: [-1.9, 0.5, -1.3] },
-      kitchen: { pos: [-4.0, 3.2, 3.2], target: [-1.7, 0.6, 1.3] },
-      balcony: { pos: [2.2, 3.4, -5.8], target: [0.8, 0.6, -3.4] },
-      entrance: { pos: [2.8, 2.8, 4.2], target: [0.8, 0.6, 1.7] },
-      living: { pos: [3.6, 3.6, 1.2], target: [0.8, 0.5, -1.2] }
+      all: { pos: [6.8, 7.6, 7.4], target: [0, 0.4, 0] },
+      entrance: { pos: [-2.2, 3.2, -5.8], target: [-0.6, 0.8, -3.2] },
+      bedroom: { pos: [3.6, 3.4, -4.4], target: [1.2, 0.7, -3.2] },
+      kitchen: { pos: [1.8, 2.8, -1.6], target: [-1.4, 0.8, -0.7] },
+      living: { pos: [-2.8, 3.4, 3.8], target: [0.3, 0.7, 1.8] },
+      balcony: { pos: [0, 3.2, 6.8], target: [0, 0.6, 3.9] }
     };
 
-    document.querySelectorAll('.btn[data-view]').forEach(btn => {
+    document.querySelectorAll('.controls .btn').forEach(btn => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('.btn[data-view]').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.controls .btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         const v = views[btn.dataset.view];
         camera.position.set(...v.pos);
@@ -299,10 +322,20 @@
       });
     });
 
-    // Raycaster for item click/tap
+    let wallsLow = false;
+    const toggleBtn = document.getElementById('toggle-walls');
+    toggleBtn.addEventListener('click', () => {
+      wallsLow = !wallsLow;
+      wallGroup.scale.y = wallsLow ? 0.18 : 1;
+      toggleBtn.textContent = wallsLow ? '벽 세우기' : '벽 낮추기';
+    });
+
     const raycaster = new THREE.Raycaster();
     const pointer = new THREE.Vector2();
     const infoCard = document.getElementById('info-card');
+    const infoTitle = document.getElementById('info-title');
+    const infoDim = document.getElementById('info-dim');
+    const infoDesc = document.getElementById('info-desc');
     document.getElementById('close-info').addEventListener('click', () => { infoCard.style.display = 'none'; });
 
     let downPos = { x: 0, y: 0 };
@@ -315,9 +348,9 @@
       const hits = raycaster.intersectObjects(interactiveMeshes);
       if (hits.length > 0) {
         const d = hits[0].object.userData;
-        document.getElementById('info-title').textContent = d.title;
-        document.getElementById('info-dim').textContent = d.dim;
-        document.getElementById('info-desc').textContent = d.desc;
+        infoTitle.textContent = d.title;
+        infoDim.textContent = d.dim;
+        infoDesc.textContent = d.desc;
         infoCard.style.display = 'block';
       }
     });
