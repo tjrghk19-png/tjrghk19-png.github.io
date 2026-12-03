@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>🏪 주원이네 편의점</title>
+<style>
+  :root {
+    --bg: #f4f6f9;
+    --card: #ffffff;
+    --text: #191f28;
+    --sub: #6b7684;
+    --line: #e5e8eb;
+    --blue: #3182f6;
+    --blue-bg: #e8f3ff;
+    --green: #00b46e;
+    --red: #f04452;
+    --shadow: 0 2px 10px rgba(0,0,0,0.05);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg); color: var(--text);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    height: 100%; overflow: hidden;
+  }
+  .app {
+    display: flex; flex-direction: column;
+    height: 100dvh;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  header {
+    background: var(--card);
+    border-bottom: 1px solid var(--line);
+    padding: 10px 14px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    flex-shrink: 0;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 8px;
+    font-weight: 800; font-size: 17px; letter-spacing: -0.3px;
+  }
+  .brand-badge {
+    font-size: 11px; font-weight: 700;
+    background: var(--blue-bg); color: var(--blue);
+    padding: 3px 7px; border-radius: 999px;
+  }
+  .tabs {
+    display: flex; gap: 6px; overflow-x: auto;
+  }
+  .tab-btn {
+    border: 0; background: #f2f4f6; color: var(--sub);
+    font-weight: 700; font-size: 13px;
+    padding: 7px 12px; border-radius: 10px; cursor: pointer;
+    white-space: nowrap;
+  }
+  .tab-btn.active { background: var(--text); color: #fff; }
+
+  .main {
+    flex: 1; min-height: 0;
+    display: flex; flex-direction: column;
+  }
+  @media (min-width: 780px) {
+    .main.pos-layout { flex-direction: row; }
+  }
+
+  /* POS Left: Catalog */
+  .catalog-pane {
+    flex: 1; min-height: 0;
+    display: flex; flex-direction: column;
+    padding: 10px 12px 6px;
+  }
+  .cats {
+    display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; flex-shrink: 0;
+    scrollbar-width: none;
+  }
+  .cats::-webkit-scrollbar { display: none; }
+  .cat-pill {
+    border: 1px solid var(--line); background: var(--card); color: var(--sub);
+    font-size: 13px; font-weight: 700; padding: 6px 12px; border-radius: 999px;
+    cursor: pointer; white-space: nowrap;
+  }
+  .cat-pill.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+
+  .grid {
+    flex: 1; min-height: 0; overflow-y: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+    gap: 8px; align-content: start;
+    padding-bottom: 10px;
+  }
+  .item-card {
+    background: var(--card); border: 1.5px solid var(--line);
+    border-radius: 14px; padding: 10px 8px;
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+    cursor: pointer; transition: transform 0.08s, border-color 0.12s;
+    user-select: none; box-shadow: var(--shadow);
+  }
+  .item-card:active { transform: scale(0.95); border-color: var(--blue); background: var(--blue-bg); }
+  .item-emoji { font-size: 30px; line-height: 1.15; margin-bottom: 5px; }
+  .item-name { font-size: 13px; font-weight: 700; line-height: 1.25; word-break: keep-all; }
+  .item-price { font-size: 12px; font-weight: 700; color: var(--blue); margin-top: 3px; }
+
+  /* POS Right/Bottom: Cart */
+  .cart-pane {
+    background: var(--card);
+    border-top: 1px solid var(--line);
+    display: flex; flex-direction: column;
+    max-height: 44dvh; flex-shrink: 0;
+    box-shadow: 0 -4px 16px rgba(0,0,0,0.04);
+  }
+  @media (min-width: 780px) {
+    .cart-pane {
+      width: 340px; max-height: none;
+      border-top: 0; border-left: 1px solid var(--line);
+    }
+  }
+  .cart-head {
+    padding: 10px 14px; border-bottom: 1px solid var(--line);
+    display: flex; justify-content: space-between; align-items: center;
+    font-weight: 800; font-size: 14px;
+  }
+  .clear-btn {
+    border: 0; background: #f2f4f6; color: var(--sub);
+    font-size: 12px; font-weight: 700; padding: 5px 9px; border-radius: 8px; cursor: pointer;
+  }
+  .cart-list {
+    flex: 1; min-height: 54px; overflow-y: auto; padding: 6px 14px;
+  }
+  .cart-empty {
+    text-align: center; color: var(--sub); font-size: 13px; padding: 16px 0;
+  }
+  .cart-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 7px 0; border-bottom: 1px dashed var(--line); gap: 8px;
+  }
+  .cart-row:last-child { border-bottom: 0; }
+  .cart-info { flex: 1; min-width: 0; }
+  .cart-name { font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cart-sub { font-size: 12px; color: var(--sub); }
+  .qty-box { display: flex; align-items: center; gap: 6px; }
+  .qty-btn {
+    width: 26px; height: 26px; border-radius: 8px; border: 1px solid var(--line);
+    background: #f9fafb; font-weight: 800; font-size: 15px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .qty-num { font-size: 13px; font-weight: 800; min-width: 16px; text-align: center; }
+
+  .cart-foot {
+    padding: 10px 14px 12px; border-top: 1px solid var(--line); background: #fafbfc;
+  }
+  .total-row {
+    display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px;
+  }
+  .total-label { font-size: 13px; font-weight: 700; color: var(--sub); }
+  .total-val { font-size: 22px; font-weight: 900; color: var(--text); }
+  .pay-actions { display: grid; grid-template-columns: 1fr 1.6fr; gap: 8px; }
+  .btn-cash {
+    border: 1px solid var(--line); background: #fff; color: var(--text);
+    font-weight: 800; font-size: 14px; padding: 13px 10px; border-radius: 12px; cursor: pointer;
+  }
+  .btn-card {
+    border: 0; background: var(--blue); color: #fff;
+    font-weight: 800; font-size: 15px; padding: 13px 12px; border-radius: 12px; cursor: pointer;
+  }
+  .btn-card:disabled, .btn-cash:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  /* Subpages */
+  .panel {
+    flex: 1; overflow-y: auto; padding: 14px; max-width: 720px; width: 100%; margin: 0 auto;
+  }
+  .box {
+    background: var(--card); border-radius: 16px; padding: 16px;
+    box-shadow: var(--shadow); margin-bottom: 12px; border: 1px solid var(--line);
+  }
+  .box h3 { margin: 0 0 10px; font-size: 16px; }
+  .input-row { display: flex; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+  input, select {
+    border: 1.5px solid var(--line); border-radius: 10px; padding: 10px 12px;
+    font-size: 14px; font-family: inherit; background: #fff; color: var(--text);
+    flex: 1; min-width: 110px;
+  }
+  .btn-primary {
+    border: 0; background: var(--blue); color: #fff; font-weight: 800;
+    font-size: 14px; padding: 11px 16px; border-radius: 10px; cursor: pointer;
+  }
+  .btn-danger {
+    border: 0; background: #feeceb; color: var(--red); font-weight: 700;
+    font-size: 12px; padding: 6px 10px; border-radius: 8px; cursor: pointer;
+  }
+
+  /* Camera box */
+  .cam-wrap {
+    position: relative; background: #111; border-radius: 14px; overflow: hidden;
+    aspect-ratio: 4 / 3; max-height: 280px; margin: 0 auto 10px;
+    display: flex; align-items: center; justify-content: center; color: #aaa; font-size: 13px;
+  }
+  video { width: 100%; height: 100%; object-fit: cover; }
+  .scan-guide {
+    position: absolute; width: 68%; height: 34%; border: 2px solid #00e676;
+    border-radius: 10px; box-shadow: 0 0 0 9999px rgba(0,0,0,0.32); pointer-events: none;
+  }
+
+  /* Modals */
+  .modal-bg {
+    position: fixed; inset: 0; background: rgba(15,23,42,0.58);
+    display: none; align-items: center; justify-content: center; padding: 18px; z-index: 50;
+  }
+  .modal-bg.open { display: flex; }
+  .modal {
+    background: #fff; border-radius: 22px; width: 100%; max-width: 360px;
+    padding: 22px 20px; text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+    max-height: 88dvh; overflow-y: auto;
+  }
+  .tap-zone {
+    margin: 14px 0; padding: 26px 14px; border-radius: 18px;
+    background: linear-gradient(135deg, #e8f3ff, #f3f8ff);
+    border: 2px dashed var(--blue); cursor: pointer;
+    transition: transform 0.1s;
+  }
+  .tap-zone:active { transform: scale(0.97); }
+  .tap-icon { font-size: 46px; margin-bottom: 6px; }
+  .receipt {
+    background: #fffdf8; border: 1px dashed #cbd5e1; border-radius: 12px;
+    padding: 14px; text-align: left; font-family: "JetBrains Mono", monospace; font-size: 12px;
+    margin: 12px 0;
+  }
+  .receipt-center { text-align: center; font-weight: 800; font-size: 14px; margin-bottom: 6px; }
+  .receipt-line { border-top: 1px dashed #cbd5e1; margin: 8px 0; }
+  .receipt-row { display: flex; justify-content: space-between; margin: 3px 0; }
+  .toast {
+    position: fixed; top: 62px; left: 50%; transform: translateX(-50%);
+    background: rgba(25,31,40,0.92); color: #fff; padding: 9px 16px;
+    border-radius: 999px; font-size: 13px; font-weight: 700; z-index: 90;
+    opacity: 0; pointer-events: none; transition: opacity 0.2s;
+  }
+  .toast.show { opacity: 1; }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand">
+      <span>🏪 주원이네 편의점</span>
+      <span class="brand-badge" id="todaySalesBadge">오늘 0원</span>
+    </div>
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="pos">계산대</button>
+      <button class="tab-btn" data-tab="scan">바코드</button>
+      <button class="tab-btn" data-tab="manage">상품등록</button>
+      <button class="tab-btn" data-tab="history">영수증</button>
+    </div>
+  </header>
+
+  <!-- TAB 1: POS -->
+  <div class="main pos-layout" id="tab-pos">
+    <div class="catalog-pane">
+      <div class="cats" id="catBar"></div>
+      <div class="grid" id="productGrid"></div>
+    </div>
+    <div class="cart-pane">
+      <div class="cart-head">
+        <span>🛒 계산 바구니 (<span id="cartCount">0</span>)</span>
+        <button class="clear-btn" id="clearCartBtn">비우기</button>
+      </div>
+      <div class="cart-list" id="cartList"></div>
+      <div class="cart-foot">
+        <div class="total-row">
+          <span class="total-label">총 결제금액</span>
+          <span class="total-val" id="totalPrice">0원</span>
+        </div>
+        <div class="pay-actions">
+          <button class="btn-cash" id="cashBtn" disabled>💵 현금</button>
+          <button class="btn-card" id="cardBtn" disabled>💳 카드 결제</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: BARCODE SCAN -->
+  <div class="main hidden" id="tab-scan">
+    <div class="panel">
+      <div class="box">
+        <h3>📷 바코드 찍기</h3>
+        <div class="cam-wrap" id="camWrap">
+          <video id="camVideo" autoplay playsinline muted class="hidden"></video>
+          <div class="scan-guide hidden" id="scanGuide"></div>
+          <span id="camPlaceholder">아래 버튼을 눌러 카메라를 켜거나 바코드 번호를 입력하세요</span>
+        </div>
+        <div class="input-row">
+          <button class="btn-primary" id="startCamBtn" style="flex:1">카메라 스캔 켜기</button>
+          <button class="clear-btn hidden" id="stopCamBtn" style="padding:11px 14px">끄기</button>
+        </div>
+        <p style="font-size:12px;color:var(--sub);margin:6px 0 10px" id="camHint"></p>
+        <div class="input-row">
+          <input type="text" id="manualBarcode" placeholder="바코드 번호 직접 입력 (예: 8801234)" inputmode="numeric">
+          <button class="btn-primary" id="manualBarcodeBtn">찍기</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3: MANAGE PRODUCTS -->
+  <div class="main hidden" id="tab-manage">
+    <div class="panel">
+      <div class="box">
+        <h3>➕ 새 상품 추가</h3>
+        <div class="input-row">
+          <input type="text" id="newEmoji" placeholder="이모지 (예: 🥐)" value="🍭" style="max-width:95px">
+          <input type="text" id="newName" placeholder="상품 이름 (예: 사탕)">
+        </div>
+        <div class="input-row">
+          <input type="number" id="newPrice" placeholder="가격 (원)" inputmode="numeric">
+          <select id="newCat">
+            <option value="FRUIT">과일</option>
+            <option value="SNACKS" selected>과자/간식</option>
+            <option value="FOOD">푸드</option>
+            <option value="DRINKS">음료</option>
+            <option value="MILK">우유</option>
+            <option value="ICE_CREAM">아이스크림</option>
+            <option value="HOUSEHOLD">생활용품</option>
+          </select>
+        </div>
+        <div class="input-row">
+          <input type="text" id="newBarcode" placeholder="바코드 번호 (선택)" inputmode="numeric">
+          <button class="btn-primary" id="addProdBtn">상품 추가</button>
+        </div>
+      </div>
+      <div class="box">
+        <h3>📦 등록된 상품 (<span id="prodCount">0</span>개)</h3>
+        <div id="manageList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 4: RECEIPT HISTORY -->
+  <div class="main hidden" id="tab-history">
+    <div class="panel">
+      <div class="box">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+          <h3 style="margin:0">🧾 오늘 계산 기록</h3>
+          <button class="clear-btn" id="clearHistBtn">기록 비우기</button>
+        </div>
+        <div id="histList"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CARD PAYMENT MODAL -->
+<div class="modal-bg" id="cardModal">
+  <div class="modal">
+    <h2 style="margin:0 0 4px;font-size:19px">💳 카드 결제</h2>
+    <p style="margin:0;color:var(--sub);font-size:13px">결제 금액 <strong id="modalPayAmt" style="color:var(--blue);font-size:16px">0원</strong></p>
+    <div class="tap-zone" id="cardTapZone">
+      <div class="tap-icon">💳✨</div>
+      <div style="font-weight:800;font-size:16px;color:var(--blue)">여기에 카드를 대거나 터치하세요!</div>
+      <div style="font-size:12px;color:var(--sub);margin-top:4px">장난감 카드로 톡 대고 눌러주세요</div>
+    </div>
+    <button class="clear-btn" id="closeCardModal" style="width:100%;padding:11px">취소</button>
+  </div>
+</div>
+
+<!-- CASH PAYMENT MODAL -->
+<div class="modal-bg" id="cashModal">
+  <div class="modal">
+    <h2 style="margin:0 0 4px;font-size:19px">💵 현금 계산</h2>
+    <p style="margin:0 0 12px;color:var(--sub);font-size:13px">낼 금액 <strong id="cashPayAmt" style="color:var(--text);font-size:16px">0원</strong></p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px">
+      <button class="cat-pill" onclick="finishCash(1000)">1,000원 받음</button>
+      <button class="cat-pill" onclick="finishCash(5000)">5,000원 받음</button>
+      <button class="cat-pill" onclick="finishCash(10000)">10,000원 받음</button>
+      <button class="cat-pill" onclick="finishCashExact()">딱 맞게 받음</button>
+    </div>
+    <button class="clear-btn" id="closeCashModal" style="width:100%;padding:11px">취소</button>
+  </div>
+</div>
+
+<!-- RECEIPT MODAL -->
+<div class="modal-bg" id="receiptModal">
+  <div class="modal">
+    <div style="font-size:34px;margin-bottom:4px">🎉</div>
+    <h2 style="margin:0 0 4px;font-size:19px;color:var(--green)">결제 완료!</h2>
+    <div class="receipt" id="receiptBody"></div>
+    <button class="btn-primary" id="closeReceiptBtn" style="width:100%;padding:13px">다음 손님 받기</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<audio id="sndBeep" src="beep.wav" preload="auto"></audio>
+<audio id="sndPay" src="pay.wav" preload="auto"></audio>
+
+<script>
+const CAT_LABELS = {
+  ALL: "전체",
+  FRUIT: "🍎 과일",
+  SNACKS: "🍪 과자/간식",
+  FOOD: "🍙 푸드",
+  DRINKS: "🥤 음료",
+  MILK: "🥛 우유",
+  ICE_CREAM: "🍦 아이스크림",
+  HOUSEHOLD: "🧻 생활용품"
+};
+
+const DEFAULT_PRODUCTS = [
+  { id: "apple", name: "사과", price: 800, category: "FRUIT", emoji: "🍎", barcode: "" },
+  { id: "banana", name: "바나나", price: 1000, category: "FRUIT", emoji: "🍌", barcode: "" },
+  { id: "strawberry", name: "딸기", price: 1500, category: "FRUIT", emoji: "🍓", barcode: "" },
+  { id: "rice", name: "삼각김밥", price: 1300, category: "FOOD", emoji: "🍙", barcode: "" },
+  { id: "noodles", name: "컵라면", price: 1500, category: "FOOD", emoji: "🍜", barcode: "" },
+  { id: "sandwich", name: "샌드위치", price: 2000, category: "FOOD", emoji: "🥪", barcode: "" },
+  { id: "chips", name: "감자칩", price: 1200, category: "SNACKS", emoji: "🥔", barcode: "" },
+  { id: "cookies", name: "초코쿠키", price: 1000, category: "SNACKS", emoji: "🍪", barcode: "" },
+  { id: "gummy", name: "젤리", price: 800, category: "SNACKS", emoji: "🍬", barcode: "" },
+  { id: "ice-cup", name: "딸기 아이스크림", price: 1500, category: "ICE_CREAM", emoji: "🍨", barcode: "" },
+  { id: "ice-bar", name: "초코 아이스크림바", price: 1200, category: "ICE_CREAM", emoji: "🍫", barcode: "" },
+  { id: "ice-cone", name: "바닐라콘", price: 1800, category: "ICE_CREAM", emoji: "🍦", barcode: "" },
+  { id: "water", name: "생수", price: 700, category: "DRINKS", emoji: "💧", barcode: "" },
+  { id: "juice", name: "오렌지주스", price: 1400, category: "DRINKS", emoji: "🍊", barcode: "" },
+  { id: "cola", name: "콜라", price: 1200, category: "DRINKS", emoji: "🥤", barcode: "" },
+  { id: "plain-milk", name: "흰 우유", price: 1200, category: "MILK", emoji: "🥛", barcode: "" },
+  { id: "chocolate-milk", name: "초코우유", price: 1500, category: "MILK", emoji: "🤎", barcode: "" },
+  { id: "strawberry-milk", name: "딸기우유", price: 1500, category: "MILK", emoji: "🩷", barcode: "" },
+  { id: "paper", name: "두루마리 휴지", price: 1200, category: "HOUSEHOLD", emoji: "🧻", barcode: "" },
+  { id: "toothbrush", name: "칫솔", price: 1500, category: "HOUSEHOLD", emoji: "🪥", barcode: "" },
+  { id: "soap", name: "비누", price: 1000, category: "HOUSEHOLD", emoji: "🧼", barcode: "" }
+];
+
+const K_PRODS = "juwon_store_products_v1";
+const K_HIST = "juwon_store_history_v1";
+
+function loadProducts() {
+  try {
+    const raw = localStorage.getItem(K_PRODS);
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  return DEFAULT_PRODUCTS.slice();
+}
+function saveProducts() {
+  try { localStorage.setItem(K_PRODS, JSON.stringify(products)); } catch (e) {}
+}
+function loadHistory() {
+  try {
+    const raw = localStorage.getItem(K_HIST);
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  return [];
+}
+function saveHistory() {
+  try { localStorage.setItem(K_HIST, JSON.stringify(history)); } catch (e) {}
+}
+
+let products = loadProducts();
+let history = loadHistory();
+let cart = [];
+let activeCat = "ALL";
+let camStream = null;
+let scanTimer = null;
+
+function fmt(n) { return Number(n).toLocaleString("ko-KR") + "원"; }
+
+function playSound(id) {
+  const el = document.getElementById(id);
+  if (el) {
+    try { el.currentTime = 0; el.play().catch(() => {}); } catch (e) {}
+  }
+}
+
+function speak(text) {
+  if ("speechSynthesis" in window) {
+    try {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "ko-KR";
+      u.rate = 1.05;
+      window.speechSynthesis.speak(u);
+    } catch (e) {}
+  }
+}
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => t.classList.remove("show"), 1800);
+}
+
+// Tabs
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    const tab = btn.dataset.tab;
+    ["pos", "scan", "manage", "history"].forEach(k => {
+      document.getElementById("tab-" + k).classList.toggle("hidden", k !== tab);
+    });
+    if (tab !== "scan") stopCamera();
+    if (tab === "manage") renderManage();
+    if (tab === "history") renderHistory();
+  });
+});
+
+function renderCats() {
+  const bar = document.getElementById("catBar");
+  bar.innerHTML = "";
+  Object.entries(CAT_LABELS).forEach(([k, label]) => {
+    const b = document.createElement("button");
+    b.className = "cat-pill" + (activeCat === k ? " active" : "");
+    b.textContent = label;
+    b.onclick = () => { activeCat = k; renderCats(); renderProducts(); };
+    bar.appendChild(b);
+  });
+}
+
+function renderProducts() {
+  const grid = document.getElementById("productGrid");
+  grid.innerHTML = "";
+  const list = activeCat === "ALL" ? products : products.filter(p => p.category === activeCat);
+  list.forEach(p => {
+    const card = document.createElement("div");
+    card.className = "item-card";
+    card.innerHTML = `
+      <div class="item-emoji">${p.emoji || "🛍️"}</div>
+      <div class="item-name">${p.name}</div>
+      <div class="item-price">${fmt(p.price)}</div>
+    `;
+    card.onclick = () => addToCart(p);
+    grid.appendChild(card);
+  });
+}
+
+function addToCart(p) {
+  playSound("sndBeep");
+  const found = cart.find(c => c.id === p.id);
+  if (found) found.qty += 1;
+  else cart.push({ id: p.id, name: p.name, price: p.price, emoji: p.emoji || "🛍️", qty: 1 });
+  renderCart();
+}
+
+function renderCart() {
+  const list = document.getElementById("cartList");
+  const cnt = cart.reduce((s, c) => s + c.qty, 0);
+  const tot = cart.reduce((s, c) => s + c.price * c.qty, 0);
+  document.getElementById("cartCount").textContent = cnt;
+  document.getElementById("totalPrice").textContent = fmt(tot);
+  document.getElementById("cardBtn").disabled = cnt === 0;
+  document.getElementById("cashBtn").disabled = cnt === 0;
+
+  if (cnt === 0) {
+    list.innerHTML = '<div class="cart-empty">상품을 터치하면 바구니에 담겨요!</div>';
+    return;
+  }
+  list.innerHTML = "";
+  cart.forEach((c, idx) => {
+    const row = document.createElement("div");
+    row.className = "cart-row";
+    row.innerHTML = `
+      <div class="cart-info">
+        <div class="cart-name">${c.emoji} ${c.name}</div>
+        <div class="cart-sub">${fmt(c.price)} × ${c.qty} = ${fmt(c.price * c.qty)}</div>
+      </div>
+      <div class="qty-box">
+        <button class="qty-btn" data-d="-1">-</button>
+        <span class="qty-num">${c.qty}</span>
+        <button class="qty-btn" data-d="1">+</button>
+      </div>
+    `;
+    row.querySelectorAll(".qty-btn").forEach(b => {
+      b.onclick = () => {
+        playSound("sndBeep");
+        c.qty += Number(b.dataset.d);
+        if (c.qty <= 0) cart.splice(idx, 1);
+        renderCart();
+      };
+    });
+    list.appendChild(row);
+  });
+}
+
+document.getElementById("clearCartBtn").onclick = () => {
+  cart = [];
+  renderCart();
+};
+
+// Payment
+function cartTotal() { return cart.reduce((s, c) => s + c.price * c.qty, 0); }
+
+document.getElementById("cardBtn").onclick = () => {
+  document.getElementById("modalPayAmt").textContent = fmt(cartTotal());
+  document.getElementById("cardModal").classList.add("open");
+};
+document.getElementById("closeCardModal").onclick = () => {
+  document.getElementById("cardModal").classList.remove("open");
+};
+document.getElementById("cardTapZone").onclick = () => {
+  document.getElementById("cardModal").classList.remove("open");
+  completePayment("신용카드(놀이)", cartTotal(), 0);
+};
+
+document.getElementById("cashBtn").onclick = () => {
+  document.getElementById("cashPayAmt").textContent = fmt(cartTotal());
+  document.getElementById("cashModal").classList.add("open");
+};
+document.getElementById("closeCashModal").onclick = () => {
+  document.getElementById("cashModal").classList.remove("open");
+};
+window.finishCash = function(paid) {
+  const tot = cartTotal();
+  if (paid < tot) {
+    showToast("낸 돈이 총액보다 적어요! 더 큰 돈을 눌러주세요");
+    return;
+  }
+  document.getElementById("cashModal").classList.remove("open");
+  completePayment("현금", paid, paid - tot);
+};
+window.finishCashExact = function() {
+  const tot = cartTotal();
+  document.getElementById("cashModal").classList.remove("open");
+  completePayment("현금", tot, 0);
+};
+
+function completePayment(method, paid, change) {
+  playSound("sndPay");
+  speak("결제가 완료되었습니다. 감사합니다!");
+  const tot = cartTotal();
+  const now = new Date();
+  const timeStr = now.toLocaleTimeString("ko-KR", { hour12: false });
+  const rec = {
+    id: String(Date.now()).slice(-6),
+    time: timeStr,
+    method,
+    total: tot,
+    paid,
+    change,
+    items: cart.map(c => ({ ...c }))
+  };
+  history.unshift(rec);
+  if (history.length > 50) history = history.slice(0, 50);
+  saveHistory();
+  updateSalesBadge();
+
+  let html = `
+    <div class="receipt-center">[ 주원이네 편의점 ]</div>
+    <div style="text-align:center;color:#666;margin-bottom:6px">영수증 #${rec.id} · ${rec.time}</div>
+    <div class="receipt-line"></div>
+  `;
+  rec.items.forEach(it => {
+    html += `<div class="receipt-row"><span>${it.name} x${it.qty}</span><span>${fmt(it.price * it.qty)}</span></div>`;
+  });
+  html += `
+    <div class="receipt-line"></div>
+    <div class="receipt-row" style="font-weight:800;font-size:14px"><span>합계</span><span>${fmt(rec.total)}</span></div>
+    <div class="receipt-row"><span>결제수단</span><span>${rec.method}</span></div>
+  `;
+  if (rec.method === "현금") {
+    html += `<div class="receipt-row"><span>받은 금액</span><span>${fmt(rec.paid)}</span></div>`;
+    html += `<div class="receipt-row" style="color:var(--blue);font-weight:800"><span>거스름돈</span><span>${fmt(rec.change)}</span></div>`;
+  }
+  html += `<div class="receipt-line"></div><div style="text-align:center;color:#666">이용해 주셔서 감사합니다 ♥</div>`;
+
+  document.getElementById("receiptBody").innerHTML = html;
+  document.getElementById("receiptModal").classList.add("open");
+  cart = [];
+  renderCart();
+}
+
+document.getElementById("closeReceiptBtn").onclick = () => {
+  document.getElementById("receiptModal").classList.remove("open");
+};
+
+function updateSalesBadge() {
+  const sum = history.reduce((s, h) => s + h.total, 0);
+  document.getElementById("todaySalesBadge").textContent = "오늘 " + fmt(sum);
+}
+
+// Barcode scanning
+function handleBarcodeValue(code) {
+  const clean = String(code || "").trim();
+  if (!clean) return;
+  const found = products.find(p => p.barcode && p.barcode === clean);
+  if (found) {
+    addToCart(found);
+    showToast(`바코드 인식! ${found.emoji} ${found.name} 담았어요`);
+  } else {
+    playSound("sndBeep");
+    showToast(`미등록 바코드 (${clean}) - 상품등록에서 추가하세요!`);
+    document.getElementById("newBarcode").value = clean;
+  }
+}
+
+document.getElementById("manualBarcodeBtn").onclick = () => {
+  const inp = document.getElementById("manualBarcode");
+  handleBarcodeValue(inp.value);
+  inp.value = "";
+};
+
+// Hardware barcode scanner (USB/Bluetooth keyboard wedge) support
+let keyBuf = "";
+let keyTimer = null;
+document.addEventListener("keydown", e => {
+  if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT") return;
+  if (e.key === "Enter" && keyBuf.length >= 4) {
+    handleBarcodeValue(keyBuf);
+    keyBuf = "";
+    return;
+  }
+  if (/^[0-9a-zA-Z]$/.test(e.key)) {
+    keyBuf += e.key;
+    clearTimeout(keyTimer);
+    keyTimer = setTimeout(() => { keyBuf = ""; }, 200);
+  }
+});
+
+// Camera scan (works in normal browsers; gracefully degrades inside restricted webviews)
+document.getElementById("startCamBtn").onclick = async () => {
+  const hint = document.getElementById("camHint");
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    hint.textContent = "이 화면에서는 카메라를 직접 켤 수 없어요. 웹 브라우저 주소로 열거나 아래 번호 입력을 써 주세요!";
+    return;
+  }
+  try {
+    camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
+    const v = document.getElementById("camVideo");
+    v.srcObject = camStream;
+    v.classList.remove("hidden");
+    document.getElementById("scanGuide").classList.remove("hidden");
+    document.getElementById("camPlaceholder").classList.add("hidden");
+    document.getElementById("stopCamBtn").classList.remove("hidden");
+
+    if ("BarcodeDetector" in window) {
+      const detector = new BarcodeDetector({ formats: ["ean_13", "ean_8", "upc_a", "code_128", "qr_code"] });
+      let lastCode = "", lastAt = 0;
+      scanTimer = setInterval(async () => {
+        if (!camStream || v.readyState < 2) return;
+        try {
+          const codes = await detector.detect(v);
+          if (codes.length > 0) {
+            const val = codes[0].rawValue;
+            const now = Date.now();
+            if (val !== lastCode || now - lastAt > 2000) {
+              lastCode = val; lastAt = now;
+              handleBarcodeValue(val);
+            }
+          }
+        } catch (err) {}
+      }, 350);
+      hint.textContent = "초록색 네모 안에 바코드를 비춰 주세요!";
+    } else {
+      hint.textContent = "카메라는 켜졌지만 이 브라우저는 자동 바코드 인식을 지원하지 않아 번호를 직접 입력해 주세요.";
+    }
+  } catch (err) {
+    hint.textContent = "카메라 권한이 없거나 이 앱 안에서는 카메라가 제한되어 있어요. 웹 브라우저로 열면 바로 됩니다!";
+  }
+};
+
+function stopCamera() {
+  clearInterval(scanTimer);
+  scanTimer = null;
+  if (camStream) {
+    camStream.getTracks().forEach(t => t.stop());
+    camStream = null;
+  }
+  document.getElementById("camVideo").classList.add("hidden");
+  document.getElementById("scanGuide").classList.add("hidden");
+  document.getElementById("camPlaceholder").classList.remove("hidden");
+  document.getElementById("stopCamBtn").classList.add("hidden");
+}
+document.getElementById("stopCamBtn").onclick = stopCamera;
+
+// Manage products
+document.getElementById("addProdBtn").onclick = () => {
+  const name = document.getElementById("newName").value.trim();
+  const price = Number(document.getElementById("newPrice").value);
+  const emoji = document.getElementById("newEmoji").value.trim() || "🛍️";
+  const category = document.getElementById("newCat").value;
+  const barcode = document.getElementById("newBarcode").value.trim();
+  if (!name || !price || price <= 0) {
+    showToast("상품 이름과 가격을 입력해 주세요!");
+    return;
+  }
+  products.unshift({
+    id: "custom-" + Date.now(),
+    name, price, category, emoji, barcode
+  });
+  saveProducts();
+  document.getElementById("newName").value = "";
+  document.getElementById("newPrice").value = "";
+  document.getElementById("newBarcode").value = "";
+  renderProducts();
+  renderManage();
+  showToast(`${emoji} ${name} 추가 완료!`);
+};
+
+function renderManage() {
+  document.getElementById("prodCount").textContent = products.length;
+  const box = document.getElementById("manageList");
+  box.innerHTML = "";
+  products.forEach((p, idx) => {
+    const row = document.createElement("div");
+    row.className = "cart-row";
+    row.innerHTML = `
+      <div class="cart-info">
+        <div class="cart-name">${p.emoji || "🛍️"} ${p.name} · ${fmt(p.price)}</div>
+        <div class="cart-sub">${CAT_LABELS[p.category] || p.category}${p.barcode ? " · 바코드 " + p.barcode : ""}</div>
+      </div>
+      <button class="btn-danger">삭제</button>
+    `;
+    row.querySelector(".btn-danger").onclick = () => {
+      products.splice(idx, 1);
+      saveProducts();
+      renderProducts();
+      renderManage();
+    };
+    box.appendChild(row);
+  });
+}
+
+// History
+function renderHistory() {
+  const box = document.getElementById("histList");
+  if (history.length === 0) {
+    box.innerHTML = '<div class="cart-empty">아직 결제한 내역이 없어요.</div>';
+    return;
+  }
+  box.innerHTML = "";
+  history.forEach(h => {
+    const div = document.createElement("div");
+    div.className = "cart-row";
+    const summary = h.items.map(i => `${i.name}×${i.qty}`).join(", ");
+    div.innerHTML = `
+      <div class="cart-info">
+        <div class="cart-name">#${h.id} · ${fmt(h.total)} (${h.method})</div>
+        <div class="cart-sub">${h.time} · ${summary}</div>
+      </div>
+    `;
+    box.appendChild(div);
+  });
+}
+document.getElementById("clearHistBtn").onclick = () => {
+  history = [];
+  saveHistory();
+  updateSalesBadge();
+  renderHistory();
+};
+
+// Init
+renderCats();
+renderProducts();
+renderCart();
+updateSalesBadge();
+</script>
+</body>
+</html>
