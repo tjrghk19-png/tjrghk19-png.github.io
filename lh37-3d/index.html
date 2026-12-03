@@ -218,8 +218,8 @@
     // 전체 폭 4.8m (x: -2.4~+2.4), 깊이 9.22m (z: -4.61~+4.61)
     // ------------------------------------------------------------
     addFloor(0, -5.2, 4.8, 1.18, 0x64748b); // 복도
-    addFloor(-0.65, -3.26, 1.5, 2.7, 0x94a3b8); // 현관 타일
-    addWall(-1.9, -3.26, 1.0, 2.2, 2.7, 0x475569, 0.95); // AD&PD 코어
+    addWall(-2.05, -3.26, 0.7, 2.2, 2.7, 0x475569, 0.95); // AD&PD 코어 (700mm)
+    addFloor(-0.95, -3.26, 1.5, 2.7, 0x94a3b8); // 현관 타일 (1500mm)
     addFloor(1.25, -3.26, 2.3, 2.7, 0xd6bfa3); // 작은방 2.3x2.7m
     addFloor(-0.85, -0.81, 3.1, 2.2, 0xe2cfb5); // 주방 3.1x2.2m
     addFloor(1.55, -0.81, 1.7, 2.2, 0x93c5fd); // 욕실 1.7x2.2m
@@ -227,38 +227,55 @@
     addFloor(0, 3.95, 4.8, 1.32, 0xcbd5e1); // 발코니 4.8x1.32m
 
     const H = 2.2;
-    addWall(-2.4, 0, 0.1, H, 9.22);
-    addWall(2.4, 0, 0.1, H, 9.22);
-    addWall(0, -4.61, 4.8, H, 0.1);
+    addWall(-2.4, 0, 0.1, H, 9.22); // 왼쪽 외벽
+    addWall(2.4, 0, 0.1, H, 9.22);  // 오른쪽 외벽
+    // 북쪽(복도) 벽: 작은방 창문 개구부 남기기
+    addWall(-0.9, -4.61, 3.0, H, 0.1);
+    addWall(2.15, -4.61, 0.5, H, 0.1);
+    addWall(1.25, -4.61, 1.3, 0.95, 0.1); // 작은방 창문 하단벽
+    // 발코니 난간
     addWall(0, 4.61, 4.8, 1.05, 0.1);
+    // 작은방-현관 사이 벽
     addWall(0.1, -3.26, 0.08, H, 2.7);
-    addWall(1.6, -1.91, 1.6, H, 0.08);
-    addWall(0.7, -0.81, 0.08, H, 2.2);
+    // 작은방 아래벽 (왼쪽에 방문 0.85m 개구부)
+    addWall(1.68, -1.91, 1.44, H, 0.08);
+    // 욕실 벽 (왼쪽 벽 아래쪽에 욕실문 0.75m 개구부)
+    addWall(0.7, -1.25, 0.08, H, 1.32);
     addWall(1.55, 0.29, 1.7, H, 0.08);
+
+    // 거실-발코니 유리 샷시 (IMG_4205)
+    const fixedSash = new THREE.Group();
+    fixedSash.position.set(0, 0, 3.29);
+    box(fixedSash, 4.7, 0.08, 0.08, 0, 2.16, 0, 0x92400e, 0.5); // 상단 프레임
+    [-2.32, -0.78, 0.78, 2.32].forEach(x => box(fixedSash, 0.06, 2.16, 0.08, x, 1.08, 0, 0x92400e, 0.5));
+    box(fixedSash, 4.6, 2.08, 0.02, 0, 1.08, 0, 0xbae6fd, 0.15);
+    fixedSash.children[fixedSash.children.length - 1].material.transparent = true;
+    fixedSash.children[fixedSash.children.length - 1].material.opacity = 0.25;
+    scene.add(fixedSash);
 
     // 기본 붙박이: 현관문 · 중문 · 싱크대
     const fixedDoor = new THREE.Group();
-    fixedDoor.position.set(-0.65, 0, -4.52);
+    fixedDoor.position.set(-0.95, 0, -4.52);
     box(fixedDoor, 0.92, 2.05, 0.07, 0, 1.025, 0, 0x334155);
     scene.add(fixedDoor);
 
     const fixedMidDoor = new THREE.Group();
-    fixedMidDoor.position.set(-0.65, 0, -1.94);
-    box(fixedMidDoor, 1.35, 2.02, 0.05, 0, 1.01, 0, 0x92400e, 0.5);
-    box(fixedMidDoor, 0.36, 1.7, 0.06, -0.4, 1.02, 0, 0xbae6fd, 0.2);
-    box(fixedMidDoor, 0.36, 1.7, 0.06, 0.0, 1.02, 0, 0xbae6fd, 0.2);
-    box(fixedMidDoor, 0.36, 1.7, 0.06, 0.4, 1.02, 0, 0xbae6fd, 0.2);
+    fixedMidDoor.position.set(-0.95, 0, -1.94);
+    box(fixedMidDoor, 1.45, 2.02, 0.05, 0, 1.01, 0, 0x92400e, 0.5);
+    box(fixedMidDoor, 0.38, 1.7, 0.06, -0.44, 1.02, 0, 0xbae6fd, 0.2);
+    box(fixedMidDoor, 0.38, 1.7, 0.06, 0.0, 1.02, 0, 0xbae6fd, 0.2);
+    box(fixedMidDoor, 0.38, 1.7, 0.06, 0.44, 1.02, 0, 0xbae6fd, 0.2);
     scene.add(fixedMidDoor);
 
     const fixedSink = new THREE.Group();
-    fixedSink.position.set(-2.05, 0, -1.05);
-    box(fixedSink, 0.6, 0.82, 1.55, 0, 0.41, 0, 0xf1f5f9); // 하부장
-    box(fixedSink, 0.62, 0.04, 1.57, 0, 0.84, 0, 0xe2e8f0); // 상판
-    box(fixedSink, 0.42, 0.03, 0.5, 0, 0.86, -0.38, 0x94a3b8); // 싱크볼
-    box(fixedSink, 0.04, 0.22, 0.04, -0.22, 0.96, -0.38, 0xcbd5e1); // 수전
+    fixedSink.position.set(-2.05, 0, -0.25);
+    box(fixedSink, 0.6, 0.82, 1.45, 0, 0.41, 0, 0xf1f5f9); // 하부장
+    box(fixedSink, 0.62, 0.04, 1.47, 0, 0.84, 0, 0xe2e8f0); // 상판
+    box(fixedSink, 0.42, 0.03, 0.48, 0, 0.86, -0.35, 0x94a3b8); // 싱크볼
+    box(fixedSink, 0.04, 0.22, 0.04, -0.22, 0.96, -0.35, 0xcbd5e1); // 수전
     // 단차 인덕션 자리(낮은 단)
-    box(fixedSink, 0.58, 0.68, 0.65, 0, 0.34, 1.08, 0xf1f5f9);
-    box(fixedSink, 0.6, 0.04, 0.67, 0, 0.70, 1.08, 0xdbeafe);
+    box(fixedSink, 0.58, 0.68, 0.65, 0, 0.34, 1.05, 0xf1f5f9);
+    box(fixedSink, 0.6, 0.04, 0.67, 0, 0.70, 1.05, 0xdbeafe);
     scene.add(fixedSink);
 
     // ================ 14개 체크 가능 가구·입주템 ================
@@ -306,7 +323,7 @@
     // 3. 무타공 주키 도어락
     {
       const g = new THREE.Group();
-      g.position.set(-0.65, 0, -4.46);
+      g.position.set(-0.95, 0, -4.46);
       box(g, 0.08, 0.32, 0.04, 0.32, 1.05, 0, 0x0f172a);
       box(g, 0.14, 0.03, 0.05, 0.27, 0.98, 0.03, 0x94a3b8); // 손잡이
       registerItem('doorlock', g, {
@@ -321,7 +338,7 @@
     // 4. 현관 아기·강아지 도어가드
     {
       const g = new THREE.Group();
-      g.position.set(-0.65, 0, -1.85);
+      g.position.set(-0.95, 0, -1.85);
       box(g, 1.32, 0.04, 0.04, 0, 0.04, 0, 0xf8fafc);
       box(g, 1.32, 0.04, 0.04, 0, 0.82, 0, 0xf8fafc);
       for (let x = -0.62; x <= 0.62; x += 0.11) {
@@ -351,10 +368,11 @@
       });
     }
 
-    // 6. 슬림 냉장고
+    // 6. 슬림 냉장고 (IMG_4219 실제 자리! 중문 바로 옆 + 싱크대 시작점 사이 콘센트 코너)
     {
       const g = new THREE.Group();
-      g.position.set(0.18, 0, -1.46);
+      g.position.set(-1.98, 0, -1.42);
+      g.rotation.y = Math.PI / 2;
       box(g, 0.86, 1.76, 0.67, 0, 0.88, 0, 0xcbd5e1, 0.35);
       box(g, 0.015, 1.72, 0.02, 0, 0.88, 0.34, 0x64748b); // 양문 틈
       box(g, 0.84, 0.015, 0.02, 0, 0.72, 0.34, 0x64748b); // 상하 틈
@@ -364,14 +382,14 @@
         sub: '위니아 521L 62.8만 / 쿠쿠 85.5만',
         title: '🧊 슬림 깊이 냉장고 (66~70cm)',
         dim: '폭 85~90 × 깊이 66~69.8 × 높이 177 cm',
-        desc: '주방 안쪽 동선을 막지 않는 슬림 깊이 냉장고예요.'
+        desc: 'IMG_4219 사진의 중문 옆~싱크대 사이 냉장고 자리(콘센트 위치)에 딱 맞아요.'
       });
     }
 
     // 7. 2구 고화력 코드식 인덕션
     {
       const g = new THREE.Group();
-      g.position.set(-2.05, 0.72, 0.03);
+      g.position.set(-2.05, 0.72, 0.80);
       box(g, 0.32, 0.055, 0.52, 0, 0.028, 0, 0x0f172a, 0.2);
       box(g, 0.2, 0.008, 0.2, 0, 0.06, -0.12, 0xef4444, 0.3); // 화구1
       box(g, 0.17, 0.008, 0.17, 0, 0.06, 0.12, 0xef4444, 0.3); // 화구2
@@ -387,7 +405,7 @@
     // 8. 주방 자석 안전잠금장치
     {
       const g = new THREE.Group();
-      g.position.set(-1.73, 0.66, -1.05);
+      g.position.set(-1.73, 0.66, -0.25);
       box(g, 0.03, 0.07, 0.07, 0, 0, -0.45, 0x38bdf8);
       box(g, 0.03, 0.07, 0.07, 0, 0, 0.0, 0x38bdf8);
       box(g, 0.03, 0.07, 0.07, 0, 0, 0.45, 0x38bdf8);
@@ -400,10 +418,11 @@
       });
     }
 
-    // 9. 2인 식탁 + 의자
+    // 9. 2인 식탁 + 의자 (욕실 벽 쪽에 붙여 중앙 통로 확보)
     {
       const g = new THREE.Group();
-      g.position.set(-0.75, 0, 0.05);
+      g.position.set(0.22, 0, -0.75);
+      g.rotation.y = Math.PI / 2;
       box(g, 0.9, 0.04, 0.68, 0, 0.72, 0, 0xd97706); // 상판
       [[-0.38, -0.28], [0.38, -0.28], [-0.38, 0.28], [0.38, 0.28]].forEach(([x, z]) => {
         box(g, 0.05, 0.7, 0.05, x, 0.35, z, 0x78350f);
