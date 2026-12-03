@@ -13,6 +13,9 @@
       display: flex; flex-wrap: wrap; gap: 6px; align-items: flex-start; justify-content: space-between;
       pointer-events: none;
     }
+    .top-actions {
+      display: flex; gap: 6px; pointer-events: auto;
+    }
     .pill {
       pointer-events: auto;
       background: rgba(17, 24, 39, 0.88); backdrop-filter: blur(10px);
@@ -33,6 +36,39 @@
       backdrop-filter: blur(8px);
     }
     .btn.active { background: #f472b6; color: #111827; border-color: #f472b6; }
+    .btn.accent { background: #fde68a; color: #111827; border-color: #fde68a; }
+
+    /* 가구 체크리스트 패널 */
+    #checklist-panel {
+      position: fixed; top: 68px; right: 10px; z-index: 35;
+      width: min(300px, calc(100vw - 20px));
+      max-height: calc(100vh - 140px);
+      overflow-y: auto;
+      background: rgba(15, 23, 42, 0.95); backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.2); border-radius: 16px;
+      padding: 12px; display: none;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.55);
+    }
+    #checklist-panel.open { display: block; }
+    .panel-head {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+    .panel-head h4 { font-size: 13px; color: #fde68a; }
+    .panel-btns { display: flex; gap: 4px; }
+    .mini-btn {
+      background: rgba(51, 65, 85, 0.9); color: #e2e8f0; border: none;
+      border-radius: 6px; padding: 4px 7px; font-size: 10.5px; cursor: pointer;
+    }
+    .check-item {
+      display: flex; align-items: flex-start; gap: 8px;
+      padding: 6px 4px; border-bottom: 1px solid rgba(255,255,255,0.06);
+      font-size: 11.5px; cursor: pointer;
+    }
+    .check-item:last-child { border-bottom: none; }
+    .check-item input { margin-top: 2px; accent-color: #f472b6; width: 15px; height: 15px; cursor: pointer; }
+    .check-item .sub { display: block; font-size: 10px; color: #94a3b8; margin-top: 1px; }
+
     #info-card {
       position: fixed; left: 12px; right: 12px; bottom: 62px; z-index: 30;
       max-width: 440px; margin: 0 auto;
@@ -55,9 +91,23 @@
   <div class="top-bar">
     <div class="pill title-pill">
       <b>🏠 김해율하2 LH 37㎡ Aa (104동 107호 실측 4.8×9.22m)</b><br/>
-      도면+현장사진 기준 · 드래그 360° 회전 · 가구 터치 시 치수/추천템 확인
+      드래그 360° 회전 · 가구 터치 시 치수/가격 · 체크리스트로 넣고 빼기!
     </div>
-    <button class="btn" id="toggle-walls">벽 낮추기</button>
+    <div class="top-actions">
+      <button class="btn accent" id="toggle-list">🛋️ 가구 체크 (14)</button>
+      <button class="btn" id="toggle-walls">벽 낮추기</button>
+    </div>
+  </div>
+
+  <div id="checklist-panel">
+    <div class="panel-head">
+      <h4>🛋️ 가구·입주템 넣어보기</h4>
+      <div class="panel-btns">
+        <button class="mini-btn" id="check-all">전체 ON</button>
+        <button class="mini-btn" id="uncheck-all">전체 OFF</button>
+      </div>
+    </div>
+    <div id="check-list-body"></div>
   </div>
 
   <div id="info-card">
@@ -69,11 +119,11 @@
 
   <div class="controls">
     <button class="btn active" data-view="all">전체 3D</button>
-    <button class="btn" data-view="entrance">현관(도어락·가드)</button>
-    <button class="btn" data-view="bedroom">작은방(침대·행거)</button>
-    <button class="btn" data-view="kitchen">주방(냉장고·인덕션)</button>
-    <button class="btn" data-view="living">거실(아기방·커튼)</button>
-    <button class="btn" data-view="balcony">베란다(세탁·팬트리·타일)</button>
+    <button class="btn" data-view="entrance">현관</button>
+    <button class="btn" data-view="bedroom">작은방</button>
+    <button class="btn" data-view="kitchen">주방</button>
+    <button class="btn" data-view="living">거실</button>
+    <button class="btn" data-view="balcony">베란다</button>
   </div>
 
   <script type="importmap">
@@ -91,7 +141,7 @@
 
     const wrap = document.getElementById('canvas-wrap');
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x111827);
+    scene.background = new THREE.Color(0x0f172a);
 
     const camera = new THREE.PerspectiveCamera(44, window.innerWidth / window.innerHeight, 0.1, 100);
     camera.position.set(6.8, 7.6, 7.4);
@@ -108,8 +158,8 @@
     controls.maxPolarAngle = Math.PI / 2 - 0.04;
     controls.target.set(0, 0.4, 0);
 
-    scene.add(new THREE.AmbientLight(0xffffff, 0.78));
-    const dirLight = new THREE.DirectionalLight(0xfffbeb, 0.95);
+    scene.add(new THREE.AmbientLight(0xffffff, 0.82));
+    const dirLight = new THREE.DirectionalLight(0xfffbeb, 0.92);
     dirLight.position.set(6, 11, 7);
     dirLight.castShadow = true;
     scene.add(dirLight);
@@ -117,191 +167,410 @@
     const floorGroup = new THREE.Group();
     const wallGroup = new THREE.Group();
     const interactiveMeshes = [];
+    const itemGroups = {};
     scene.add(floorGroup, wallGroup);
 
     function addFloor(x, z, w, d, color) {
       const m = new THREE.Mesh(
         new THREE.BoxGeometry(w, 0.06, d),
-        new THREE.MeshStandardMaterial({ color, roughness: 0.85 })
+        new THREE.MeshStandardMaterial({ color, roughness: 0.88 })
       );
       m.position.set(x, -0.03, z);
       m.receiveShadow = true;
       floorGroup.add(m);
     }
 
-    function addWall(x, z, w, h, d, color = 0xe2e8f0, opacity = 0.88) {
+    function addWall(x, z, w, h, d, color = 0xe2e8f0, opacity = 0.85) {
       const m = new THREE.Mesh(
         new THREE.BoxGeometry(w, h, d),
-        new THREE.MeshStandardMaterial({ color, roughness: 0.75, transparent: true, opacity })
+        new THREE.MeshStandardMaterial({ color, roughness: 0.78, transparent: true, opacity })
       );
       m.position.set(x, h / 2, z);
       wallGroup.add(m);
       return m;
     }
 
-    function addItem({ x, y = 0, z, w, h, d, color, title, dim, desc }) {
+    function box(parent, w, h, d, x, y, z, color, rough = 0.55) {
       const geo = new THREE.BoxGeometry(w, h, d);
-      const mat = new THREE.MeshStandardMaterial({ color, roughness: 0.52 });
-      const mesh = new THREE.Mesh(geo, mat);
-      mesh.position.set(x, y + h / 2, z);
-      mesh.castShadow = true;
-      mesh.receiveShadow = true;
-      mesh.userData = { title, dim, desc };
-      scene.add(mesh);
+      const mat = new THREE.MeshStandardMaterial({ color, roughness: rough });
+      const m = new THREE.Mesh(geo, mat);
+      m.position.set(x, y, z);
+      m.castShadow = true;
+      m.receiveShadow = true;
+      parent.add(m);
+      return m;
+    }
 
-      const edges = new THREE.EdgesGeometry(geo);
-      const line = new THREE.LineSegments(edges, new THREE.LineBasicMaterial({ color: 0x0f172a, transparent: true, opacity: 0.35 }));
-      mesh.add(line);
-      interactiveMeshes.push(mesh);
-      return mesh;
+    function registerItem(id, group, meta) {
+      group.userData = meta;
+      group.traverse(c => {
+        if (c.isMesh) {
+          c.userData = meta;
+          interactiveMeshes.push(c);
+        }
+      });
+      scene.add(group);
+      itemGroups[id] = { group, meta };
     }
 
     // ------------------------------------------------------------
     // 실제 37㎡ Aa 도면(IMG_4220) + 104동 107호 사진(IMG_4203~4218) 실측!
-    // 전체 폭: 4.8m (x: -2.4 ~ +2.4)
-    // 전체 깊이: 9.22m (z: -4.61 복도쪽 ~ +4.61 발코니쪽)
-    //   - 북쪽 현관/작은방: z -4.61 ~ -1.91 (2.70m)
-    //   - 중간 주방/욕실:   z -1.91 ~ +0.29 (2.20m)
-    //   - 남쪽 거실/아기방: z +0.29 ~ +3.29 (3.00m)
-    //   - 맨아래 발코니:    z +3.29 ~ +4.61 (1.32m)
+    // 전체 폭 4.8m (x: -2.4~+2.4), 깊이 9.22m (z: -4.61~+4.61)
     // ------------------------------------------------------------
-
-    // 1) 복도 (참고용, z: -5.8 ~ -4.61)
-    addFloor(0, -5.2, 4.8, 1.18, 0x64748b);
-
-    // 2) 현관 (x: -2.4 ~ +0.1, z: -4.61 ~ -1.91) -> AD/PD 코어(-2.4~-1.4) + 현관(1.5m)
+    addFloor(0, -5.2, 4.8, 1.18, 0x64748b); // 복도
     addFloor(-0.65, -3.26, 1.5, 2.7, 0x94a3b8); // 현관 타일
-    addWall(-1.9, -3.26, 1.0, 2.2, 2.7, 0x475569, 0.95); // AD&PD 코어 블록
+    addWall(-1.9, -3.26, 1.0, 2.2, 2.7, 0x475569, 0.95); // AD&PD 코어
+    addFloor(1.25, -3.26, 2.3, 2.7, 0xd6bfa3); // 작은방 2.3x2.7m
+    addFloor(-0.85, -0.81, 3.1, 2.2, 0xe2cfb5); // 주방 3.1x2.2m
+    addFloor(1.55, -0.81, 1.7, 2.2, 0x93c5fd); // 욕실 1.7x2.2m
+    addFloor(0, 1.79, 4.8, 3.0, 0xe8d5b7); // 거실 4.8x3.0m
+    addFloor(0, 3.95, 4.8, 1.32, 0xcbd5e1); // 발코니 4.8x1.32m
 
-    // 3) 작은방 / 부부침실 (x: +0.1 ~ +2.4, z: -4.61 ~ -1.91) -> 2.3m x 2.7m
-    addFloor(1.25, -3.26, 2.3, 2.7, 0xd6bfa3);
-
-    // 4) 주방/식당 (x: -2.4 ~ +0.7, z: -1.91 ~ +0.29) -> 3.1m x 2.2m
-    addFloor(-0.85, -0.81, 3.1, 2.2, 0xe2cfb5);
-
-    // 5) 욕실 (x: +0.7 ~ +2.4, z: -1.91 ~ +0.29) -> 1.7m x 2.2m
-    addFloor(1.55, -0.81, 1.7, 2.2, 0x93c5fd);
-
-    // 6) 거실 / 주원이 방 (x: -2.4 ~ +2.4, z: +0.29 ~ +3.29) -> 4.8m x 3.0m
-    addFloor(0, 1.79, 4.8, 3.0, 0xe8d5b7);
-
-    // 7) 발코니 (x: -2.4 ~ +2.4, z: +3.29 ~ +4.61) -> 4.8m x 1.32m
-    addFloor(0, 3.95, 4.8, 1.32, 0xcbd5e1);
-
-    // 외벽 & 내벽 (높이 2.2m)
     const H = 2.2;
-    addWall(-2.4, 0, 0.1, H, 9.22); // 좌측 외벽
-    addWall(2.4, 0, 0.1, H, 9.22);  // 우측 외벽
-    addWall(0, -4.61, 4.8, H, 0.1); // 상단(복도쪽) 외벽
-    addWall(0, 4.61, 4.8, 1.1, 0.1); // 하단(발코니 난간/창)
-    addWall(0.1, -3.26, 0.08, H, 2.7); // 현관-작은방 칸막이벽
-    addWall(1.6, -1.91, 1.6, H, 0.08); // 작은방-욕실 벽 (왼쪽 0.1~0.8 문 자리 비움)
-    addWall(0.7, -0.81, 0.08, H, 2.2); // 주방-욕실 벽
-    addWall(1.55, 0.29, 1.7, H, 0.08); // 욕실-거실 벽
+    addWall(-2.4, 0, 0.1, H, 9.22);
+    addWall(2.4, 0, 0.1, H, 9.22);
+    addWall(0, -4.61, 4.8, H, 0.1);
+    addWall(0, 4.61, 4.8, 1.05, 0.1);
+    addWall(0.1, -3.26, 0.08, H, 2.7);
+    addWall(1.6, -1.91, 1.6, H, 0.08);
+    addWall(0.7, -0.81, 0.08, H, 2.2);
+    addWall(1.55, 0.29, 1.7, H, 0.08);
 
-    // ---------------- 가구 및 입주템 실측 배치 ----------------
+    // 기본 붙박이: 현관문 · 중문 · 싱크대
+    const fixedDoor = new THREE.Group();
+    fixedDoor.position.set(-0.65, 0, -4.52);
+    box(fixedDoor, 0.92, 2.05, 0.07, 0, 1.025, 0, 0x334155);
+    scene.add(fixedDoor);
 
-    // [현관] 무타공 도어락 + 중문 + 강아지 도어가드
-    addItem({
-      x: -0.65, z: -4.52, w: 0.9, h: 2.05, d: 0.08, color: 0x334155,
-      title: '🔐 현관문 + 무타공 주키 도어락 (솔리티 WTS-700)',
-      dim: '61,800~64,800원 (현대HT TDL-L3002N 55,528원)',
-      desc: 'LH 제니스 방화문용 무타공 주키! 문에 구멍을 뚫지 않고 기존 손잡이 구멍만 그대로 써서 원상복구가 가능해요.'
-    });
-    addItem({
-      x: -0.65, z: -1.95, w: 1.35, h: 2.0, d: 0.06, color: 0xb45309,
-      title: '🚪 현관 3연동 중문 + 아기·해삼 도어가드',
-      dim: '레브망 롤 펫도어 23,250원 / 접이식 철제 3.5~5.5만 원',
-      desc: 'IMG_4203 사진 왼쪽의 갈색 중문 앞! 해삼이와 주원이가 현관으로 나가는 걸 막아줘요.'
+    const fixedMidDoor = new THREE.Group();
+    fixedMidDoor.position.set(-0.65, 0, -1.94);
+    box(fixedMidDoor, 1.35, 2.02, 0.05, 0, 1.01, 0, 0x92400e, 0.5);
+    box(fixedMidDoor, 0.36, 1.7, 0.06, -0.4, 1.02, 0, 0xbae6fd, 0.2);
+    box(fixedMidDoor, 0.36, 1.7, 0.06, 0.0, 1.02, 0, 0xbae6fd, 0.2);
+    box(fixedMidDoor, 0.36, 1.7, 0.06, 0.4, 1.02, 0, 0xbae6fd, 0.2);
+    scene.add(fixedMidDoor);
+
+    const fixedSink = new THREE.Group();
+    fixedSink.position.set(-2.05, 0, -1.05);
+    box(fixedSink, 0.6, 0.82, 1.55, 0, 0.41, 0, 0xf1f5f9); // 하부장
+    box(fixedSink, 0.62, 0.04, 1.57, 0, 0.84, 0, 0xe2e8f0); // 상판
+    box(fixedSink, 0.42, 0.03, 0.5, 0, 0.86, -0.38, 0x94a3b8); // 싱크볼
+    box(fixedSink, 0.04, 0.22, 0.04, -0.22, 0.96, -0.38, 0xcbd5e1); // 수전
+    // 단차 인덕션 자리(낮은 단)
+    box(fixedSink, 0.58, 0.68, 0.65, 0, 0.34, 1.08, 0xf1f5f9);
+    box(fixedSink, 0.6, 0.04, 0.67, 0, 0.70, 1.08, 0xdbeafe);
+    scene.add(fixedSink);
+
+    // ================ 14개 체크 가능 가구·입주템 ================
+
+    // 1. 코웨이 퀸 침대
+    {
+      const g = new THREE.Group();
+      g.position.set(1.58, 0, -3.55);
+      box(g, 1.52, 0.22, 2.02, 0, 0.11, 0, 0x475569); // 파운데이션
+      box(g, 1.5, 0.24, 2.0, 0, 0.34, 0, 0xf8fafc); // 매트리스
+      box(g, 1.48, 0.07, 1.38, 0, 0.47, 0.3, 0xfef3c7); // 이불
+      box(g, 0.56, 0.09, 0.34, -0.38, 0.49, -0.72, 0xffffff); // 베개1
+      box(g, 0.56, 0.09, 0.34, 0.38, 0.49, -0.72, 0xffffff); // 베개2
+      registerItem('bed', g, {
+        name: '🛏️ 코웨이 퀸 침대',
+        sub: '150×200cm (작은방)',
+        title: '🛏️ 코웨이 헤드리스 퀸 침대 (CFQ-F04)',
+        dim: '150 × 200 cm · 작은방 내경 약 215 × 255 cm',
+        desc: '오른쪽 창가 벽에 붙이면 왼쪽 통로 약 65cm, 문 앞 약 55cm가 남아요.'
+      });
+    }
+
+    // 2. 시스템 행거
+    {
+      const g = new THREE.Group();
+      g.position.set(0.35, 0, -3.85);
+      [-0.46, 0.46].forEach(z => {
+        [-0.17, 0.17].forEach(x => box(g, 0.03, 2.05, 0.03, x, 1.025, z, 0x1e293b));
+      });
+      [0.12, 0.65, 1.85].forEach(y => box(g, 0.38, 0.03, 0.96, 0, y, 0, 0xd6bfa3));
+      box(g, 0.025, 0.025, 0.94, 0, 1.72, 0, 0x94a3b8); // 행거봉
+      const shirtColors = [0xf472b6, 0x60a5fa, 0xfbbf24, 0xf8fafc, 0x34d399, 0x94a3b8];
+      shirtColors.forEach((c, i) => box(g, 0.26, 0.56, 0.06, 0, 1.42, -0.36 + i * 0.14, c));
+      box(g, 0.3, 0.22, 0.38, 0, 0.24, -0.22, 0xf1f5f9);
+      box(g, 0.3, 0.22, 0.38, 0, 0.24, 0.22, 0xf1f5f9);
+      registerItem('hanger', g, {
+        name: '👔 시스템 행거 100cm',
+        sub: '100×40×210cm · 7.9만~',
+        title: '👔 시스템 행거 (슈랙엣홈 3단 슬림)',
+        dim: '폭 100 × 깊이 40 × 높이 210 cm · 79,800원~',
+        desc: '방문 열림 반경과 안 겹치게 위쪽 왼쪽 벽에 붙인 3단 슬림 행거예요.'
+      });
+    }
+
+    // 3. 무타공 주키 도어락
+    {
+      const g = new THREE.Group();
+      g.position.set(-0.65, 0, -4.46);
+      box(g, 0.08, 0.32, 0.04, 0.32, 1.05, 0, 0x0f172a);
+      box(g, 0.14, 0.03, 0.05, 0.27, 0.98, 0.03, 0x94a3b8); // 손잡이
+      registerItem('doorlock', g, {
+        name: '🔐 무타공 주키 도어락',
+        sub: '솔리티 WTS-700 · 6.1~6.4만',
+        title: '🔐 무타공 주키 도어락 (솔리티 WTS-700)',
+        dim: '61,800~64,800원 (현대HT TDL-L3002N 55,528원)',
+        desc: 'LH 제니스 방화문 기존 손잡이 구멍만 써서 무타공 원상복구가 가능해요.'
+      });
+    }
+
+    // 4. 현관 아기·강아지 도어가드
+    {
+      const g = new THREE.Group();
+      g.position.set(-0.65, 0, -1.85);
+      box(g, 1.32, 0.04, 0.04, 0, 0.04, 0, 0xf8fafc);
+      box(g, 1.32, 0.04, 0.04, 0, 0.82, 0, 0xf8fafc);
+      for (let x = -0.62; x <= 0.62; x += 0.11) {
+        box(g, 0.02, 0.78, 0.02, x, 0.43, 0, 0xf8fafc);
+      }
+      registerItem('doorguard', g, {
+        name: '🐶 현관 도어가드 (펜스)',
+        sub: '롤 2.3만 / 철제 3.5~5.5만',
+        title: '🐶 현관 아기·해삼 도어가드',
+        dim: '레브망 롤 펫도어 23,250원 / 철제 접이식 3.5~5.5만',
+        desc: '중문 바로 앞에 설치해 해삼이와 주원이가 현관으로 나가는 걸 막아줘요.'
+      });
+    }
+
+    // 5. 하단형 손끼임 방지 스토퍼
+    {
+      const g = new THREE.Group();
+      g.position.set(0.55, 0, -1.96);
+      box(g, 0.14, 0.18, 0.06, 0, 0.09, 0, 0xf472b6);
+      box(g, 0.06, 0.04, 0.08, 0, 0.02, 0.04, 0x1e293b);
+      registerItem('stopper', g, {
+        name: '🦶 하단형 도어스토퍼',
+        sub: '안 떨어지는 타입 · 8,900원',
+        title: '🦶 아가드 하단형 무타공 도어스토퍼',
+        dim: '8,900원 (발로 눌러 고정)',
+        desc: 'U자 스펀지처럼 빠지지 않고 문 아래쪽에 붙여 튼튼하게 고정해요.'
+      });
+    }
+
+    // 6. 슬림 냉장고
+    {
+      const g = new THREE.Group();
+      g.position.set(0.18, 0, -1.46);
+      box(g, 0.86, 1.76, 0.67, 0, 0.88, 0, 0xcbd5e1, 0.35);
+      box(g, 0.015, 1.72, 0.02, 0, 0.88, 0.34, 0x64748b); // 양문 틈
+      box(g, 0.84, 0.015, 0.02, 0, 0.72, 0.34, 0x64748b); // 상하 틈
+      box(g, 0.1, 0.07, 0.02, -0.22, 1.35, 0.34, 0x0f172a); // 디스플레이
+      registerItem('fridge', g, {
+        name: '🧊 슬림 냉장고',
+        sub: '위니아 521L 62.8만 / 쿠쿠 85.5만',
+        title: '🧊 슬림 깊이 냉장고 (66~70cm)',
+        dim: '폭 85~90 × 깊이 66~69.8 × 높이 177 cm',
+        desc: '주방 안쪽 동선을 막지 않는 슬림 깊이 냉장고예요.'
+      });
+    }
+
+    // 7. 2구 고화력 코드식 인덕션
+    {
+      const g = new THREE.Group();
+      g.position.set(-2.05, 0.72, 0.03);
+      box(g, 0.32, 0.055, 0.52, 0, 0.028, 0, 0x0f172a, 0.2);
+      box(g, 0.2, 0.008, 0.2, 0, 0.06, -0.12, 0xef4444, 0.3); // 화구1
+      box(g, 0.17, 0.008, 0.17, 0, 0.06, 0.12, 0xef4444, 0.3); // 화구2
+      registerItem('induction', g, {
+        name: '🍳 2구 고화력 인덕션',
+        sub: '하츠 3000W 16.3만 / 보랄 7.9만',
+        title: '🍳 코드식 2구 프리스탠딩 인덕션',
+        dim: '하츠 3000W 163,010원 · 보랄 2800W 79,800원',
+        desc: 'IMG_4203 단차형 자리에 올려 콘센트만 꽂아 쓰는 220V 코드식이에요.'
+      });
+    }
+
+    // 8. 주방 자석 안전잠금장치
+    {
+      const g = new THREE.Group();
+      g.position.set(-1.73, 0.66, -1.05);
+      box(g, 0.03, 0.07, 0.07, 0, 0, -0.45, 0x38bdf8);
+      box(g, 0.03, 0.07, 0.07, 0, 0, 0.0, 0x38bdf8);
+      box(g, 0.03, 0.07, 0.07, 0, 0, 0.45, 0x38bdf8);
+      registerItem('kitchenlock', g, {
+        name: '🔒 주방 자석 잠금장치',
+        sub: '아가드 6입 · 19,900원',
+        title: '🔒 아가드 주방 자석 안전 잠금 6입',
+        dim: '19,900원 (무료배송)',
+        desc: '싱크대 하부장 안쪽에 붙여 겉에서는 안 보이고 주원이가 못 열게 해요.'
+      });
+    }
+
+    // 9. 2인 식탁 + 의자
+    {
+      const g = new THREE.Group();
+      g.position.set(-0.75, 0, 0.05);
+      box(g, 0.9, 0.04, 0.68, 0, 0.72, 0, 0xd97706); // 상판
+      [[-0.38, -0.28], [0.38, -0.28], [-0.38, 0.28], [0.38, 0.28]].forEach(([x, z]) => {
+        box(g, 0.05, 0.7, 0.05, x, 0.35, z, 0x78350f);
+      });
+      // 의자 2개
+      [-0.55, 0.55].forEach(x => {
+        box(g, 0.38, 0.04, 0.38, x, 0.44, 0, 0xfef3c7);
+        box(g, 0.04, 0.42, 0.38, x + (x < 0 ? -0.17 : 0.17), 0.65, 0, 0xfef3c7);
+        box(g, 0.34, 0.44, 0.34, x, 0.22, 0, 0x92400e);
+      });
+      registerItem('table', g, {
+        name: '🍽️ 2인 식탁 세트',
+        sub: '90×68cm (주방·거실 경계)',
+        title: '🍽️ 2인 식탁 + 의자 2개',
+        dim: '90 × 68 × 74 cm',
+        desc: '주방과 거실 사이에 배치한 2인용 컴팩트 식탁이에요.'
+      });
+    }
+
+    // 10. 주원이 아기침대
+    {
+      const g = new THREE.Group();
+      g.position.set(1.65, 0, 1.12);
+      box(g, 1.24, 0.14, 0.74, 0, 0.25, 0, 0xfef3c7); // 매트
+      box(g, 1.24, 0.04, 0.74, 0, 0.82, 0, 0xd97706); // 상단 테두리
+      for (let x = -0.58; x <= 0.58; x += 0.12) {
+        box(g, 0.025, 0.65, 0.025, x, 0.5, 0.35, 0xfde68a);
+        box(g, 0.025, 0.65, 0.025, x, 0.5, -0.35, 0xfde68a);
+      }
+      box(g, 0.75, 0.06, 0.65, 0.15, 0.34, 0, 0xfbcfe8); // 아기이불
+      registerItem('babybed', g, {
+        name: '👶 주원이 아기침대',
+        sub: '125×75cm (거실 아기방)',
+        title: '👶 주원이 아기침대',
+        dim: '125 × 75 × 85 cm',
+        desc: '욕실 아래 거실 코너에 둔 주원이 전용 수면 공간이에요.'
+      });
+    }
+
+    // 11. 거실 아기 놀이매트
+    {
+      const g = new THREE.Group();
+      g.position.set(-0.2, 0, 1.85);
+      for (let i = 0; i < 4; i++) {
+        box(g, 0.54, 0.04, 1.6, -0.81 + i * 0.55, 0.02, 0, i % 2 === 0 ? 0xfef3c7 : 0xfde68a);
+      }
+      registerItem('playmat', g, {
+        name: '🧸 거실 놀이매트',
+        sub: '220×160cm (거실 중앙)',
+        title: '🧸 거실 폴더형 아기 놀이매트',
+        dim: '220 × 160 × 4 cm',
+        desc: '주원이와 해삼이가 거실 중앙에서 안전하게 놀 수 있는 매트예요.'
+      });
+    }
+
+    // 12. 거실 무타공 암막커튼
+    {
+      const g = new THREE.Group();
+      g.position.set(0, 0, 3.23);
+      box(g, 4.1, 0.04, 0.04, 0, 2.12, 0, 0x475569); // 커튼봉
+      // 좌우 주름 커튼
+      for (let i = 0; i < 8; i++) {
+        box(g, 0.18, 2.08, 0.08, -1.9 + i * 0.16, 1.06, (i % 2) * 0.03, 0xd6ccc2);
+        box(g, 0.18, 2.08, 0.08, 0.78 + i * 0.16, 1.06, (i % 2) * 0.03, 0xd6ccc2);
+      }
+      registerItem('curtain', g, {
+        name: '🪟 무타공 암막커튼',
+        sub: '생활백서 ver.4 · 44,900원',
+        title: '🪟 거실 무타공 암막커튼 풀세트',
+        dim: '안뚫어고리 + 커튼봉 풀세트 · 44,900원',
+        desc: '발코니 큰 창틀에 못질 없이 끼우는 암막커튼이에요.'
+      });
+    }
+
+    // 13. 50만 원대 에너지 1등급 세탁기
+    {
+      const g = new THREE.Group();
+      g.position.set(-1.92, 0, 3.95);
+      box(g, 0.62, 0.96, 0.64, 0, 0.48, 0, 0xf8fafc, 0.35);
+      box(g, 0.56, 0.04, 0.52, 0, 0.98, 0.03, 0x1e293b, 0.2); // 상단 글라스 뚜껑
+      box(g, 0.58, 0.12, 0.12, 0, 1.02, -0.24, 0x0f172a); // 후면 조작부
+      registerItem('washer', g, {
+        name: '🧺 에너지 1등급 세탁기',
+        sub: '마이디어 15kg 1등급 · 39.9만',
+        title: '🧺 에너지 1등급 15kg 통돌이 (마이디어 MA512W150D)',
+        dim: '60.1 × 62 × 105 cm · 최저가 399,000원 (1등급)',
+        desc: '발코니 폭(1.32m)에 여유 있게 들어가고 에너지 1등급이라 전기료가 적어요.'
+      });
+    }
+
+    // 14. 베란다 큰 팬트리
+    {
+      const g = new THREE.Group();
+      g.position.set(1.65, 0, 3.95);
+      [-0.58, 0.58].forEach(x => {
+        [-0.2, 0.2].forEach(z => box(g, 0.035, 1.82, 0.035, x, 0.91, z, 0x334155));
+      });
+      [0.12, 0.55, 0.98, 1.4, 1.8].forEach((y, idx) => {
+        box(g, 1.18, 0.03, 0.44, 0, y, 0, 0x94a3b8);
+        if (idx < 4) {
+          box(g, 0.48, 0.28, 0.36, -0.28, y + 0.16, 0, 0xfef3c7);
+          box(g, 0.48, 0.28, 0.36, 0.28, y + 0.16, 0, 0xe2e8f0);
+        }
+      });
+      registerItem('pantry', g, {
+        name: '📦 베란다 큰 팬트리',
+        sub: '스피드랙 5단 120×45 · 8~13만',
+        title: '📦 베란다 큰 팬트리 (스피드랙 5단)',
+        dim: '폭 120 × 깊이 45 × 높이 180 cm · 8~13만 원대',
+        desc: 'IMG_4218 발코니 오른쪽 끝에 딱 맞는 무볼트 5단 팬트리예요.'
+      });
+    }
+
+    // 15. 베란다 조립식 데크타일
+    {
+      const g = new THREE.Group();
+      g.position.set(-0.12, 0, 3.95);
+      for (let ix = -3; ix <= 3; ix++) {
+        for (let iz = -1; iz <= 1; iz++) {
+          box(g, 0.29, 0.025, 0.29, ix * 0.31, 0.012, iz * 0.31, (ix + iz) % 2 === 0 ? 0x92400e : 0x78350f);
+        }
+      }
+      registerItem('decktile', g, {
+        name: '🟫 베란다 데크타일',
+        sub: '올웨이즈홈 120p · 약 5.8만',
+        title: '🟫 베란다 조립식 데크타일 (올웨이즈홈)',
+        dim: '120p (80p+40p) · 약 58,000원',
+        desc: '세탁기와 팬트리 자리를 뺀 발코니 바닥(약 2.8㎡)에 깔아 맨발로 나가기 좋아요.'
+      });
+    }
+
+    // ================ 체크리스트 UI 생성 ================
+    const listBody = document.getElementById('check-list-body');
+    Object.entries(itemGroups).forEach(([id, { group, meta }]) => {
+      const label = document.createElement('label');
+      label.className = 'check-item';
+      label.innerHTML = `
+        <input type="checkbox" checked data-id="${id}" />
+        <div>
+          <b>${meta.name}</b>
+          <span class="sub">${meta.sub}</span>
+        </div>
+      `;
+      label.querySelector('input').addEventListener('change', e => {
+        group.visible = e.target.checked;
+      });
+      listBody.appendChild(label);
     });
 
-    // [작은방 2.3x2.7m] 코웨이 퀸 침대 + 시스템 행거 + 문 고정장치
-    addItem({
-      x: 1.58, z: -3.55, w: 1.5, h: 0.45, d: 2.0, color: 0xf8fafc,
-      title: '🛏️ 코웨이 헤드리스 퀸 침대 (CFQ-F04)',
-      dim: '150 × 200 cm (방 내경 약 215 × 255 cm)',
-      desc: '오른쪽 벽+복도 창가 쪽으로 붙이면 왼쪽·아래쪽으로 폭 약 65cm / 문 앞 약 55cm 통로가 남아요.'
+    const checklistPanel = document.getElementById('checklist-panel');
+    document.getElementById('toggle-list').addEventListener('click', () => {
+      checklistPanel.classList.toggle('open');
     });
-    addItem({
-      x: 0.35, z: -3.85, w: 0.4, h: 2.05, d: 1.0, color: 0x475569,
-      title: '👔 시스템 행거 (슈랙엣홈 3단 슬림)',
-      dim: '폭 100 × 깊이 40 × 높이 210 cm · 79,800원~',
-      desc: '방문(아래 왼쪽) 열림 반경과 겹치지 않게 위쪽 왼쪽 벽에 세로로 붙인 배치예요.'
+    document.getElementById('check-all').addEventListener('click', () => {
+      listBody.querySelectorAll('input').forEach(inp => {
+        inp.checked = true;
+        itemGroups[inp.dataset.id].group.visible = true;
+      });
     });
-    addItem({
-      x: 0.55, z: -2.02, w: 0.14, h: 0.25, d: 0.08, color: 0xf472b6,
-      title: '🦶 안 떨어지는 아가드 하단형 도어스토퍼',
-      dim: '8,900원 (무타공 방문 고정장치)',
-      desc: 'U자 스펀지 대신 문 아래쪽에 붙여 발로 눌러 고정하는 방식이라 절대 빠지지 않아요.'
+    document.getElementById('uncheck-all').addEventListener('click', () => {
+      listBody.querySelectorAll('input').forEach(inp => {
+        inp.checked = false;
+        itemGroups[inp.dataset.id].group.visible = false;
+      });
     });
 
-    // [주방 IMG_4203 실측] 싱크대 + 단차형 인덕션 + 주방 잠금 + 슬림 냉장고 + 식탁
-    addItem({
-      x: -2.05, z: -1.15, w: 0.6, h: 0.85, d: 1.45, color: 0xf8fafc,
-      title: '🚰 기존 싱크대 + 자석 서랍 잠금장치',
-      dim: '깊이 60 cm · 아가드 자석 잠금 6입 19,900원',
-      desc: 'IMG_4203 실측 그대로! 중문 바로 아래 왼쪽 벽에 싱크대와 하부장 자석 안전잠금을 달아요.'
-    });
-    addItem({
-      x: -2.05, z: -0.1, w: 0.52, h: 0.14, d: 0.55, color: 0x1e293b,
-      title: '🍳 고화력 2구 프리스탠딩 인덕션 (하츠 / 보랄)',
-      dim: '하츠 3000W 163,010원 · 보랄 2800W 79,800원',
-      desc: 'IMG_4203 싱크대 오른쪽 한 단 내려간 단차 자리! 220V 코드만 오른쪽 벽 콘센트에 꽂아 바로 써요.'
-    });
-    addItem({
-      x: 0.2, z: -1.45, w: 0.85, h: 1.77, d: 0.68, color: 0xcbd5e1,
-      title: '🧊 슬림 냉장고 (위니아 521L / 쿠쿠 477L)',
-      dim: '폭 85~90 × 깊이 66~69.8 × 높이 177 cm · 62.8만~85.5만',
-      desc: '주방 안쪽 동선을 막지 않는 슬림 깊이(66~70cm) 냉장고 배치예요.'
-    });
-    addItem({
-      x: -0.8, z: 0.05, w: 0.9, h: 0.74, d: 0.7, color: 0xd97706,
-      title: '🍽️ 2인 식탁',
-      dim: '90 × 70 cm',
-      desc: '주방과 거실 경계 쪽 식사 공간이에요.'
-    });
-
-    // [거실 4.8x3.0m] 주원이 아기방 + 무타공 커튼
-    addItem({
-      x: 1.65, z: 1.15, w: 1.25, h: 0.85, d: 0.75, color: 0xfef3c7,
-      title: '👶 주원이 아기침대 + 베이비장',
-      dim: '125 × 75 cm',
-      desc: '욕실 아래쪽 거실 코너에 아기침대를 두어 거실을 온전히 아기방으로 써요.'
-    });
-    addItem({
-      x: -0.2, z: 1.85, w: 2.2, h: 0.04, d: 1.6, color: 0xfde68a,
-      title: '🧸 거실 아기 놀이매트 존',
-      dim: '220 × 160 cm',
-      desc: '남서향 발코니 창 햇빛이 잘 들어오는 거실 중앙 놀이 공간이에요.'
-    });
-    addItem({
-      x: 0, z: 3.24, w: 3.8, h: 2.1, d: 0.08, color: 0xd6ccc2,
-      title: '🪟 거실 무타공 암막커튼 (생활백서 ver.4)',
-      dim: '안뚫어고리 + 커튼봉 풀세트 · 44,900원',
-      desc: 'IMG_4205 발코니 큰 창틀에 못 박지 않고 끼우는 안뚫어고리 커튼이에요.'
-    });
-
-    // [발코니 4.8x1.32m] 통돌이 세탁기 + 큰 팬트리 + 조립식 데크타일
-    addItem({
-      x: -1.9, z: 3.95, w: 0.65, h: 0.97, d: 0.67, color: 0xf1f5f9,
-      title: '🧺 LG 통돌이 세탁기 15kg (TR15WV5)',
-      dim: '63.2 × 67 × 97 cm · 428,610원',
-      desc: '발코니 왼쪽 배수구 쪽에 배치! 이불 빨래까지 가능한 15kg 슬림 폭이에요.'
-    });
-    addItem({
-      x: 1.65, z: 3.95, w: 1.2, h: 1.8, d: 0.45, color: 0x64748b,
-      title: '📦 베란다 큰 팬트리 (스피드랙 5단)',
-      dim: '폭 120 × 깊이 45 × 높이 180 cm · 8~13만 원대',
-      desc: 'IMG_4218 발코니 오른쪽 끝 벽면! 무볼트 조립식이라 튼튼하고 원상복구 걱정 없어요.'
-    });
-    addItem({
-      x: -0.1, z: 3.95, w: 2.3, h: 0.03, d: 1.15, color: 0x92400e,
-      title: '🟫 베란다 조립식 데크타일 (올웨이즈홈)',
-      dim: '120p (80p+40p) · 약 58,000원',
-      desc: '세탁기·팬트리 자리 뺀 발코니 실바닥(약 2.8㎡)에 깔아 맨발로 나가기 좋아요.'
-    });
-
-    // ---------------- 카메라 뷰 프리셋 ----------------
+    // ================ 카메라 뷰 프리셋 ================
     const views = {
       all: { pos: [6.8, 7.6, 7.4], target: [0, 0.4, 0] },
       entrance: { pos: [-2.2, 3.2, -5.8], target: [-0.6, 0.8, -3.2] },
@@ -345,7 +614,8 @@
       pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
       pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
       raycaster.setFromCamera(pointer, camera);
-      const hits = raycaster.intersectObjects(interactiveMeshes);
+      const visibleMeshes = interactiveMeshes.filter(m => m.parent && m.parent.visible);
+      const hits = raycaster.intersectObjects(visibleMeshes);
       if (hits.length > 0) {
         const d = hits[0].object.userData;
         infoTitle.textContent = d.title;
