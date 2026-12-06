@@ -461,7 +461,10 @@ window.BISEO_DATA = {
       { ic: "📋", label: "클린아이", url: "https://job.cleaneye.go.kr/" },
       { ic: "🌾", label: "농협채용", url: "https://nonghyup.saramin.co.kr/" },
       { ic: "📱", label: "알바몬", url: "https://www.albamon.com/total-search?keyword=%EA%B9%80%ED%95%B4+%EC%9E%A5%EC%9C%A0" },
-      { ic: "📱", label: "알바천국", url: "https://www.alba.co.kr/search?q=%EA%B9%80%ED%95%B4+%EC%9E%A5%EC%9C%A0" }
+      { ic: "📱", label: "알바천국", url: "https://www.alba.co.kr/search?q=%EA%B9%80%ED%95%B4+%EC%9E%A5%EC%9C%A0" },
+      { ic: "📑", label: "잡알리오", url: "https://job.alio.go.kr/mobile2021/home.do" },
+      { ic: "🧺", label: "벼룩시장", url: "https://www.findjob.co.kr/job/category/MainJob?code1=20&codeName1=%EA%B2%BD%EB%82%A8&code2=2004&codeName2=%EA%B9%80%ED%95%B4%EC%8B%9C&fullName2=%EA%B2%BD%EB%82%A8%3E%EA%B9%80%ED%95%B4%EC%8B%9C&code3=20040000&codeName3=%EA%B9%80%ED%95%B4%EC%8B%9C+%EC%A0%84%EC%B2%B4" },
+      { ic: "🚦", label: "김해교차로", url: "https://work.ghkcr.com/wanted/" }
     ],
     live: [
       { dday: "D-1", sub: "12/7", cls: "hot", title: "김해시 농촌활성화지원센터 직원 (인크루트)", org: "정규직 · 경력무관·초대졸↑", note: "조사·분석·통계 · ~12/7 마감", url: "https://job.incruit.com/jobdb_info/jobpost.asp?job=2611200003410" },
