@@ -572,6 +572,35 @@ a:hover { text-decoration: underline; }
 .state.ok { background: #e8f8f0; color: #2f7a5b; border-color: #c9ecda; }
 .state.wait { background: #eef7ff; color: #4a7796; border-color: #d6ebfb; }
 
+/* 보유 자격증 */
+.cert-list { display: flex; flex-direction: column; gap: 7px; }
+.cert { border: 1px dashed #e2d9f5; border-radius: 12px; background: #fff; padding: 9px 10px; }
+.cert .ct-top { display: flex; gap: 6px; align-items: center; justify-content: space-between; }
+.cert .ct-name { font-size: 12.5px; color: #453b31; letter-spacing: -.2px; }
+.cert .ct-name b { font-size: 13px; }
+.cert .ct-name em { font-style: normal; font-size: 11px; color: #8a7f72; margin-left: 3px; }
+.cert .ct-meta { font-size: 11.5px; color: #8a7f72; margin-top: 3px; }
+.cert .cert-no {
+  display: flex; align-items: center; gap: 6px;
+  margin-top: 6px; padding: 5px 8px; border-radius: 8px;
+  background: #f7f3ff; border: 1px solid #ece3fb;
+}
+.cert .cert-no .k { font-size: 10.5px; color: #8a7f72; flex: 0 0 auto; }
+.cert .cert-no code {
+  font-family: var(--pixel); font-size: 13px; letter-spacing: .6px;
+  color: #5a4290; flex: 1 1 auto; word-break: break-all;
+}
+.cert .cert-no .tbd { font-size: 11.5px; color: #b0a496; flex: 1 1 auto; }
+.copy {
+  font-family: var(--pixel); font-size: 9.5px; color: #6a55a0;
+  background: #fff; border: 1px solid #dcd0f5; border-radius: 6px;
+  padding: 3px 7px; cursor: pointer; flex: 0 0 auto;
+}
+.copy.done { background: #e8f8f0; color: #2f7a5b; border-color: #c9ecda; }
+.cert .ct-extra { font-size: 10.5px; color: #a0958a; margin-top: 4px; }
+.cert-plan-head { font-family: var(--pixel); font-size: 10px; color: #a2701c; margin: 10px 0 2px; }
+.cert-note { font-size: 10.5px; color: #a89b8c; margin-top: 8px; line-height: 1.5; }
+
 /* 주문 카드 */
 .order { border: 1px dashed var(--line); border-radius: 12px; background: #fff; padding: 10px; }
 .order + .order { margin-top: 7px; }

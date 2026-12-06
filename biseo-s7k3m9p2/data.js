@@ -416,6 +416,41 @@ window.BISEO_DATA = {
   },
   jobs: {
     goal: "목표: 2027년 8월 출근 · 장유 대청동/율하 주 5일 주간 사무·총무·원무·행정·운영·지역농협/은행 계약직",
+    certs: {
+      note: "인증번호는 원본에서 다시 확인할 수 있어요 · 한능검 historyexam.go.kr → 나의 응시결과",
+      owned: [
+        {
+          name: "한국사능력검정시험 2급",
+          sub: "심화",
+          badge: "인증",
+          meta: "제51회 · 76점 · 수험번호 176050716",
+          noLabel: "인증번호",
+          no: "51-260984",
+          extra: "유효기간 없음"
+        },
+        {
+          name: "워드프로세서 1급",
+          sub: "",
+          badge: "보유",
+          meta: "합격 2021.9.3. · 대한상공회의소",
+          noLabel: "자격번호",
+          no: "21-I9-015408",
+          extra: "자격 유효기간 없음 · 카톡 자격카드 2028.3.18까지"
+        },
+        {
+          name: "컴퓨터활용능력 2급",
+          sub: "",
+          badge: "보유",
+          meta: "약 5년 전 취득",
+          noLabel: "자격번호",
+          no: "",
+          extra: "유효기간 없음 · 자격번호 추후 확인"
+        }
+      ],
+      planning: [
+        { name: "CS리더스관리사", when: "2027.1.10 시험", note: "국민내일배움카드 발급 후 인강 수강 예정 · 접수 2026.12.21~29" }
+      ]
+    },
     portals: [
       { ic: "💼", label: "잡코리아", url: "https://www.jobkorea.co.kr/Search/?stext=%EA%B9%80%ED%95%B4+%EC%9E%A5%EC%9C%A0" },
       { ic: "🔍", label: "사람인", url: "https://www.saramin.co.kr/zf_user/search?searchword=%EA%B9%80%ED%95%B4+%EC%9E%A5%EC%9C%A0" },

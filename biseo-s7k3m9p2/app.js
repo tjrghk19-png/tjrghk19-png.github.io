@@ -497,12 +497,43 @@
       return '<a href="' + p.url + '" target="_blank" rel="noopener"><span class="ic">' + (p.ic || "🔎") + '</span>' + p.label + '</a>';
     }).join("");
 
+    var cf = jb.certs || {};
+    var certsHtml = (cf.owned || []).map(function (c) {
+      var noRow = c.no
+        ? '<div class="cert-no"><span class="k">' + c.noLabel + '</span><code>' + c.no + '</code>' +
+          '<button type="button" class="copy" data-copy="' + c.no + '">복사</button></div>'
+        : '<div class="cert-no"><span class="k">' + c.noLabel + '</span><span class="tbd">추후 확인</span></div>';
+      return '<div class="cert">' +
+        '<div class="ct-top">' +
+          '<span class="ct-name"><b>' + c.name + '</b>' + (c.sub ? '<em>' + c.sub + '</em>' : '') + '</span>' +
+          '<span class="state ok">' + (c.badge || "보유") + '</span>' +
+        '</div>' +
+        '<div class="ct-meta">' + (c.meta || "") + '</div>' +
+        noRow +
+        (c.extra ? '<div class="ct-extra">' + c.extra + '</div>' : '') +
+      '</div>';
+    }).join("");
+    var planHtml = (cf.planning || []).map(function (p) {
+      return '<div class="ins"><div class="h"><b>' + p.name + '</b><span class="state wait">' + p.when + '</span></div>' +
+        '<div class="n">' + p.note + '</div></div>';
+    }).join("");
+    var certCard = (cf.owned || []).length
+      ? '<div class="card tight">' +
+          '<div class="card-head"><h2 class="card-title"><span class="dot" style="background:#b79bea"></span>🎓 보유 자격증</h2>' +
+            '<span class="card-more">' + (cf.owned || []).length + '건 보유' + ((cf.planning || []).length ? ' · ' + (cf.planning || []).length + '건 준비' : '') + '</span></div>' +
+          '<div class="cert-list">' + certsHtml + '</div>' +
+          (planHtml ? '<div class="cert-plan-head">준비 검토 중</div>' + planHtml : '') +
+          (cf.note ? '<div class="cert-note">' + cf.note + '</div>' : '') +
+        '</div>'
+      : "";
+
     return '<section class="panel" id="panel-jobs">' +
       '<div class="card sky tight">' +
         '<div class="card-head"><h2 class="card-title"><span class="dot" style="background:#5aa9dd"></span>2027년 8월 장유·대청동 이직</h2><span class="card-more">2027.06.01 자동감시</span></div>' +
         '<p class="card-sub" style="margin-bottom:8px">' + (jb.goal || "") + '</p>' +
         '<div class="links">' + portalsHtml + '</div>' +
       '</div>' +
+      certCard +
       '<div class="card tight">' +
         '<div class="card-head"><h2 class="card-title"><span class="dot"></span>현재 모집 중 공고 (' + (jb.live || []).length + '건)</h2><span class="card-more">누르면 공고 열림</span></div>' +
         '<div class="cd-list">' + liveHtml + '</div>' +
@@ -523,6 +554,7 @@
       '<br>검색 노출 없음(noindex) · 비밀 주소로만 열려요</div>';
     paintProgress();
     bindChecklist();
+    bindCertCopy();
     applyTab(location.hash ? location.hash.replace("#", "") : "home", true);
   }
 
@@ -541,6 +573,31 @@
       paintProgress();
       if (navigator.vibrate) { try { navigator.vibrate(on ? 8 : 4); } catch (err) {} }
     });
+  }
+
+  function bindCertCopy() {
+    var box = $("#content"); if (!box) return;
+    box.addEventListener("click", function (e) {
+      var b = e.target.closest(".copy"); if (!b) return;
+      var v = b.getAttribute("data-copy") || "";
+      var done = function () {
+        b.textContent = "복사됨 ✓"; b.classList.add("done");
+        setTimeout(function () { b.textContent = "복사"; b.classList.remove("done"); }, 1400);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(v).then(done, function () { legacyCopy(v); done(); });
+      } else { legacyCopy(v); done(); }
+    });
+  }
+  function legacyCopy(v) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = v;
+      ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+    } catch (err) {}
   }
 
   /* ---------- 탭 ---------- */
