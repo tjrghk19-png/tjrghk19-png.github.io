@@ -112,7 +112,7 @@
       units: ['이론 · 회계의 기초', '이론 · 재무제표'],
       body: `
 <p class="lead">회계상 거래는 <b>① 자산·부채·자본이 실제로 변하고 ② 금액으로 셀 수 있는 일</b>이에요. “직원을 뽑기로 계약했다”, “상품을 주문만 했다”처럼 아직 아무것도 움직이지 않으면 거래가 아니에요.</p>
-<table class="ctable"><tr><th></th><th>재무상태표</th><th>손익계산서</th></tr>
+<table class="ctable"><colgroup><col style="width:22%"><col style="width:37%"><col style="width:41%"></colgroup><tr><th></th><th>재무상태표</th><th>손익계산서</th></tr>
 <tr><td>보여 주는 것</td><td>가진 것(자산)·갚을 것(부채)·밑천(자본)</td><td>번 돈(수익)·쓴 돈(비용)</td></tr>
 <tr><td>언제</td><td>어느 하루의 상태 → <b>사진</b></td><td>일정 기간의 기록 → <b>영상</b></td></tr>
 <tr><td>숫자</td><td>잔액</td><td>기간 합계</td></tr>
@@ -126,7 +126,7 @@
 <div><dt>비유동부채</dt><dd>1년 넘게 갚을 것 — 장기차입금</dd></div>
 </dl>
 <h3 class="csub">결산 단골 4총사 — 선급·선수·미수·미지급</h3>
-<table class="ctable"><tr><th>이름</th><th>무슨 돈</th><th>어디에</th><th>쉬운 예</th></tr>
+<table class="ctable"><colgroup><col style="width:24%"><col style="width:34%"><col style="width:14%"><col style="width:28%"></colgroup><tr><th>이름</th><th>무슨 돈</th><th>어디에</th><th>쉬운 예</th></tr>
 <tr><td><b>선급비용</b></td><td>먼저 낸 비용 중 다음 기간 몫</td><td>자산</td><td>1년치 보험료를 냈는데 올해는 5개월치만 씀</td></tr>
 <tr><td><b>선수수익</b></td><td>먼저 받은 수익 중 다음 기간 몫</td><td>부채</td><td>1년치 월세를 미리 받음</td></tr>
 <tr><td><b>미수수익</b></td><td>일은 했는데 아직 못 받은 수익</td><td>자산</td><td>예금 이자·빌려준 돈 이자를 아직 못 받음</td></tr>
@@ -153,7 +153,7 @@
 <div><dt>3단계</dt><dd>결제 수단을 확인한다 — 현금 / 보통예금 / 카드 / 어음 / 외상</dd></div>
 </dl>
 <h3 class="csub">이렇게 나와요</h3>
-<table class="ctable"><tr><th>거래</th><th>분개</th></tr>
+<table class="ctable"><colgroup><col style="width:47%"><col style="width:53%"></colgroup><tr><th>거래</th><th>분개</th></tr>
 <tr><td>상품 500,000원 외상 매입</td><td>(차) 상품 500,000<br>(대) 외상매입금 500,000</td></tr>
 <tr><td>상품 300,000원 외상 매출</td><td>(차) 외상매출금 300,000<br>(대) 상품매출 300,000</td></tr>
 <tr><td>비품 200,000원 현금 구입</td><td>(차) 비품 200,000<br>(대) 현금 200,000</td></tr>
@@ -167,7 +167,7 @@
       units: ['실무 · 분개'],
       body: `
 <p class="lead">분개 문제는 결국 <b>“내가 받을 돈인가, 줄 돈인가”</b>를 고르는 문제예요. 짝을 지어 외우면 헷갈리지 않아요.</p>
-<table class="ctable"><tr><th>받을 것 (자산)</th><th>줄 것 (부채)</th><th>언제</th></tr>
+<table class="ctable"><colgroup><col style="width:29%"><col style="width:29%"><col style="width:42%"></colgroup><tr><th>받을 것 (자산)</th><th>줄 것 (부채)</th><th>언제</th></tr>
 <tr><td><b>외상매출금</b></td><td><b>외상매입금</b></td><td>상품을 외상으로 사고팔 때</td></tr>
 <tr><td><b>미수금</b></td><td><b>미지급금</b></td><td>상품 말고(비품·차량·보증금 등) 사고팔 때</td></tr>
 <tr><td><b>선급금</b></td><td><b>선수금</b></td><td>계약금을 먼저 줄 때 / 받을 때</td></tr>
@@ -181,7 +181,7 @@
 <div><dt>대손충당금</dt><dd>못 받을 외상에 대비해 미리 쌓아 둔 돈. 대손이 나면 충당금에서 먼저 빼고, 모자라면 대손상각비</dd></div>
 </dl>
 <h3 class="csub">이렇게 나와요</h3>
-<table class="ctable"><tr><th>거래</th><th>분개</th></tr>
+<table class="ctable"><colgroup><col style="width:47%"><col style="width:53%"></colgroup><tr><th>거래</th><th>분개</th></tr>
 <tr><td>계약금 5,000,000원 준 상품 20,000,000원 매입</td><td>(차) 상품 20,000,000<br>(대) 선급금 5,000,000, 외상매입금 15,000,000</td></tr>
 <tr><td>가지급금 300,000원 받아 간 직원이 350,000원 정산</td><td>(차) 여비교통비 350,000<br>(대) 가지급금 300,000, 현금 50,000</td></tr>
 <tr><td>외상매출금 4,000,000원 대손, 충당금 2,440,000원</td><td>(차) 대손충당금 2,440,000, 대손상각비 1,560,000<br>(대) 외상매출금 4,000,000</td></tr></table>`
@@ -223,7 +223,7 @@
       units: ['실무 · 증빙', '실무 · 조회'],
       body: `
 <p class="lead">적격증빙은 <b>비용으로 인정받을 수 있는 증거 서류</b>예요. 딱 4가지, 이것만 기억하세요.</p>
-<table class="ctable"><tr><th>증빙</th><th>언제</th><th>포인트</th></tr>
+<table class="ctable"><colgroup><col style="width:31%"><col style="width:31%"><col style="width:38%"></colgroup><tr><th>증빙</th><th>언제</th><th>포인트</th></tr>
 <tr><td><b>세금계산서</b></td><td>과세사업자끼리 거래</td><td>부가세 별도, 공급가액 + 세액</td></tr>
 <tr><td><b>계산서</b></td><td>면세사업자와 거래</td><td>부가세 없음</td></tr>
 <tr><td><b>신용카드매출전표</b></td><td>카드로 결제</td><td>카드전표도 적격증빙</td></tr>
@@ -231,7 +231,7 @@
 <div class="tip warn">⚠️ 적격증빙이 <b>아닌</b> 것: 거래명세서, 간이영수증, 계좌이체 확인증, 카드 승인번호만 적은 메모. 거래명세서는 내용 확인용일 뿐이라 세금계산서·계산서를 따로 받아야 해요.</div>
 <p class="lead">세금계산서에 꼭 적는 것: 공급자·공급받는자의 등록번호·상호·성명, 작성일자, 공급가액과 세액. <b>담당자 주민등록번호는 적지 않아요.</b></p>
 <h3 class="csub">더존 SmartA 조회 메뉴 — 무엇을 보는 장부인가</h3>
-<table class="ctable"><tr><th>메뉴</th><th>확인하는 것</th></tr>
+<table class="ctable"><colgroup><col style="width:33%"><col style="width:67%"></colgroup><tr><th>메뉴</th><th>확인하는 것</th></tr>
 <tr><td><b>경리일보</b></td><td>그날 <b>현금</b>이 들어오고 나간 내역</td></tr>
 <tr><td><b>일일자금명세</b></td><td>현금+예금, 하루 자금 흐름 (통장 잔액과 대조)</td></tr>
 <tr><td><b>거래처원장</b></td><td>거래처별 외상매출금·외상매입금 잔액</td></tr>
