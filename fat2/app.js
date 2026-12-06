@@ -673,10 +673,10 @@
   }
 
   /* ───────── 동작 ───────── */
-  function startQuiz(list, mode, title) {
+  function startQuiz(list, mode, title, from) {
     if (!list.length) { toast('문제가 없어요'); return; }
     S.result = null;
-    S.quiz = { list: list, i: 0, picks: new Array(list.length).fill(null), mode: mode, title: title };
+    S.quiz = { list: list, i: 0, picks: new Array(list.length).fill(null), mode: mode, title: title, from: from || null };
     render();
   }
 
@@ -732,7 +732,8 @@
     if (S.quiz) {
       var answered = S.quiz.picks.filter(function (p) { return p !== null; }).length;
       if (answered && !confirm('풀던 문제를 그만둘까요? 지금까지 푼 기록은 저장돼요.')) return;
-      S.quiz = null; S.result = null; S.tab = 'home'; render(); return;
+      var backTab = S.quiz.from || 'home';
+      S.quiz = null; S.result = null; S.tab = backTab; render(); return;
     }
     S.result = null; S.tab = 'home'; render();
   }
@@ -787,7 +788,7 @@
       var cc = conceptByKey(ck);
       if (!cc) return;
       var pool = S.data.filter(function (q) { return cc.units.indexOf(q.tag) >= 0; });
-      startQuiz(shuffle(pool), 'free', cc.units.length === 1 ? cc.units[0] : cc.title);
+      startQuiz(shuffle(pool), 'free', cc.units.length === 1 ? cc.units[0] : cc.title, 'concept');
       return;
     }
     if (act === 'pick') { pick(parseInt(el.getAttribute('data-i'), 10)); return; }
@@ -806,7 +807,7 @@
     }
     if (act === 'again') {
       var q = S.result; if (!q) return;
-      startQuiz(q.mode === 'daily' ? shuffle(q.list) : q.list.slice(), q.mode, q.title);
+      startQuiz(q.mode === 'daily' ? shuffle(q.list) : q.list.slice(), q.mode, q.title, q.from);
       return;
     }
     if (act === 'wrong-start') {
