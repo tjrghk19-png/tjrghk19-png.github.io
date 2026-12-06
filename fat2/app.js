@@ -419,9 +419,7 @@
       '한국공인회계사회 <b>FAT 2급</b>을 다루는 유튜브 강의만 골랐어요. 카드를 누르면 유튜브 앱이나 웹으로 바로 열려요.<br>' +
       '이론 → 실무(더존) → 기출 순서로 보면 좋아요.' +
       '</div></div>';
-    h += '<div class="chips" style="margin-bottom:12px">' +
-      '<span class="chip on">이론</span><span class="chip on">실무·더존</span><span class="chip on">기출</span><span class="chip on">입문</span></div>';
-    LECTURES.forEach(function (l) {
+    h += '<div class="note" style="margin:0 2px 12px;font-weight:700;color:#7c8ba3">이론 · 실무(더존) · 기출 · 입문 순서로 담았어요</div>';    LECTURES.forEach(function (l) {
       h += '<a class="lec" href="' + l.url + '" target="_blank" rel="noopener noreferrer">' +
         '<div class="top"><span class="badge ' + l.cls + '">' + l.type + '</span><span class="ch">' + esc(l.ch) + '</span></div>' +
         '<h3>' + esc(l.title) + '</h3>' +
