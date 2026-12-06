@@ -57,7 +57,196 @@
       url: 'https://www.youtube.com/watch?v=m9PJOtLLfI4' }
   ];
 
-  var S = { data: [], index: {}, store: null, tab: 'home', quiz: null, result: null };
+  /* ───────── 개념정리 ───────── */
+  var CONCEPTS = [
+    {
+      key: 'words', emoji: '🌱', title: '왕초보 필수 단어장',
+      sub: '1분 컷 · 이 단어만 알면 문제가 읽혀요',
+      units: ['이론 · 회계의 기초'],
+      body: `
+<p class="lead">회계는 딱 한 문장이에요. <b>회사 돈이 어디서 들어와서 어디로 나갔는지 적는 일.</b> 아래 단어는 문제 지문에 매번 나오니까, 뜻만 알아도 절반은 읽힌 거예요.</p>
+<h3 class="csub">① 큰 그림</h3>
+<dl class="wd">
+<div><dt>회계</dt><dd>돈이 오간 일을 장부에 적는 일</dd></div>
+<div><dt>거래</dt><dd>돈이나 물건이 실제로 움직인 일 (직원 채용 계약처럼 아직 아무것도 안 움직인 건 거래가 아니에요)</dd></div>
+<div><dt>자산</dt><dd>내 돈·내 물건·받을 돈 — 내가 가진 것 전부</dd></div>
+<div><dt>부채</dt><dd>갚아야 할 빚 — 남에게 줄 것</dd></div>
+<div><dt>자본</dt><dd>자산 − 부채 = <b>진짜 내 밑천</b> (주인이 넣은 돈 + 벌어서 남은 이익)</dd></div>
+<div><dt>수익</dt><dd>물건 팔아서 번 돈 (상품매출, 임대료수익…)</dd></div>
+<div><dt>비용</dt><dd>물건 사고 일하는 데 나간 돈 (급여, 임차료, 광고비…)</dd></div>
+<div><dt>재무상태표</dt><dd>“오늘 날짜로 가진 것·갚을 것”을 찍은 <b>사진</b> (잔액)</dd></div>
+<div><dt>손익계산서</dt><dd>“1년 동안 번 돈·쓴 돈”을 적은 <b>영수증</b> (기간)</dd></div>
+</dl>
+<h3 class="csub">② 분개에 나오는 말</h3>
+<dl class="wd">
+<div><dt>차변</dt><dd>분개표 <b>왼쪽</b> 칸</dd></div>
+<div><dt>대변</dt><dd>분개표 <b>오른쪽</b> 칸</dd></div>
+<div><dt>분개</dt><dd>거래 하나를 왼쪽·오른쪽 두 칸에 나눠 적는 것</dd></div>
+<div><dt>계정과목</dt><dd>돈의 이름표 (현금, 상품, 급여, 비품…)</dd></div>
+<div><dt>대차평균</dt><dd>왼쪽 합계와 오른쪽 합계는 항상 같다</dd></div>
+</dl>
+<h3 class="csub">③ 자주 나오는 계정과목</h3>
+<dl class="wd">
+<div><dt>현금</dt><dd>지폐·동전, 바로 쓸 수 있는 돈</dd></div>
+<div><dt>보통예금</dt><dd>은행 통장에 있는 돈 (당좌예금도 비슷해요)</dd></div>
+<div><dt>상품</dt><dd>회사가 사고파는 물건</dd></div>
+<div><dt>비품</dt><dd>회사에서 오래 쓰려고 산 컴퓨터·책상·복합기 (1년 넘게 쓰는 물건)</dd></div>
+<div><dt>외상매출금</dt><dd><b>상품</b>을 외상으로 팔고 아직 못 받은 돈</dd></div>
+<div><dt>외상매입금</dt><dd><b>상품</b>을 외상으로 사고 아직 안 준 돈</dd></div>
+<div><dt>미수금</dt><dd>상품 <b>말고</b>(비품·차량 등) 팔고 아직 못 받은 돈</dd></div>
+<div><dt>미지급금</dt><dd>상품 <b>말고</b> 사고 아직 안 준 돈 (카드 결제도 여기!)</dd></div>
+<div><dt>선급금</dt><dd>살 거라고 계약하고 <b>먼저 준</b> 계약금</dd></div>
+<div><dt>선수금</dt><dd>팔 거라고 계약하고 <b>먼저 받은</b> 계약금</dd></div>
+<div><dt>받을어음</dt><dd>어음으로 받기로 한 돈 (전자어음 포함)</dd></div>
+<div><dt>지급어음</dt><dd>내가 어음을 써서 주기로 한 돈</dd></div>
+<div><dt>예수금</dt><dd>남의 세금·보험료를 회사가 대신 맡아 뒀다가 나중에 내 줄 돈</dd></div>
+<div><dt>가지급금</dt><dd>출장비처럼 나중에 정산할 돈을 직원에게 미리 준 것</dd></div>
+<div><dt>가수금</dt><dd>누가 왜 보냈는지 모르는 돈을 일단 맡아 둔 것</dd></div>
+<div><dt>대손충당금</dt><dd>못 받을 외상에 대비해 미리 쌓아 둔 돈</dd></div>
+</dl>
+<div class="tip">💡 이름이 <b>받을·미수·선급</b>이면 내가 받을 돈(자산), <b>지급·미지급·선수</b>면 내가 줄 돈(부채)예요. 외상매출금은 ‘상품’ 외상, 미수금은 ‘그 밖’ 외상 — 이 차이만 기억하면 돼요.</div>`
+    },
+    {
+      key: 'basic', emoji: '📘', title: '회계의 기초 · 재무제표',
+      sub: '재무상태표 vs 손익계산서 · 자산 = 부채 + 자본',
+      units: ['이론 · 회계의 기초', '이론 · 재무제표'],
+      body: `
+<p class="lead">회계상 거래는 <b>① 자산·부채·자본이 실제로 변하고 ② 금액으로 셀 수 있는 일</b>이에요. “직원을 뽑기로 계약했다”, “상품을 주문만 했다”처럼 아직 아무것도 움직이지 않으면 거래가 아니에요.</p>
+<table class="ctable"><tr><th></th><th>재무상태표</th><th>손익계산서</th></tr>
+<tr><td>보여 주는 것</td><td>가진 것(자산)·갚을 것(부채)·밑천(자본)</td><td>번 돈(수익)·쓴 돈(비용)</td></tr>
+<tr><td>언제</td><td>어느 하루의 상태 → <b>사진</b></td><td>일정 기간의 기록 → <b>영상</b></td></tr>
+<tr><td>숫자</td><td>잔액</td><td>기간 합계</td></tr>
+<tr><td>공식</td><td><b>자산 = 부채 + 자본</b></td><td><b>수익 − 비용 = 당기순이익</b></td></tr></table>
+<div class="formula">수익 − 비용 = 당기순이익 <span>→</span> 이 이익이 자본(이익잉여금)으로 쌓여요</div>
+<h3 class="csub">자산·부채는 또 이렇게 나뉘어요</h3>
+<dl class="wd">
+<div><dt>유동자산</dt><dd>1년 안에 현금이 될 것 — 현금, 외상매출금, 상품</dd></div>
+<div><dt>비유동자산</dt><dd>1년 넘게 쓰는 것 — 비품, 건물, 토지, 무형자산</dd></div>
+<div><dt>유동부채</dt><dd>1년 안에 갚을 것 — 외상매입금, 미지급금</dd></div>
+<div><dt>비유동부채</dt><dd>1년 넘게 갚을 것 — 장기차입금</dd></div>
+</dl>
+<h3 class="csub">결산 단골 4총사 — 선급·선수·미수·미지급</h3>
+<table class="ctable"><tr><th>이름</th><th>무슨 돈</th><th>어디에</th><th>쉬운 예</th></tr>
+<tr><td><b>선급비용</b></td><td>먼저 낸 비용 중 다음 기간 몫</td><td>자산</td><td>1년치 보험료를 냈는데 올해는 5개월치만 씀</td></tr>
+<tr><td><b>선수수익</b></td><td>먼저 받은 수익 중 다음 기간 몫</td><td>부채</td><td>1년치 월세를 미리 받음</td></tr>
+<tr><td><b>미수수익</b></td><td>일은 했는데 아직 못 받은 수익</td><td>자산</td><td>예금 이자·빌려준 돈 이자를 아직 못 받음</td></tr>
+<tr><td><b>미지급비용</b></td><td>비용은 생겼는데 아직 안 낸 돈</td><td>부채</td><td>은행 이자를 다음 달에 내기로 함</td></tr></table>
+<div class="tip">💡 <b>선급·미수 = 내가 받을 것(자산)</b>, <b>선수·미지급 = 내가 줄 것(부채)</b>. 그리고 <b>선급금(계약금)</b>과 <b>선급비용(보험료 등)</b>은 이름만 비슷하고 완전히 다른 계정이에요.</div>`
+    },
+    {
+      key: 'journal', emoji: '✍️', title: '분개 공식',
+      sub: '차변 vs 대변 · 거래의 8요소 · 3단계 순서',
+      units: ['실무 · 분개'],
+      body: `
+<p class="lead">분개는 <b>거래를 왼쪽(차변)과 오른쪽(대변)에 나눠 적는 것</b>이에요. 왼쪽 합계와 오른쪽 합계는 항상 같아요(대차평균의 원리).</p>
+<table class="ctable"><tr><th>왼쪽 = 차변</th><th>오른쪽 = 대변</th></tr>
+<tr><td>자산이 <b>늘면</b></td><td>자산이 <b>줄면</b></td></tr>
+<tr><td>비용이 <b>생기면</b></td><td>수익이 <b>생기면</b></td></tr>
+<tr><td>부채가 <b>줄면</b></td><td>부채가 <b>늘면</b></td></tr>
+<tr><td>자본이 <b>줄면</b></td><td>자본이 <b>늘면</b></td></tr></table>
+<p class="lead">위 표의 여덟 가지가 바로 <b>거래의 8요소</b>예요. 이 중 두 개 이상이 짝을 이뤄 분개 한 줄이 만들어져요.</p>
+<div class="tip">💡 왕초보 팁: <b>현금·예금이 들어오면 차변(왼쪽), 나가면 대변(오른쪽)</b>이에요. 다만 외상 거래는 돈이 안 움직여도 분개해요. “돈이 안 왔으니 분개 없음”이 아니라, 받을 돈·줄 돈이 생긴 거예요.</div>
+<h3 class="csub">3단계로 적는 순서</h3>
+<dl class="wd">
+<div><dt>1단계</dt><dd>얻은 것(또는 생긴 비용)을 찾는다 → <b>차변</b></dd></div>
+<div><dt>2단계</dt><dd>준 것(또는 돈이 어디서 나왔는지)을 찾는다 → <b>대변</b></dd></div>
+<div><dt>3단계</dt><dd>결제 수단을 확인한다 — 현금 / 보통예금 / 카드 / 어음 / 외상</dd></div>
+</dl>
+<h3 class="csub">이렇게 나와요</h3>
+<table class="ctable"><tr><th>거래</th><th>분개</th></tr>
+<tr><td>상품 500,000원 외상 매입</td><td>(차) 상품 500,000<br>(대) 외상매입금 500,000</td></tr>
+<tr><td>상품 300,000원 외상 매출</td><td>(차) 외상매출금 300,000<br>(대) 상품매출 300,000</td></tr>
+<tr><td>비품 200,000원 현금 구입</td><td>(차) 비품 200,000<br>(대) 현금 200,000</td></tr>
+<tr><td>급여 1,000,000원 보통예금 이체</td><td>(차) 급여 1,000,000<br>(대) 보통예금 1,000,000</td></tr>
+<tr><td>접대비 100,000원 카드 결제</td><td>(차) 접대비 100,000<br>(대) 미지급금 100,000</td></tr></table>
+<div class="tip">💡 카드는 ‘현금’이 아니라 <b>미지급금(카드사에 줄 돈)</b>이에요. 반대로 카드로 팔면 <b>외상매출금(카드사가 넣어 줄 돈)</b>으로 잡아요.</div>`
+    },
+    {
+      key: 'pairs', emoji: '🔗', title: '단골 계정과목 짝꿍',
+      sub: '받을 것 / 줄 것만 구분하면 끝',
+      units: ['실무 · 분개'],
+      body: `
+<p class="lead">분개 문제는 결국 <b>“내가 받을 돈인가, 줄 돈인가”</b>를 고르는 문제예요. 짝을 지어 외우면 헷갈리지 않아요.</p>
+<table class="ctable"><tr><th>받을 것 (자산)</th><th>줄 것 (부채)</th><th>언제</th></tr>
+<tr><td><b>외상매출금</b></td><td><b>외상매입금</b></td><td>상품을 외상으로 사고팔 때</td></tr>
+<tr><td><b>미수금</b></td><td><b>미지급금</b></td><td>상품 말고(비품·차량·보증금 등) 사고팔 때</td></tr>
+<tr><td><b>선급금</b></td><td><b>선수금</b></td><td>계약금을 먼저 줄 때 / 받을 때</td></tr>
+<tr><td><b>받을어음</b></td><td><b>지급어음</b></td><td>어음(전자어음 포함)으로 받을 때 / 줄 때</td></tr></table>
+<h3 class="csub">짝은 아니지만 단골인 계정</h3>
+<dl class="wd">
+<div><dt>예수금</dt><dd>급여에서 뗀 소득세·4대보험료, 손님이 낸 부가세처럼 <b>내 돈이 아닌데 잠시 맡아 둔 돈</b>. 나중에 내면 줄어요(부채)</dd></div>
+<div><dt>부가세예수금</dt><dd>물건값에 붙은 부가세 중 받은 것. 낸 부가세는 <b>부가세대급금</b>(받을 돈)이에요</dd></div>
+<div><dt>가지급금</dt><dd>직원 출장비처럼 나중에 정산할 돈을 미리 준 것(자산). 정산하면 실제 비용으로 바뀌어요</dd></div>
+<div><dt>가수금</dt><dd>무슨 돈인지 모르는 입금을 일단 맡아 둔 것(부채). 나중에 밝혀지면 제 계정으로 옮겨요</dd></div>
+<div><dt>대손충당금</dt><dd>못 받을 외상에 대비해 미리 쌓아 둔 돈. 대손이 나면 충당금에서 먼저 빼고, 모자라면 대손상각비</dd></div>
+</dl>
+<h3 class="csub">이렇게 나와요</h3>
+<table class="ctable"><tr><th>거래</th><th>분개</th></tr>
+<tr><td>계약금 5,000,000원 준 상품 20,000,000원 매입</td><td>(차) 상품 20,000,000<br>(대) 선급금 5,000,000, 외상매입금 15,000,000</td></tr>
+<tr><td>가지급금 300,000원 받아 간 직원이 350,000원 정산</td><td>(차) 여비교통비 350,000<br>(대) 가지급금 300,000, 현금 50,000</td></tr>
+<tr><td>외상매출금 4,000,000원 대손, 충당금 2,440,000원</td><td>(차) 대손충당금 2,440,000, 대손상각비 1,560,000<br>(대) 외상매출금 4,000,000</td></tr></table>`
+    },
+    {
+      key: 'asset', emoji: '🧮', title: '자산 · 결산 공식',
+      sub: '매출원가 · 선입선출 · 감가상각 · 결산정리 4종',
+      units: ['이론 · 자산', '이론 · 결산'],
+      body: `
+<h3 class="csub">현금및현금성자산</h3>
+<div class="formula">현금 + 보통예금·당좌예금 + 타인발행수표 + 3개월 안에 현금이 되는 것</div>
+<p class="lead">빼는 것: 단기대여금, 만기가 긴 예금, 사용이 묶인 예금. <b>단기대여금은 ‘빌려준 돈’이라 현금이 아니에요.</b></p>
+<h3 class="csub">재고자산 공식</h3>
+<div class="formula">매출원가 = 기초상품재고액 + 순매입 − 기말상품재고액<br><span>순매입 =</span> 총매입 − 매입할인 − 매입에누리 − 매입환출</div>
+<div class="formula">기말상품재고액 = 기초 + 순매입 − 매출원가</div>
+<div class="tip">💡 기말재고를 20,000원 부풀리면 → 매출원가 20,000원 <b>과소</b>, 이익 20,000원 <b>과대</b>. 재고와 이익은 같은 방향, 재고와 매출원가는 반대 방향이에요.</div>
+<h3 class="csub">선입선출법</h3>
+<p class="lead">9/1 이월 200개(@3,000원) → 9/15 매입 300개(@4,000원) → 9/25 매출 400개</p>
+<div class="formula">먼저 온 200개(@3,000) + 다음 200개(@4,000)가 나감 → 남은 100개 @4,000 = <b>400,000원</b></div>
+<p class="lead">먼저 산 것이 먼저 나가고, 기말에 남는 건 <b>가장 최근에 산 것</b>이에요. 반대로 나중에 산 것이 먼저 나가는 건 <b>후입선출법</b>이에요.</p>
+<h3 class="csub">감가상각</h3>
+<table class="ctable"><tr><th>정액법</th><th>정률법</th></tr>
+<tr><td>(취득원가 − 잔존가치) ÷ 내용연수</td><td>장부금액(미상각잔액) × 정률</td></tr>
+<tr><td>매년 <b>같은 금액</b></td><td>첫해가 제일 크고 점점 <b>줄어듦</b></td></tr>
+<tr><td>잔존가치까지 계산에 넣음</td><td>잔존가치는 마지막에 남김</td></tr></table>
+<p class="lead"><b>토지·건설중인자산은 감가상각하지 않아요.</b> (땅은 시간이 지나도 가치가 줄지 않으니까요) 분개는 <b>(차) 감가상각비 / (대) 감가상각누계액</b> — 자산 금액은 그대로 두고 누계액으로 줄어든 가치를 쌓아 둬요.</p>
+<div class="formula">유형자산처분이익 = 처분가액 − 장부금액<br><span>장부금액 =</span> 취득원가 − 감가상각누계액</div>
+<h3 class="csub">결산정리분개 4종</h3>
+<table class="ctable"><tr><th>종류</th><th>분개</th></tr>
+<tr><td>① 감가상각</td><td>(차) 감가상각비 / (대) 감가상각누계액</td></tr>
+<tr><td>② 대손충당금</td><td>(차) 대손상각비 / (대) 대손충당금 (모자란 만큼만)</td></tr>
+<tr><td>③ 이연 — 다음 기간 몫</td><td>선급비용·선수수익 (보험료·임대료 미경과분)</td></tr>
+<tr><td>④ 발생 — 이번 기간 몫</td><td>미지급비용·미수수익 (이자·급여)</td></tr></table>
+<p class="lead">여기에 <b>상품매출원가 확정</b>이 따로 붙어요: (차) 상품매출원가 / (대) 상품.</p>`
+    },
+    {
+      key: 'proof', emoji: '🧾', title: '적격증빙 4종 · SmartA 조회',
+      sub: '증빙은 4개만 · 조회 메뉴는 확인 대상으로 외우기',
+      units: ['실무 · 증빙', '실무 · 조회'],
+      body: `
+<p class="lead">적격증빙은 <b>비용으로 인정받을 수 있는 증거 서류</b>예요. 딱 4가지, 이것만 기억하세요.</p>
+<table class="ctable"><tr><th>증빙</th><th>언제</th><th>포인트</th></tr>
+<tr><td><b>세금계산서</b></td><td>과세사업자끼리 거래</td><td>부가세 별도, 공급가액 + 세액</td></tr>
+<tr><td><b>계산서</b></td><td>면세사업자와 거래</td><td>부가세 없음</td></tr>
+<tr><td><b>신용카드매출전표</b></td><td>카드로 결제</td><td>카드전표도 적격증빙</td></tr>
+<tr><td><b>현금영수증</b></td><td>현금으로 결제</td><td>사업자는 지출증빙용으로 발급</td></tr></table>
+<div class="tip warn">⚠️ 적격증빙이 <b>아닌</b> 것: 거래명세서, 간이영수증, 계좌이체 확인증, 카드 승인번호만 적은 메모. 거래명세서는 내용 확인용일 뿐이라 세금계산서·계산서를 따로 받아야 해요.</div>
+<p class="lead">세금계산서에 꼭 적는 것: 공급자·공급받는자의 등록번호·상호·성명, 작성일자, 공급가액과 세액. <b>담당자 주민등록번호는 적지 않아요.</b></p>
+<h3 class="csub">더존 SmartA 조회 메뉴 — 무엇을 보는 장부인가</h3>
+<table class="ctable"><tr><th>메뉴</th><th>확인하는 것</th></tr>
+<tr><td><b>경리일보</b></td><td>그날 <b>현금</b>이 들어오고 나간 내역</td></tr>
+<tr><td><b>일일자금명세</b></td><td>현금+예금, 하루 자금 흐름 (통장 잔액과 대조)</td></tr>
+<tr><td><b>거래처원장</b></td><td>거래처별 외상매출금·외상매입금 잔액</td></tr>
+<tr><td><b>받을어음현황</b></td><td>어음별 <b>만기일</b>·금액·거래처</td></tr>
+<tr><td><b>합계잔액시산표</b></td><td>모든 계정의 차변 합계·대변 합계·잔액 (결산 전 검증)</td></tr>
+<tr><td><b>재무제표 조회</b></td><td>손익대체분개 후 <b>손익계산서 → 재무상태표</b> 순서</td></tr></table>
+<div class="tip">💡 시험에는 “무엇을 확인하는 장부인가”로 나와요. 하루 현금 = 경리일보, 어음 만기 = 받을어음현황, 거래처 잔액 = 거래처원장, 숫자 검증 = 합계잔액시산표.</div>`
+    }
+  ];
+  function conceptByKey(k) {
+    for (var i = 0; i < CONCEPTS.length; i++) if (CONCEPTS[i].key === k) return CONCEPTS[i];
+    return null;
+  }
+
+  var S = { data: [], index: {}, store: null, tab: 'home', quiz: null, result: null, openConcept: 'words' };
 
   /* ───────── 저장소 ───────── */
   function freshStore() {
@@ -140,11 +329,12 @@
     var w = openWrongIds().length;
     var tabs = [
       ['home', '홈', '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/>'],
+      ['concept', '개념정리', '<path d="M12 6.3C10 4.8 7.3 4.4 4 4.9v13.6c3.3-.5 6-.1 8 1.4 2-1.5 4.7-1.9 8-1.4V4.9c-3.3-.5-6-.1-8 1.4z"/><path d="M12 6.3v13.6"/>'],
       ['wrong', '오답노트', '<path d="M9 3h6l1 3h4v15H4V6h4z"/><path d="M9 11h6M9 15h4"/>'],
       ['book', '북마크', '<path d="M6 3h12v18l-6-4.5L6 21z"/>'],
       ['lecture', '무료 강의', '<rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10.5 9.2v5.6l4.8-2.8z"/>']
     ];
-    return '<nav class="tabbar">' + tabs.map(function (t) {
+    return '<nav class="tabbar" style="grid-template-columns:repeat(' + tabs.length + ',1fr)">' + tabs.map(function (t) {
       var badge = (t[0] === 'wrong' && w) ? '<span class="dot">' + (w > 99 ? '99+' : w) + '</span>' : '';
       return '<button data-act="tab" data-tab="' + t[0] + '" class="' + (S.tab === t[0] && !S.quiz && !S.result ? 'on' : '') + '">' +
         '<span class="badge-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' + t[2] + '</svg>' + badge + '</span>' +
@@ -188,6 +378,11 @@
       '<button class="btn light" data-act="daily">' + (rec ? '한 번 더 풀기' : '바로 풀기') + '</button>' +
       (rec && wN ? '<button class="btn" style="background:rgba(255,255,255,.18)" data-act="tab" data-tab="wrong">오답 ' + wN + '</button>' : '') +
       '</div></section>';
+
+    h += '<button class="conceptcard" data-act="tab" data-tab="concept">' +
+      '<span class="ic">📖</span>' +
+      '<span class="tx"><b>풀기 전 1분 핵심 개념</b><span>왕초보 단어장 · 분개 공식 · 결산 공식 보고 바로 풀기</span></span>' +
+      '<span class="go">→</span></button>';
 
     h += '<h2 class="sec">오늘 기록</h2><div class="stat">' +
       '<div><b>' + day.total + '</b><span>오늘 푼 문제</span></div>' +
@@ -431,6 +626,37 @@
     return h + tabbar();
   }
 
+  /* ───────── 개념정리 ───────── */
+  function renderConcept() {
+    var total = S.data.length;
+    var h = appbar('개념정리', '문제 풀기 전 1분 · 단어장부터 공식까지');
+    h += '<main>';
+    h += '<div class="card" style="margin-bottom:14px"><div class="note" style="margin:0">' +
+      '헷갈리는 부분만 펼쳐서 읽고, 맨 아래 <b>이 단원 문제 바로 풀기</b>로 바로 넘어가세요.<br>' +
+      '개념 ' + CONCEPTS.length + '개 · 전체 ' + total + '문제와 연결돼 있어요.' +
+      '</div></div>';
+    CONCEPTS.forEach(function (c, i) {
+      var n = 0;
+      c.units.forEach(function (u) {
+        S.data.forEach(function (q) { if (q.tag === u) n++; });
+      });
+      var open = S.openConcept === c.key;
+      h += '<section class="concept' + (open ? ' open' : '') + '" id="cpt-' + c.key + '">' +
+        '<button class="concept-head" data-act="concept-toggle" data-key="' + c.key + '" aria-expanded="' + open + '">' +
+        '<span class="ce">' + c.emoji + '</span>' +
+        '<span class="ct"><b>' + (i + 1) + '. ' + esc(c.title) + '</b><span>' + esc(c.sub) + '</span></span>' +
+        '<span class="arw">▾</span></button>' +
+        '<div class="concept-body">' + c.body +
+        '<div class="tagrow" style="margin:12px 0 0">' +
+        c.units.map(function (u) { return '<span class="tag gray">' + esc(u) + '</span>'; }).join('') +
+        '</div>' +
+        '<button class="jump" data-act="concept-start" data-key="' + c.key + '">이 단원 문제 바로 풀기 → <small>' + n + '문제</small></button>' +
+        '</div></section>';
+    });
+    h += '</main>';
+    return h + tabbar();
+  }
+
   /* ───────── 렌더 ───────── */
   function render() {
     var shell = document.getElementById('shell');
@@ -438,6 +664,7 @@
     if (S.result) h = renderResult();
     else if (S.quiz) h = renderQuiz();
     else if (S.tab === 'wrong') h = renderWrong();
+    else if (S.tab === 'concept') h = renderConcept();
     else if (S.tab === 'book') h = renderBook();
     else if (S.tab === 'lecture') h = renderLecture();
     else h = renderHome();
@@ -534,6 +761,33 @@
     if (act === 'start-unit') {
       var unit = el.getAttribute('data-unit');
       startQuiz(shuffle(S.data.filter(function (q) { return q.tag === unit; })), 'free', unit);
+      return;
+    }
+    if (act === 'concept-toggle') {
+      var card = el.closest ? el.closest('.concept') : null;
+      if (!card) return;
+      var wasOpen = card.classList.contains('open');
+      var cards = document.querySelectorAll('.concept.open');
+      for (var ci = 0; ci < cards.length; ci++) {
+        cards[ci].classList.remove('open');
+        var hd = cards[ci].querySelector('.concept-head');
+        if (hd) hd.setAttribute('aria-expanded', 'false');
+      }
+      if (!wasOpen) {
+        card.classList.add('open');
+        el.setAttribute('aria-expanded', 'true');
+        S.openConcept = el.getAttribute('data-key');
+      } else {
+        S.openConcept = null;
+      }
+      return;
+    }
+    if (act === 'concept-start') {
+      var ck = el.getAttribute('data-key');
+      var cc = conceptByKey(ck);
+      if (!cc) return;
+      var pool = S.data.filter(function (q) { return cc.units.indexOf(q.tag) >= 0; });
+      startQuiz(shuffle(pool), 'free', cc.units.length === 1 ? cc.units[0] : cc.title);
       return;
     }
     if (act === 'pick') { pick(parseInt(el.getAttribute('data-i'), 10)); return; }
