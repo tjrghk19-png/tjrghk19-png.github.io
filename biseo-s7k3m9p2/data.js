@@ -514,7 +514,6 @@ window.BISEO_DATA = {
       { dday: "D-2", sub: "12/11", cls: "soon", title: "스카이코어 수능관 율하점 독학관리 센터장", org: "율하동 · 연 ~3,500만", note: "잡코리아 · ~12/11 마감", url: "https://www.jobkorea.co.kr/Recruit/GI_Read/50350149" },
       { dday: "D-3", sub: "12/12", cls: "soon", title: "롯데호텔앤리조트 김해 방재대리", org: "신문동 · 월 ~310만", note: "잡코리아 · ~12/12 마감", url: "https://www.jobkorea.co.kr/Recruit/GI_Read/50354952" },
       { dday: "D-6", sub: "12/15", cls: "sky", title: "김해민속박물관 육아휴직 대체인력(학예·사무)", org: "김해문화원 · 월 ~260만", note: "잡코리아 · ~12/15 마감", url: "https://www.jobkorea.co.kr/Recruit/GI_Read/50461595" },
-      { dday: "D-7", sub: "12/16", cls: "sky", title: "김해시산림조합 김해목재문화박물관 임시직(안내원)", org: "김해시산림조합", note: "인기 공고 · ~12/11 마감 안내도 있어 지원 전 공고 확인", url: "https://www.work24.go.kr/" },
       { dday: "D-16", sub: "12/25", cls: "sky", title: "마리스튜디오 김해점 상담실장", org: "연 3,000~3,300만", note: "잡코리아 · ~12/25 마감", url: "https://www.jobkorea.co.kr/Recruit/GI_Read/50429689" },
       { dday: "상시", sub: "채용시", cls: "pink", title: "김해효사랑주간보호센터 사무원 (인크루트)", org: "계약직 · 신입·학력무관", note: "인크루트 바로지원", url: "https://job.incruit.com/jobdb_info/jobpost.asp?job=2611300003259" }
     ],
