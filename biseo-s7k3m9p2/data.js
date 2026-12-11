@@ -356,12 +356,12 @@ window.BISEO_DATA = {
       ]
     },
     ingredients: {
-      count: "341종",
-      note: "12-10 5종 추가 (336→341종)"
+      count: "346종",
+      note: "12-11 5종 추가 (341→346종)"
     },
     links: [
       { label: "주원이 전용 이유식 노트", url: "https://tjrghk19-png.github.io/f71wi5zdo2w/", note: "PIN 1013 · 15일치 추천 메뉴·사진" },
-      { label: "공유용 이유식 계산기", url: "https://tjrghk19-png.github.io/", note: "식재료 백과 331종·계산기" }
+      { label: "공유용 이유식 계산기", url: "https://tjrghk19-png.github.io/", note: "식재료 백과 346종·계산기" }
     ],
     vaccine: {
       date: "2026-12-11",
@@ -431,7 +431,7 @@ window.BISEO_DATA = {
 
   /* 지농 공부·브리핑 */
   iyusik: {
-    stage: "초기 이유식 2단계 · 식재료 341종",
+    stage: "초기 이유식 2단계 · 식재료 346종",
     menuTitle: "12월 11일(금) · 주원이 예방접종일 (익숙한 재료만!)",
     menuItems: [
       "소고기 감자 단호박 미음 등 기존 통과 재료 — 한 끼 50~70g",
@@ -447,7 +447,7 @@ window.BISEO_DATA = {
       { name: "감자 등 전분 채소", days: "냉동 금지", tip: "냉동하면 식감·수분이 무너져 당일 조리 권장" }
     ],
     links: [
-      { label: "주원이 전용 이유식 노트 (341종·PIN 1013)", url: "https://tjrghk19-png.github.io/f71wi5zdo2w/" }
+      { label: "주원이 전용 이유식 노트 (346종·PIN 1013)", url: "https://tjrghk19-png.github.io/f71wi5zdo2w/" }
     ],
     note: "12-11 접종 전까지는 새 재료를 넣지 않아요. 식단이나 냉동실 큐브 바꿀 게 있으면 사랑이에게 바로 말씀해 주세요."
   },
