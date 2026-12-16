@@ -443,12 +443,12 @@ window.BISEO_DATA = {
       ]
     },
     ingredients: {
-      count: "366종",
-      note: "12-15 10:12 식재료 백과 5종 추가 완료(361→366종) · 주원이 전용 노트 기준"
+      count: "371종",
+      note: "12-16 10:40 식재료 백과 5종 추가 완료(366→371종) · 주원이 전용 노트 기준"
     },
     links: [
       { label: "주원이 전용 이유식 노트", url: "https://tjrghk19-png.github.io/f71wi5zdo2w/", note: "PIN 1013 · 15일치 추천 메뉴·사진 (식단 데이터는 12-12까지)" },
-      { label: "공유용 이유식 계산기", url: "https://tjrghk19-png.github.io/", note: "식재료 백과 366종·계산기" }
+      { label: "공유용 이유식 계산기", url: "https://tjrghk19-png.github.io/", note: "식재료 백과 371종·계산기" }
     ],
     vaccine: {
       date: "2026-12-11",
@@ -518,7 +518,7 @@ window.BISEO_DATA = {
 
   /* 지농 공부·브리핑 */
   iyusik: {
-    stage: "초기 이유식 2단계 · 식재료 366종",
+    stage: "초기 이유식 2단계 · 식재료 371종",
     menuTitle: "12월 16일(수) · 만 7개월 5일 (2끼 전환 검토 시점)",
     menuItems: [
       "소고기·단호박·청경채 미음 — 통과 재료로 한 끼 50~70g",
