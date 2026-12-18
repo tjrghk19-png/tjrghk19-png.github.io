@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow">
+<title>마산통술 링크 복사</title>
+<style>
+  :root { --green:#03c75a; --green-ink:#0b7a3b; --ink:#191f24; --muted:#65707a; --line:#e4e8eb; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html { -webkit-text-size-adjust:100%; }
+  body { margin:0; background:#f1f4f6; color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif; }
+  .wrap { max-width:560px; margin:0 auto; padding:22px 16px calc(48px + env(safe-area-inset-bottom)); }
+  .eyebrow { display:inline-block; font-size:12px; font-weight:700; letter-spacing:.04em; color:var(--green-ink);
+    background:#e3f7ec; border-radius:999px; padding:5px 10px; margin:0 0 10px; }
+  h1 { font-size:23px; line-height:1.32; margin:0 0 6px; letter-spacing:-.02em; }
+  .sub { margin:0 0 18px; font-size:14px; color:var(--muted); line-height:1.55; }
+  .copy-btn { display:block; width:100%; border:0; border-radius:16px; padding:17px 14px; margin:0 0 12px;
+    font-family:inherit; font-size:18px; font-weight:800; letter-spacing:-.02em; line-height:1.3; cursor:pointer;
+    touch-action:manipulation; text-align:center; }
+  .copy-btn .cnt { display:block; font-size:12px; font-weight:600; margin-top:4px; opacity:.9; }
+  .copy-btn.primary { background:var(--green); color:#fff; box-shadow:0 4px 14px rgba(3,199,90,.28); }
+  .copy-btn.secondary { background:#fff; color:var(--green-ink); border:1.5px solid #8adbb0; }
+  .copy-btn:active { transform:scale(.985); }
+  .howto { background:#fff; border:1px solid var(--line); border-radius:14px; padding:12px 14px; margin:2px 0 20px; }
+  .howto p { margin:0; font-size:13px; line-height:1.65; color:#3c4752; }
+  .howto b { color:var(--ink); }
+  .tabs { display:flex; gap:4px; background:#e5eaee; border-radius:12px; padding:4px; margin:0 0 10px; }
+  .tabs button { flex:1; border:0; background:transparent; padding:10px 4px; border-radius:9px;
+    font-family:inherit; font-size:14px; font-weight:700; color:#5b6670; cursor:pointer; touch-action:manipulation; }
+  .tabs button.on { background:#fff; color:var(--ink); box-shadow:0 1px 3px rgba(0,0,0,.1); }
+  .select-btn { width:100%; border:1px solid #cfd6dc; background:#fff; border-radius:12px; padding:12px;
+    font-family:inherit; font-size:14px; font-weight:700; color:#37424c; cursor:pointer; touch-action:manipulation; }
+  .select-btn:active { background:#eef2f5; }
+  .list { background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px 10px 18px; margin-top:10px; }
+  .list p { margin:0; line-height:2.0; font-size:15px; word-break:keep-all; }
+  .list p:has(strong) { margin-top:14px; font-size:16px; color:#111; }
+  .list p:first-child { margin-top:0; }
+  .list a { color:#1a6fd4; text-decoration:underline; text-underline-offset:2px; }
+  .foot { margin:18px 0 0; font-size:12px; color:#8a949c; text-align:center; line-height:1.6; }
+  #toast { position:fixed; left:50%; bottom:calc(22px + env(safe-area-inset-bottom)); transform:translate(-50%,14px);
+    max-width:min(92vw,520px); width:max-content; padding:13px 18px; border-radius:14px;
+    background:rgba(20,26,30,.93); color:#fff; font-size:14px; font-weight:700; line-height:1.5; text-align:center;
+    opacity:0; pointer-events:none; transition:opacity .2s ease, transform .2s ease; z-index:10; }
+  #toast.show { opacity:1; transform:translate(-50%,0); }
+  #toast.warn { background:rgba(150,70,10,.95); }
+  .list[contenteditable="true"] { outline:3px solid rgba(3,199,90,.45); outline-offset:-3px; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <span class="eyebrow">마산통술 글 · 링크 모음</span>
+  <h1>하이퍼링크 원클릭 복사</h1>
+  <p class="sub">버튼을 누르면 링크(키워드+하이퍼링크)째로 복사돼요.<br>네이버 블로그 앱 → 글 수정 → 맨 아래에 붙여넣기.</p>
+
+  <button type="button" class="copy-btn primary" id="btn-all">📋 전체 123개 하이퍼링크 복사<span class="cnt">제품 12 · 정책 14 · 식당 2 · 최근 글 95</span></button>
+  <button type="button" class="copy-btn secondary" id="btn-recent">🆕 최근 글 95개만 복사<span class="cnt">기존 28개 밑에 이어 붙일 때</span></button>
+
+  <div class="howto">
+    <p><b>1.</b> 버튼을 누르고 “복사 완료”가 뜨면 끝<br>
+    <b>2.</b> 자동 복사가 안 되면 아래 <b>본문 영역 전체 선택</b> → 선택 부분을 눌러 <b>복사</b><br>
+    <b>3.</b> 블로그 앱 붙여넣기 후 링크가 파란 밑줄로 살아 있는지 확인</p>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button type="button" id="tab-all" class="on" role="tab" aria-selected="true">전체 123개</button>
+    <button type="button" id="tab-recent" role="tab" aria-selected="false">최근 글 95개만</button>
+  </div>
+  <button type="button" class="select-btn" id="btn-select">🔍 본문 영역 전체 선택</button>
+
+  <div class="list" id="list-all">
+<p style="text-align:center;"><strong>제품</strong></p>
+<p style="text-align:center;"><a href="https://m.blog.naver.com/tjrghk1999/224395647660" target="_blank">세타필</a></p>
+<p style="text-align:center;"><a href="https://m.blog.naver.com/tjrghk1999/224394057646" target="_blank">토이쿨리너</a></p>
+<p style="text-align:center;"><a href="https://m.blog.naver.com/tjrghk1999/224398131746" target="_blank">매트</a></p>
+<p style="text-align:center;"><a href="https://m.blog.naver.com/tjrghk1999/224389732008" target="_blank">아가세제</a></p>
+<p style="text-align:center;"><a href="https://m.blog.naver.com/tjrghk1999/224388815783" target="_blank">백일떡</a></p>
+<p style="text-align:center;"><a href="https://m.blog.naver.com/tjrghk1999/224385300670" target="_blank">두상베게</a></p>
+<p style="text-align:center;"><a href="https://m.blog.naver.com/tjrghk1999/224378486402" target="_blank">네일트리머</a></p>
+<p style="text-align:center;"><a href="https://m.blog.naver.com/tjrghk1999/224384049960" target="_blank">사탕</a></p>
+<p style="text-align:center;"><a href="https://m.blog.naver.com/tjrghk1999/224383105230" target="_blank">쪽쪽이</a></p>
+<p style="text-align:center;"><a href="https://m.blog.naver.com/tjrghk1999/224372175802" target="_blank">치발기</a></p>
+<p style="text-align:center;"><a href="https://m.blog.naver.com/tjrghk1999/224371805064" target="_blank">비타민</a></p>
+<p style="text-align:center;"><a href="https://m.blog.naver.com/tjrghk1999/224375475753" target="_blank">병원</a></p>
+<p style="text-align:center;"><strong>정책</strong></p>
+<p style="text-align:center;"><a href="https://m.blog.naver.com/tjrghk1999/224394849696" target="_blank">각도법</a></p>
+<p style="text-align:center;"><a href="https://m.blog.naver.com/tjrghk1999/224399395854" target="_blank">연어반</a></p>
+<p style="text-align:center;"><a href="https://m.blog.naver.com/tjrghk1999/224375879387" target="_blank">수영센터</a></p>
+<p style="text-align:center;"><a href="https://m.blog.naver.com/tjrghk1999/224374559504" target="_blank">과일</a></p>
+<p style="text-align:center;"><a href="https://m.blog.naver.com/tjrghk1999/224374175654" target="_blank">기쁨두배</a></p>
+<p style="text-align:center;"><a href="https://m.blog.naver.com/tjrghk1999/224373666438" target="_blank">기장지원</a></p>
+<p style="text-align:center;"><a href="https://m.blog.naver.com/tjrghk1999/224376112533" target="_blank">아이사랑</a></p>
+<p style="text-align:center;"><a href="https://m.blog.naver.com/tjrghk1999/224377827984" target="_blank">병원찾기</a></p>
+<p style="text-align:center;"><a href="https://m.blog.naver.com/tjrghk1999/224378983255" target="_blank">임신축하</a></p>
+<p style="text-align:center;"><a href="https://m.blog.naver.com/tjrghk1999/224380835868" target="_blank">육휴임금</a></p>
+<p style="text-align:center;"><a href="https://m.blog.naver.com/tjrghk1999/224382242836" target="_blank">모유수유철분</a></p>
+<p style="text-align:center;"><a href="https://m.blog.naver.com/tjrghk1999/224384382717" target="_blank">사타구니비대칭</a></p>
+<p style="text-align:center;"><a href="https://m.blog.naver.com/tjrghk1999/224386324160" target="_blank">해외직</a></p>
+<p style="text-align:center;"><a href="https://m.blog.naver.com/tjrghk1999/224386116310" target="_blank">리콜</a></p>
+<p style="text-align:center;"><strong>식당</strong></p>
+<p style="text-align:center;"><a href="https://m.blog.naver.com/tjrghk1999/224387617926" target="_blank">용가훠궈</a></p>
+<p style="text-align:center;"><a href="https://m.blog.naver.com/tjrghk1999/224396895687" target="_blank">애견동반</a></p>
+<p style="text-align:center;"><strong>최근 글</strong></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224521175880" target="_blank">벡스코</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224520161046" target="_blank">색칠공부</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224520059461" target="_blank">보아르</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224518683601" target="_blank">아이젠트리</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224517526517" target="_blank">컴포트미</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224517003837" target="_blank">기장시장축제</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224514713814" target="_blank">도쿄장작</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224514432809" target="_blank">따거훠궈</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224513415513" target="_blank">기장시장코스</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224512506428" target="_blank">또순이반찬</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224511540431" target="_blank">산모미역</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224510979607" target="_blank">드림베이비페어</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224510275697" target="_blank">호르몬치치</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224509981244" target="_blank">기장장보기</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224508994507" target="_blank">이유식준비물</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224506027666" target="_blank">엔부사과</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224503999926" target="_blank">해운대양꼬치</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224502189339" target="_blank">올리브오일</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224499316527" target="_blank">앙또미뇽</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224496191852" target="_blank">식기건조대</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224493482231" target="_blank">수유패드</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224491650665" target="_blank">떡뻥</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224489664887" target="_blank">맘스포뮬러</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224488193288" target="_blank">광안목</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224486033318" target="_blank">카놀라유</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224483108427" target="_blank">소일베이커</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224480100528" target="_blank">초기이유식</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224477756451" target="_blank">코뿔소치약</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224475765705" target="_blank">배스파우더</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224472696024" target="_blank">쵸퍼</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224470042253" target="_blank">러베주방세제</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224469272442" target="_blank">오트밀</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224467542139" target="_blank">모윰큐브틀</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224465027822" target="_blank">이유식정리</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224463803780" target="_blank">베이비룸매트</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224462557411" target="_blank">해운마루</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224460878138" target="_blank">먼작귀보틀</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224460169149" target="_blank">광안리타코</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224458649050" target="_blank">얼룩제거</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224457941278" target="_blank">백일사진</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224455793461" target="_blank">나마스테</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224454470082" target="_blank">애착인형</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224453207307" target="_blank">페넬로페</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224452272330" target="_blank">빨대컵</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224451142458" target="_blank">토이클리너</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224450581354" target="_blank">쌈보보쌈</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224449392719" target="_blank">해운대쌀국수</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224448140305" target="_blank">아기칫솔</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224446857937" target="_blank">침받이</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224445329143" target="_blank">배냇머리</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224444637844" target="_blank">이유식체험</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224443854766" target="_blank">흑심</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224442168475" target="_blank">러베로션</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224441393574" target="_blank">엣지카</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224440212689" target="_blank">솔솥</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224438662692" target="_blank">부산쌀</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224437962522" target="_blank">아이백병풍</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224437001050" target="_blank">미솥</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224436199100" target="_blank">누디오</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224435214537" target="_blank">아기구토</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224434126817" target="_blank">나른나시</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224433010149" target="_blank">탑투토워시</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224431833911" target="_blank">붐케어</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224430951845" target="_blank">에듀테이블</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224430125039" target="_blank">열날때</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224429503121" target="_blank">메리윤</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224428204288" target="_blank">투샵</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224426918671" target="_blank">블랭킷</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224425538743" target="_blank">손소독티슈</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224424907030" target="_blank">고불소치약</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224423645348" target="_blank">리프테라2</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224422940080" target="_blank">비쇼쿠</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224422315830" target="_blank">보일링크랩</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224421569560" target="_blank">연정당</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224420648451" target="_blank">신생아돌봄</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224419507702" target="_blank">돈까스소바</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224418456156" target="_blank">황금새우</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224417547542" target="_blank">모윰치발기</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224416770487" target="_blank">뒤집기</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224415767423" target="_blank">무겐</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224414574648" target="_blank">온다욕조</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224413433379" target="_blank">박승철</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224412167973" target="_blank">분만비교</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224411005342" target="_blank">비엔씨</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224410892083" target="_blank">부엌간</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224409972824" target="_blank">유옥</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224409115113" target="_blank">이유식시기</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224407982031" target="_blank">수월경화</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224406866399" target="_blank">슈테른탈러</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224405698920" target="_blank">소아사경</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224404554203" target="_blank">더도게장</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224403436624" target="_blank">백일해</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224402395422" target="_blank">소창수건</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224401587827" target="_blank">신생아손수건</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224400701118" target="_blank">용한우</a></p>
+  </div>
+  <div class="list" id="list-recent" hidden>
+<p style="text-align:center;"><strong>최근 글</strong></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224521175880" target="_blank">벡스코</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224520161046" target="_blank">색칠공부</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224520059461" target="_blank">보아르</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224518683601" target="_blank">아이젠트리</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224517526517" target="_blank">컴포트미</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224517003837" target="_blank">기장시장축제</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224514713814" target="_blank">도쿄장작</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224514432809" target="_blank">따거훠궈</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224513415513" target="_blank">기장시장코스</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224512506428" target="_blank">또순이반찬</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224511540431" target="_blank">산모미역</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224510979607" target="_blank">드림베이비페어</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224510275697" target="_blank">호르몬치치</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224509981244" target="_blank">기장장보기</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224508994507" target="_blank">이유식준비물</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224506027666" target="_blank">엔부사과</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224503999926" target="_blank">해운대양꼬치</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224502189339" target="_blank">올리브오일</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224499316527" target="_blank">앙또미뇽</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224496191852" target="_blank">식기건조대</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224493482231" target="_blank">수유패드</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224491650665" target="_blank">떡뻥</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224489664887" target="_blank">맘스포뮬러</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224488193288" target="_blank">광안목</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224486033318" target="_blank">카놀라유</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224483108427" target="_blank">소일베이커</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224480100528" target="_blank">초기이유식</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224477756451" target="_blank">코뿔소치약</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224475765705" target="_blank">배스파우더</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224472696024" target="_blank">쵸퍼</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224470042253" target="_blank">러베주방세제</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224469272442" target="_blank">오트밀</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224467542139" target="_blank">모윰큐브틀</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224465027822" target="_blank">이유식정리</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224463803780" target="_blank">베이비룸매트</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224462557411" target="_blank">해운마루</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224460878138" target="_blank">먼작귀보틀</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224460169149" target="_blank">광안리타코</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224458649050" target="_blank">얼룩제거</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224457941278" target="_blank">백일사진</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224455793461" target="_blank">나마스테</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224454470082" target="_blank">애착인형</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224453207307" target="_blank">페넬로페</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224452272330" target="_blank">빨대컵</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224451142458" target="_blank">토이클리너</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224450581354" target="_blank">쌈보보쌈</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224449392719" target="_blank">해운대쌀국수</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224448140305" target="_blank">아기칫솔</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224446857937" target="_blank">침받이</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224445329143" target="_blank">배냇머리</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224444637844" target="_blank">이유식체험</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224443854766" target="_blank">흑심</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224442168475" target="_blank">러베로션</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224441393574" target="_blank">엣지카</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224440212689" target="_blank">솔솥</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224438662692" target="_blank">부산쌀</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224437962522" target="_blank">아이백병풍</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224437001050" target="_blank">미솥</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224436199100" target="_blank">누디오</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224435214537" target="_blank">아기구토</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224434126817" target="_blank">나른나시</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224433010149" target="_blank">탑투토워시</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224431833911" target="_blank">붐케어</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224430951845" target="_blank">에듀테이블</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224430125039" target="_blank">열날때</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224429503121" target="_blank">메리윤</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224428204288" target="_blank">투샵</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224426918671" target="_blank">블랭킷</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224425538743" target="_blank">손소독티슈</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224424907030" target="_blank">고불소치약</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224423645348" target="_blank">리프테라2</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224422940080" target="_blank">비쇼쿠</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224422315830" target="_blank">보일링크랩</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224421569560" target="_blank">연정당</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224420648451" target="_blank">신생아돌봄</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224419507702" target="_blank">돈까스소바</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224418456156" target="_blank">황금새우</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224417547542" target="_blank">모윰치발기</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224416770487" target="_blank">뒤집기</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224415767423" target="_blank">무겐</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224414574648" target="_blank">온다욕조</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224413433379" target="_blank">박승철</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224412167973" target="_blank">분만비교</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224411005342" target="_blank">비엔씨</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224410892083" target="_blank">부엌간</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224409972824" target="_blank">유옥</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224409115113" target="_blank">이유식시기</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224407982031" target="_blank">수월경화</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224406866399" target="_blank">슈테른탈러</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224405698920" target="_blank">소아사경</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224404554203" target="_blank">더도게장</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224403436624" target="_blank">백일해</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224402395422" target="_blank">소창수건</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224401587827" target="_blank">신생아손수건</a></p>
+<p style="text-align:center;"><a href="https://blog.naver.com/tjrghk1999/224400701118" target="_blank">용한우</a></p>
+  </div>
+
+  <p class="foot">마산통술 글 맨밑 하이퍼링크 모음 · 2026-12-18 기준 123개</p>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+(function () {
+  "use strict";
+  var listAll = document.getElementById("list-all");
+  var listRecent = document.getElementById("list-recent");
+  var tabAll = document.getElementById("tab-all");
+  var tabRecent = document.getElementById("tab-recent");
+  var toastEl = document.getElementById("toast");
+  var toastTimer = null;
+  var mode = "all";
+
+  function toast(msg, kind) {
+    toastEl.textContent = msg;
+    toastEl.className = "show" + (kind ? " " + kind : "");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.className = ""; }, 3600);
+  }
+
+  function listOf(m) { return m === "recent" ? listRecent : listAll; }
+
+  function showTab(m) {
+    mode = m;
+    var isRecent = m === "recent";
+    listAll.hidden = isRecent;
+    listRecent.hidden = !isRecent;
+    tabAll.classList.toggle("on", !isRecent);
+    tabRecent.classList.toggle("on", isRecent);
+    tabAll.setAttribute("aria-selected", String(!isRecent));
+    tabRecent.setAttribute("aria-selected", String(isRecent));
+  }
+
+  // 깔끔한 HTML: 목록 DOM 자체가 <p style="text-align:center;">...</p> 뿐이므로 그대로 직렬화한다.
+  function cleanHtmlOf(box) {
+    var out = [];
+    for (var i = 0; i < box.children.length; i++) {
+      var el = box.children[i];
+      if (el.tagName === "P") out.push(el.outerHTML);
+    }
+    return out.join("\n");
+  }
+
+  function plainTextOf(box) {
+    var out = [];
+    var ps = box.querySelectorAll("p");
+    for (var i = 0; i < ps.length; i++) {
+      var a = ps[i].querySelector("a");
+      if (a) out.push(a.textContent + " — " + a.getAttribute("href"));
+      else out.push(ps[i].textContent);
+    }
+    return out.join("\n");
+  }
+
+  function summaryOf(m) {
+    var box = listOf(m);
+    var links = box.querySelectorAll("a").length;
+    return m === "recent" ? "최근 글 " + links + "개" : "전체 " + links + "개";
+  }
+
+  function doCopy(m) {
+    showTab(m);
+    var box = listOf(m);
+    var html = cleanHtmlOf(box);
+    var text = plainTextOf(box);
+    var label = summaryOf(m);
+    var doneMsg = "✅ " + label + " 복사 완료! 블로그 앱 수정 화면에서 붙여넣기 하세요";
+
+    if (window.isSecureContext && navigator.clipboard && typeof window.ClipboardItem === "function" && navigator.clipboard.write) {
+      try {
+        var item = new window.ClipboardItem({
+          "text/html": new Blob([html], { type: "text/html" }),
+          "text/plain": new Blob([text], { type: "text/plain" })
+        });
+        navigator.clipboard.write([item]).then(function () {
+          toast(doneMsg, "");
+        }).catch(function () {
+          legacyCopy(box, html, text, label);
+        });
+        return;
+      } catch (e) { /* 아래 레거시 경로로 */ }
+    }
+    legacyCopy(box, html, text, label);
+  }
+
+  // 2순위: 실제 렌더링된 목록을 Range + Selection으로 선택하고 execCommand('copy')
+  // 'copy' 이벤트에서 클립보드에 깔끔한 HTML/텍스트를 직접 넣는다.
+  function legacyCopy(box, html, text, label) {
+    var ok = false;
+    function onCopy(e) {
+      if (e.clipboardData) {
+        e.clipboardData.setData("text/html", html);
+        e.clipboardData.setData("text/plain", text);
+        e.preventDefault();
+      }
+    }
+    try {
+      document.addEventListener("copy", onCopy, true);
+      box.setAttribute("contenteditable", "true");
+      box.setAttribute("inputmode", "none");
+      box.focus({ preventScroll: true });
+      var range = document.createRange();
+      range.selectNodeContents(box);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      ok = document.execCommand("copy");
+    } catch (e) { ok = false; }
+    document.removeEventListener("copy", onCopy, true);
+    box.removeAttribute("contenteditable");
+    box.removeAttribute("inputmode");
+    try { box.blur(); window.getSelection().removeAllRanges(); } catch (e) {}
+    if (ok) {
+      toast("✅ " + label + " 복사 완료! 블로그 앱 수정 화면에서 붙여넣기 하세요", "");
+    } else {
+      selectList(box);
+      toast("⚠️ 자동 복사가 막혔어요. 선택된 본문을 눌러(길게 눌러) “복사”를 눌러 주세요.", "warn");
+    }
+  }
+
+  function selectList(box) {
+    try {
+      var range = document.createRange();
+      range.selectNodeContents(box);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+    } catch (e) {}
+  }
+
+  document.getElementById("btn-all").addEventListener("click", function () { doCopy("all"); });
+  document.getElementById("btn-recent").addEventListener("click", function () { doCopy("recent"); });
+  tabAll.addEventListener("click", function () { showTab("all"); });
+  tabRecent.addEventListener("click", function () { showTab("recent"); });
+  document.getElementById("btn-select").addEventListener("click", function () {
+    var box = listOf(mode);
+    selectList(box);
+    toast("본문 영역을 선택했어요. 선택 부분을 눌러 “복사”를 누르세요.", "");
+  });
+
+  // 사용자가 목록을 직접 길게 눌러 전체를 선택해 네이티브 복사할 때도 깔끔한 HTML로 나가게.
+  document.addEventListener("copy", function (e) {
+    if (!e.clipboardData) return;
+    var sel = window.getSelection && window.getSelection();
+    if (!sel || sel.rangeCount === 0 || sel.isCollapsed) return;
+    var node = sel.anchorNode;
+    var box = node && (node.nodeType === 1 ? node : node.parentNode);
+    box = box && box.closest ? box.closest(".list") : null;
+    if (!box) return;
+    var allText = (box.textContent || "").replace(/\s+/g, "");
+    var selText = (sel.toString() || "").replace(/\s+/g, "");
+    if (!allText || selText.length < allText.length * 0.8) return; // 일부만 선택한 경우는 그대로 둠
+    e.clipboardData.setData("text/html", cleanHtmlOf(box));
+    e.clipboardData.setData("text/plain", plainTextOf(box));
+    e.preventDefault();
+  });
+})();
+</script>
+</body>
+</html>
