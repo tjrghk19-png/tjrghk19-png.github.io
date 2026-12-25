@@ -6027,7 +6027,7 @@ function renderRecipe(){
   }
   if(day === cur){
     if(cur && cur > 45){
-      html += '<p class="note mint" style="margin:10px 0 0">계산기 기본값이에요. 주원이는 <b>중기 · 하루 2끼(오전·저녁)</b>, 한 끼 50~60g부터 시작해 70~120g까지 늘려요. 새 재료는 오전에 3일 간격으로 하나씩 진행 중이에요.</p>';
+      html += '<p class="note mint" style="margin:10px 0 0">계산기 기본값이에요. 주원이는 <b>중기 · 하루 2끼(오전·저녁) + 과일 간식</b>, 한 끼 70g(12/25)에서 시작해 95~100g까지 늘려요(5배죽 · 3mm 다지기). 새 재료는 오전에 3일 간격으로 하나씩 진행 중이에요.</p>';
     } else {
       html += '<p class="note mint" style="margin:10px 0 0">계산기 기본값이에요. 주원이는 <b>초기 2단계 · 하루 1회 50~70g</b>, 새 재료는 3일 간격으로 진행 중이니 이 기준을 우선해요.</p>';
     }
@@ -6056,7 +6056,7 @@ function renderRecipe(){
     html += '<div class="recipe-block"><h4>먹이는 법 · 수유</h4><ul>' + r.feed.map(function(s){ return '<li>' + esc(s) + '</li>'; }).join("") + '</ul></div>';
   }
   var curDay = weaningDay(todayStr());
-  var oneMealTxt = (curDay && curDay > 45) ? "하루 2끼 · 한 끼 50~60g부터" : "한 끼 50~70g";
+  var oneMealTxt = (curDay && curDay > 45) ? "하루 2끼 · 한 끼 70~100g" : "한 끼 50~70g";
   html += '<div class="note">' + esc(menuName(blockFor(todayStr())) || "오늘 메뉴는 홈에서 확인해요") + ' · ' + oneMealTxt + '</div>';
   html += '</div>';
   $("recipeBody").innerHTML = html;
