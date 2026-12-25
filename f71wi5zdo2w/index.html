@@ -6251,18 +6251,26 @@ function foodGroupsStats(){
   return g;
 }
 function statusForIngredient(q){
-  var qn = String(q || "").replace(/\s/g, "").replace(/\(.*?\)/g, "");
+  var qn = String(q || "").replace(/\s/g, "").replace(/[()]/g, "");
   if(!qn) return "미시도";
   var exact = null, part = null;
   data.allergy.forEach(function(a){
     if(a.kind === "제품") return;
-    var an = String(a.name || "").replace(/\s/g, "").replace(/\(.*?\)/g, "");
+    var an = String(a.name || "").replace(/\s/g, "").replace(/[()]/g, "");
     if(!an) return;
     if(an === qn){ if(!exact) exact = a; }
     else if(an.indexOf(qn) === 0 || (qn.length >= 2 && qn.indexOf(an) === 0)){ if(!part) part = a; }
   });
   var hit = exact || part;
-  return hit ? hit.status : "미시도";
+  var st = hit ? hit.status : "미시도";
+  if(st === "미시도"){
+    var ti = testInfoFor(todayStr());
+    if(ti){
+      var tName = String(ti.name).replace(/\s/g, "");
+      if(tName.indexOf(qn) === 0 || (qn.length >= 2 && qn.indexOf(tName) === 0)) st = "테스트중";
+    }
+  }
+  return st;
 }
 function chartSvg(days, vals, todayT){
   var W = 340, H = 190, L = 30, R = 8, T = 20, B = 26;
@@ -6363,6 +6371,7 @@ function renderReport(){
     row.caution.forEach(function(n){ chips.push('<span class="pill red">' + esc(shortParen(n)) + ' · 주의</span>'); });
     if(!chips.length) chips.push('<span class="pill gray">아직 기록 없음</span>');
     html += '<div class="fg-chips">' + chips.slice(0, 10).join("") + (chips.length > 10 ? '<span class="pill gray">+' + (chips.length - 10) + '</span>' : '') + '</div>';
+    if(g === "유지류" && !tried) html += '<p class="sr-hint" style="margin-left:0">카놀라유는 알러지 기록 없이 매 끼 이유식에 넣는 기본 기름이에요(이유식 100g당 5cc 이내).</p>';
     html += '</div>';
   });
   html += '</div>';
@@ -6408,23 +6417,33 @@ function hospitalData(){
     var active = (st === "테스트중" || st === "주의" || st === "이상반응");
     if(inRange || active) tests.push({ name: a.name, status: st, start: a.start || "", end: a.end || "", memo: a.memo || "" });
   });
+  var seenTest = {};
+  tests.forEach(function(t){
+    seenTest[String(t.name).replace(/\s/g, "").replace(/[()]/g, "")] = true;
+  });
   for(var i = 0; i <= 6; i++){
     var d = addDays(today, i);
     var ti = testInfoFor(d);
-    if(ti && ti.day === 1){
-      var flip = ti.name.replace(/\s/g, "");
-      var already = tests.some(function(t){
-        var tn = String(t.name).replace(/\s/g, "").replace(/\(.*?\)/g, "");
-        return tn.indexOf(flip) === 0 || flip.indexOf(tn) === 0;
-      });
-      if(!already) tests.push({ name: ti.name, status: "예정", start: d, end: addDays(d, 2), memo: "오전 테스트 예정" });
-    }
+    if(!ti) continue;
+    var flip = ti.name.replace(/\s/g, "");
+    var already = false;
+    Object.keys(seenTest).forEach(function(tn){ if(tn && (tn.indexOf(flip) === 0 || flip.indexOf(tn) === 0)) already = true; });
+    if(already) continue;
+    var tStart = addDays(d, -(ti.day - 1));
+    tests.push({
+      name: ti.name,
+      status: (i === 0 ? "테스트중" : "예정"),
+      start: tStart,
+      end: addDays(tStart, 2),
+      memo: (i === 0 ? "오늘 " + ti.day + "일차" + (ti.pass ? " · 통과 판정일" : "") : "오전 테스트 예정")
+    });
+    seenTest[flip] = true;
   }
 
   var reactions = [];
   data.logs.forEach(function(l){
     if(l.date < from || l.date > today) return;
-    var adverse = (l.type === "변·반응") || (l.reaction === "sus") || /발진|두드러기|구토|설사|묽은|변비|붉|열|가려|붓|의심/.test(String(l.memo || ""));
+    var adverse = (l.type === "변·반응") || (l.reaction === "sus") || /(발진|두드러기|구토|설사|묽은|변비|가려|붓|부었|발열|고열|혈변|재채기|콧물|의심)(?!\s*(?:이|가)?\s*(?:없|안|않|정상))/.test(String(l.memo || ""));
     if(adverse) reactions.push({ date: l.date, time: l.time || "", type: l.type || "", title: l.title || "", memo: l.memo || "", reaction: l.reaction || "" });
   });
   reactions.sort(function(a, b){ return (b.date + b.time).localeCompare(a.date + a.time); });
