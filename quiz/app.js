@@ -23,7 +23,7 @@
 
   /* ───────── 저장소 ───────── */
   function freshStore() {
-    return { v: 1, wrong: {}, book: {}, stats: { answered: 0, correct: 0, byCat: {} }, history: {} };
+    return { v: 1, wrong: {}, book: {}, seen: {}, stats: { answered: 0, correct: 0, byCat: {} }, history: {} };
   }
   function loadStore() {
     try {
@@ -32,6 +32,7 @@
       var o = JSON.parse(raw);
       if (!o || typeof o !== 'object') return freshStore();
       o.wrong = o.wrong || {}; o.book = o.book || {}; o.history = o.history || {};
+      o.seen = (o.seen && typeof o.seen === 'object') ? o.seen : {};
       o.stats = o.stats || { answered: 0, correct: 0, byCat: {} };
       o.stats.byCat = o.stats.byCat || {};
       return o;
@@ -105,15 +106,28 @@
   function totalCount() { return S.data.lang.length + S.data.sisa.length + S.data.ncs.length; }
 
   /* ───────── 오늘의 퀴즈 ───────── */
-  function buildDaily(dateStr) {
-    var rnd = mulberry32(hashStr('daily|' + dateStr));
+  function buildDaily() {
     var out = [];
+    var reset = false;
     DAILY_PLAN.forEach(function (p) {
       var pool = S.data[p[0]];
       if (!pool.length) return;
-      out = out.concat(sampleN(pool, p[1], rnd));
+      var need = p[1];
+      var unseen = [], seen = [];
+      pool.forEach(function (q) { (S.store.seen[q.id] ? seen : unseen).push(q); });
+      var picked = shuffle(unseen);
+      if (picked.length < need) {
+        // 안 푼 문제가 모자라면 이 분야만 '봄' 표시를 비우고 본 문제로 채운다
+        picked = picked.concat(shuffle(seen).slice(0, need - picked.length));
+        pool.forEach(function (q) { delete S.store.seen[q.id]; });
+        reset = true;
+      } else {
+        picked = picked.slice(0, need);
+      }
+      out = out.concat(picked);
     });
-    return shuffle(out, rnd);
+    if (reset) save();
+    return shuffle(out);
   }
 
   /* ───────── 화면 ───────── */
@@ -400,6 +414,7 @@
     var item = q.qs[q.i];
     var ok = (i === item.a);
     q.picks[q.i] = i;
+    S.store.seen[item.id] = 1;
     S.store.stats.answered++;
     var bc = S.store.stats.byCat[item.cat] = S.store.stats.byCat[item.cat] || { a: 0, c: 0 };
     bc.a++;
@@ -455,13 +470,15 @@
     }
     if (act === 'daily') {
       S.tab = 'home';
-      startQuiz(buildDaily(todayKey()), { title: '오늘의 퀴즈', mode: 'daily' });
+      startQuiz(buildDaily(), { title: '오늘의 퀴즈', mode: 'daily' });
       return;
     }
     if (act === 'cat') {
       var c = el.getAttribute('data-cat');
       var pool = c === 'all' ? allQuestions() : S.data[c];
-      startQuiz(shuffle(pool), { title: c === 'all' ? '전체 랜덤' : CAT[c].name, mode: 'free' });
+      var unseen = [], seen = [];
+      pool.forEach(function (q) { (S.store.seen[q.id] ? seen : unseen).push(q); });
+      startQuiz(shuffle(unseen).concat(shuffle(seen)), { title: c === 'all' ? '전체 랜덤' : CAT[c].name, mode: 'free' });
       return;
     }
     if (act === 'pick') { pick(parseInt(el.getAttribute('data-i'), 10)); return; }
@@ -482,16 +499,18 @@
     if (act === 'again') {
       var again = S.quiz || S.finishedQuiz;
       if (!again) return;
-      var qs = again.qs.slice();
-      if (again.mode === 'daily') qs = shuffle(qs);
-      startQuiz(qs, { title: again.title, mode: again.mode });
+      if (again.mode === 'daily') {
+        startQuiz(buildDaily(), { title: again.title, mode: again.mode });
+      } else {
+        startQuiz(shuffle(again.qs), { title: again.title, mode: again.mode });
+      }
       return;
     }
     if (act === 'wrong-start') {
       var ids = Object.keys(S.store.wrong).sort(function (a, b) {
         return (S.store.wrong[b].t || 0) - (S.store.wrong[a].t || 0);
       }).slice(0, 30);
-      startQuiz(ids.map(function (id) { return S.index[id]; }).filter(Boolean),
+      startQuiz(shuffle(ids.map(function (id) { return S.index[id]; }).filter(Boolean)),
         { title: '오답 다시 풀기', mode: 'wrong' });
       return;
     }
