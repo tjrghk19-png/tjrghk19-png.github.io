@@ -680,7 +680,7 @@ body{background:var(--bg);background-attachment:scroll}
           <li><b>최소 3일 간격</b> — 입 주변 발진·두드러기, 설사·변비, 구토, 보챔·가려움을 관찰. 이상이 없으면 통과.</li>
           <li><b>컨디션·예방접종</b> — 아기가 처져 있거나 열이 나고, 예방접종 직후에는 새 재료를 미뤄요.</li>
         </ul>
-        <p class="small" style="margin-top:8px;color:#6E8C80">이름을 적으면 426종 백과에서 권장 시기와 손질·주의사항을 바로 찾아 드려요.</p>
+        <p class="small" style="margin-top:8px;color:#6E8C80">이름을 적으면 431종 백과에서 권장 시기와 손질·주의사항을 바로 찾아 드려요.</p>
       </div>
       <div class="card">
         <h2 class="card-title">최근 통과 기록</h2>
@@ -723,7 +723,7 @@ body{background:var(--bg);background-attachment:scroll}
         </form>
       </details>
       <details class="card">
-        <summary>📚 식재료 백과 검색 (426종)</summary>
+        <summary>📚 식재료 백과 검색 (431종)</summary>
         <input type="search" id="foodSearch" placeholder="이름으로 검색 (예: 당근, 오트밀)" style="width:100%;padding:11px 12px;border-radius:13px;border:1.5px solid var(--line);background:#FFFDFB;outline:none">
         <div class="food-results" id="foodResults"><p class="muted small" style="padding:10px 0">이름을 입력하면 초기·중기 조리법이 나와요.</p></div>
       </details>
@@ -1034,7 +1034,7 @@ body{background:var(--bg);background-attachment:scroll}
 </div>
 
 <script>
-/* ───────── 식재료 백과 데이터 (공유 백과 426종 · 2026-12-27 동기화) ───────── */
+/* ───────── 식재료 백과 데이터 (공유 백과 431종 · 2026-12-28 동기화) ───────── */
 const foods = [
 // ── 채소·버섯
   { name: "애호박", cat: "채소", when: "초기", cls: "b-early", desc: "만 6개월 초기 · 껍질과 가운데 씨·심지를 도려내고 찜통에 7~8분 쪄서 곱게 으깨요. 수분이 많아 죽이 묽어지니 쌀미음을 되직하게 끓인 뒤 섞고, 첫날은 1작은술부터 3일간 변과 입 주변을 살펴요." },
@@ -1493,7 +1493,13 @@ const foods = [
   { name: "딜", cat: "채소", when: "초기 후반~중기(만 6~8개월)", cls: "b-early", desc: "딜 · 부드러운 생잎(연한 줄기 포함, 질긴 줄기 제거)을 아주 곱게 다지거나 건조 딜·딜 가루를 익힌 채소·고기 이유식에 소량 섞어요. 딜 에센셜 오일은 영유아 안전성 근거가 부족해 금지예요. 미나리과(당근·셀러리·펜넬 등) 교차반응·접촉성 발진·광피부염에 주의하고, 닿은 손과 입 주변을 씻겨 주세요. 첫날은 오전 소량부터 2~3일 살펴요." },
   { name: "로즈마리", cat: "채소", when: "초기 후반~중기(만 6~8개월)", cls: "b-early", desc: "로즈마리 · 딱딱한 줄기는 빼고 생잎을 아주 곱게 다져 조리한 이유식에 향을 더하는 소량만 넣어요(우린 큰 가지는 먹이기 전 반드시 제거). 로즈마리 에센셜 오일·추출물·차·농축 가루는 심각한 부작용 보고가 있어 영아 금지예요. 꿀풀과(민트·오레가노·바질·타임 등)에 민감한 아기는 소량만 주고 살펴보세요." },
   { name: "오레가노", cat: "채소", when: "초기 후반~중기(만 6~8개월)", cls: "b-early", desc: "오레가노 · 부드러운 생잎을 아주 곱게 다지거나 건조 오레가노를 으깬 채소·고기 죽에 소량 섞어요(혼합 허브 제품은 참깨 등 알레르기 성분 라벨을 확인). 오레가노 에센셜 오일은 영아 금지예요. 꿀풀과(민트·바질·로즈마리·타임 등)에 민감한 아기는 첫날 오전 소량만 주고 살펴보세요." },
-  { name: "강황(터메릭)", cat: "채소", when: "초기 후반~중기(만 6~8개월)", cls: "b-early", desc: "강황(터메릭) · 간 생강황이나 강황 가루를 한 꼬집~두 꼬집 정도 채소·죽·렌틸 퓌레·요거트에 섞어 조리해요(생강황 덩어리는 질식 위험으로 금지, 강황 보충제는 영아 안전성 자료가 부족해요). 피부 접촉 발진이 드물게 있어 조리할 때 장갑을 끼고 아기 입 주변을 닦아 주세요." }
+  { name: "강황(터메릭)", cat: "채소", when: "초기 후반~중기(만 6~8개월)", cls: "b-early", desc: "강황(터메릭) · 간 생강황이나 강황 가루를 한 꼬집~두 꼬집 정도 채소·죽·렌틸 퓌레·요거트에 섞어 조리해요(생강황 덩어리는 질식 위험으로 금지, 강황 보충제는 영아 안전성 자료가 부족해요). 피부 접촉 발진이 드물게 있어 조리할 때 장갑을 끼고 아기 입 주변을 닦아 주세요." },
+  // ── 추가 5종 (2026-12-28)
+  { name: "타임", cat: "채소", when: "초기 후반~중기(만 6~8개월)", cls: "b-early", desc: "타임 · 잎만 떼어 곱게 다지거나 조리 초반에 넣어 부드럽게 익힌 뒤 질긴 줄기는 제거해요. 소량(한 꼬집)부터 시작해 이유식·채소죽 향을 내는 용도로 써요. 소금·설탕이 섞인 시판 허브 믹스, 에센셜오일·추출물 보충제는 금지예요. 알레르기는 드물지만 첫 시도는 오전 소량 관찰해요." },
+  { name: "고수(코리앤더)", cat: "채소", when: "초기 후반~중기(만 6~8개월)", cls: "b-early", desc: "고수(코리앤더) · 부드러운 잎만 잘게 다져 익힌 죽·퓨레·콩 요리에 아주 소량 섞어요. 미나리과 식물로 셀러리·파슬리·딜·꽃가루 알레르기가 있으면 교차반응이 가능하니 첫 시도는 오전 소량 관찰해요. 질긴 줄기·통잎(입천장 부착·질식 주의)·시판 가염 믹스·보충제는 금지예요." },
+  { name: "민트(박하)", cat: "채소", when: "초기 후반~중기(만 6~8개월)", cls: "b-early", desc: "민트(박하) · 생잎은 잘게 다지고 억센 줄기는 제거해 과일 퓨레·요거트·감자 등에 한 꼬집 소량만 섞어요. 통잎은 입천장·목에 붙어 헛구역질을 유발할 수 있어 금지예요. 에센셜오일·멘톨 캔디·페퍼민트 보충제·가당 시럽은 절대 금지예요. 꿀풀과 알레르기는 매우 드물지만 소량 관찰해요." },
+  { name: "세이지", cat: "채소", when: "초기 후반~중기(만 6~8개월)", cls: "b-early", desc: "세이지 · 잎만 곱게 다지거나 말린 가루를 조리 초반에 한 꼬집 소량 넣어 푹 익혀요(생잎 통째·딱딱한 줄기 금지). 이유식 향신 용도로 소량만 쓰고 고농축 추출물·에센셜오일·허브차·가염 믹스는 금지예요(과다 섭취 시 투존 성분 주의). 알레르기는 드물지만 첫 시도는 오전 소량 관찰해요." },
+  { name: "마조람", cat: "채소", when: "초기 후반~중기(만 6~8개월)", cls: "b-early", desc: "마조람 · 오레가노보다 순한 꿀풀과 허브로 억센 줄기를 제거하고 잎만 곱게 다져요(말린 마조람은 손으로 곱게 부숴 조리 초반에 넣어요). 채소죽·감자·콩 요리에 아주 소량 첨가해요. 시판 가염 허브 믹스·에센셜오일·추출물 보충제는 금지예요. 첫 시도는 오전 소량 관찰해요." }
 ];
 
 /* ══════════════════════════════════════════════════════════════
@@ -2141,7 +2147,7 @@ var SEED_ITEMS = [
 
 /* 이미 쓰던 기기의 냉장고에도 실제 수량·소비기한을 한 번만 채워 넣는다.
    사용자가 직접 적어 둔 값은 덮어쓰지 않고, 비어 있는 칸만 채운다. */
-var DATA_VERSION = 8;
+var DATA_VERSION = 9;
 var SEED_FIX_V2 = [
   { name: "시금치", qty: 2, unit: "단", made: "2026-11-26", exp: "2026-11-30" },
   { name: "단호박", qty: 1, unit: "개", made: "2026-11-26", exp: "2026-12-01" },
@@ -2196,6 +2202,15 @@ var SEED_FIX_V8_ALLERGY = [
   { name: "로즈마리", status: "미시도", memo: "" },
   { name: "오레가노", status: "미시도", memo: "" },
   { name: "강황(터메릭)", status: "미시도", memo: "" }
+];
+/* v9: 12/28 식재료 백과 431종 동기화 — 새로 추가된 5종을 알러지 목록에 미시도로 한 번만 채워 넣는다.
+   사용자가 이미 적어 둔 이름은 건드리지 않는다. */
+var SEED_FIX_V9_ALLERGY = [
+  { name: "타임", status: "미시도", memo: "" },
+  { name: "고수(코리앤더)", status: "미시도", memo: "" },
+  { name: "민트(박하)", status: "미시도", memo: "" },
+  { name: "세이지", status: "미시도", memo: "" },
+  { name: "마조람", status: "미시도", memo: "" }
 ];
 function applySeedFix(d){
   if(!d) return;
@@ -2271,6 +2286,18 @@ function applySeedFix(d){
   if(ver < 8){
     if(!Array.isArray(d.allergy)) d.allergy = [];
     SEED_FIX_V8_ALLERGY.forEach(function(spec){
+      var hit = null, i;
+      for(i = 0; i < d.allergy.length; i++){
+        if(String(d.allergy[i].name || "") === spec.name){ hit = d.allergy[i]; break; }
+      }
+      if(!hit){
+        d.allergy.push({ id: uid(), name: spec.name, kind: "식재료", brand: "", start: spec.start || "", end: spec.end || "", status: spec.status, memo: spec.memo || "" });
+      }
+    });
+  }
+  if(ver < 9){
+    if(!Array.isArray(d.allergy)) d.allergy = [];
+    SEED_FIX_V9_ALLERGY.forEach(function(spec){
       var hit = null, i;
       for(i = 0; i < d.allergy.length; i++){
         if(String(d.allergy[i].name || "") === spec.name){ hit = d.allergy[i]; break; }
@@ -7195,7 +7222,7 @@ function delAllergy(id){
   renderHome();
   toast("삭제했어요");
 }
-/* ── 새 재료 안내: 426종 백과 연동 + 금지·주의 경고 ── */
+/* ── 새 재료 안내: 431종 백과 연동 + 금지·주의 경고 ── */
 var FOOD_ALIAS = { "계란": "달걀", "달걀": "달걀", "우유": "생우유", "북어": "황태", "국간장": "간장", "천일염": "소금", "요플레": "요구르트" };
 var FOOD_WARN = [
   { kw: ["꿀"], level: "danger", text: "만 12개월 미만 절대 금지 — 영아 보툴리누스증 위험. 꿀이 든 과자·음료도 안 돼요." },
