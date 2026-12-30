@@ -1,4 +1,4 @@
-const CACHE = 'jq-v9';
+const CACHE = 'jq-v10';
 const ASSETS = ['./', './index.html', './style.css', './app.js?v=20261226a', './manifest.webmanifest',
   './icon.svg', './icon-180.png', './icon-192.png', './icon-512.png',
   './data/lang.json', './data/sisa.json', './data/ncs.json'];
