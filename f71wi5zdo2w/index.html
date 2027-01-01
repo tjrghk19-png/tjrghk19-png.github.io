@@ -680,7 +680,7 @@ body{background:var(--bg);background-attachment:scroll}
           <li><b>최소 3일 간격</b> — 입 주변 발진·두드러기, 설사·변비, 구토, 보챔·가려움을 관찰. 이상이 없으면 통과.</li>
           <li><b>컨디션·예방접종</b> — 아기가 처져 있거나 열이 나고, 예방접종 직후에는 새 재료를 미뤄요.</li>
         </ul>
-        <p class="small" style="margin-top:8px;color:#6E8C80">이름을 적으면 451종 백과에서 권장 시기와 손질·주의사항을 바로 찾아 드려요.</p>
+        <p class="small" style="margin-top:8px;color:#6E8C80">이름을 적으면 456종 백과에서 권장 시기와 손질·주의사항을 바로 찾아 드려요.</p>
       </div>
       <div class="card">
         <h2 class="card-title">최근 통과 기록</h2>
@@ -723,7 +723,7 @@ body{background:var(--bg);background-attachment:scroll}
         </form>
       </details>
       <details class="card">
-        <summary>📚 식재료 백과 검색 (451종)</summary>
+        <summary>📚 식재료 백과 검색 (456종)</summary>
         <input type="search" id="foodSearch" placeholder="이름으로 검색 (예: 당근, 오트밀)" style="width:100%;padding:11px 12px;border-radius:13px;border:1.5px solid var(--line);background:#FFFDFB;outline:none">
         <div class="food-results" id="foodResults"><p class="muted small" style="padding:10px 0">이름을 입력하면 초기·중기 조리법이 나와요.</p></div>
       </details>
@@ -1040,7 +1040,7 @@ body{background:var(--bg);background-attachment:scroll}
 </div>
 
 <script>
-/* ───────── 식재료 백과 데이터 (공유 백과 451종 · 2026-12-31 동기화) ───────── */
+/* ───────── 식재료 백과 데이터 (공유 백과 456종 · 2027-01-01 동기화) ───────── */
 const foods = [
 // ── 채소·버섯
   { name: "애호박", cat: "채소", when: "초기", cls: "b-early", desc: "만 6개월 초기 · 껍질과 가운데 씨·심지를 도려내고 찜통에 7~8분 쪄서 곱게 으깨요. 수분이 많아 죽이 묽어지니 쌀미음을 되직하게 끓인 뒤 섞고, 첫날은 1작은술부터 3일간 변과 입 주변을 살펴요." },
@@ -1529,7 +1529,13 @@ const foods = [
   { name: "올스파이스", cat: "채소", when: "초기 후반~중기(만 6~8개월)", cls: "b-early", desc: "올스파이스 · 계피·정향·육두구를 섞은 듯한 향신료예요. 생후 6개월부터 곱게 간 가루를 한 꼬집만 죽·으깬 채소·요거트에 뿌려요. 통 열매는 작고 단단해 질식 위험이 있으니 육수를 낼 때도 제공 전 반드시 건져내고, 에센셜오일은 돌 전 금지예요. 혼합 향신료 제품은 견과류·참깨 등 알레르기 성분 라벨을 꼭 확인하세요." },
   { name: "팔각(스타아니스)", cat: "채소", when: "초기 후반~중기(만 6~8개월)", cls: "b-early", desc: "팔각(스타아니스) · 식용 중국산 팔각(Illicium verum)만 믿을 수 있는 식료품점에서 사서 육수·조림에 향을 내요. 통째로는 단단하고 목에 걸리기 쉬워 제공 전 반드시 건져내고, 가루는 한 꼬집만 써요. 팔각 차(티)는 독성 있는 일본 팔각이 섞일 위험이 보고돼 돌 전 금지이고, 에센셜오일도 피하세요." },
   { name: "정향(클로브)", cat: "채소", when: "초기 후반~중기(만 6~8개월)", cls: "b-early", desc: "정향(클로브) · 생후 6개월부터 곱게 간 가루를 한 꼬집만 죽·으깬 단호박·요거트에 뿌려요. 향이 강해 많이 넣으면 다른 재료 맛을 덮어요. 통 정향은 작고 단단해 질식 위험이 있으니 요리에 썼다면 제공 전 반드시 건져내고, 정향오일은 아기에게 절대 주지 마세요. 혼합 향신료는 알레르기 성분 라벨을 확인하세요." },
-  { name: "사프란", cat: "채소", when: "초기 후반~중기(만 6~8개월)", cls: "b-early", desc: "사프란 · 생후 6개월부터 실 1~2가닥을 따뜻한 물에 불려 색과 향을 낸 뒤 으깬 고구마·죽·요거트·렌틸에 섞어요. 맛이 강해 아주 적은 양이면 충분하고, 가루도 한 꼬집만 써요. 알레르기는 드물지만 입 주변 접촉 발진이 생길 수 있어 첫날 소량 오전에 관찰하고, 사프란 보충제는 돌 전 금지예요." }
+  { name: "사프란", cat: "채소", when: "초기 후반~중기(만 6~8개월)", cls: "b-early", desc: "사프란 · 생후 6개월부터 실 1~2가닥을 따뜻한 물에 불려 색과 향을 낸 뒤 으깬 고구마·죽·요거트·렌틸에 섞어요. 맛이 강해 아주 적은 양이면 충분하고, 가루도 한 꼬집만 써요. 알레르기는 드물지만 입 주변 접촉 발진이 생길 수 있어 첫날 소량 오전에 관찰하고, 사프란 보충제는 돌 전 금지예요." },
+  // ── 추가 5종 (2027-01-01)
+  { name: "회향씨(펜넬시드)", cat: "채소", when: "초기 후반~중기(만 6~8개월)", cls: "b-early", desc: "Solid Starts 기준 만 6개월부터 조리에 소량 활용 가능한 향신료예요. 곱게 간 가루를 찐 채소·닭고기·렌틸콩·요거트 등에 한 꼬집 섞거나, 국물·스튜에 넣고 충분히 익혀 먹여요. 마른 통씨앗을 그대로 주면 질식 위험이 있어 피하고, 에센셜오일은 영아 안전성 근거가 부족해 쓰지 마세요." },
+  { name: "고수씨(코리앤더시드)", cat: "채소", when: "초기 후반~중기(만 6~8개월)", cls: "b-early", desc: "Solid Starts 기준 만 6개월부터 조리에 소량 쓸 수 있는 고수의 씨앗이에요. 곱게 간 가루 한 꼬집을 퓌레·으깬 채소·고기에 섞거나, 통씨앗은 죽·국물 우려낼 때만 넣고 제공 전 건져내요. 당근·셀러리·커민·딜 등 산형과(미나리과) 민감 아기는 교차 반응 여부를 처음에 소량 관찰하세요." },
+  { name: "아니스(아니스시드)", cat: "채소", when: "초기 후반~중기(만 6~8개월)", cls: "b-early", desc: "Solid Starts 기준 만 6개월부터 조리에 소량 활용 가능한 감초향 향신료예요(식용 팔각과 다른 식물). 곱게 간 가루를 익힌 고구마·요거트·죽에 한 꼬집 섞거나 국물·스튜에 넣어 익혀요. 산형과·자작나무/쑥 꽃가루 민감 아기는 교차 반응을 소량 관찰하고, 혼합 향신료는 알레르겐 라벨을 확인하세요." },
+  { name: "수막", cat: "채소", when: "초기 후반~중기(만 6~8개월)", cls: "b-early", desc: "Solid Starts 기준 만 6개월부터 곱게 간 가루를 소량 쓸 수 있는 새콤한 레몬향 향신료예요. 닭고기·후무스·스튜·요거트 소스 등에 아주 소량만 섞어 맛을 내요. 캐슈넛·피스타치오와 같은 과(옻나무과)라 해당 견과류 알레르기가 있으면 주의하고, 입 주변 접촉성 발진·자극을 관찰하세요. 가루를 들이마시지 않게 음식에 잘 섞어 주세요." },
+  { name: "파프리카 가루(스위트)", cat: "채소", when: "초기 후반~중기(만 6~8개월)", cls: "b-early", desc: "Solid Starts 기준 만 6개월부터 맵지 않은 스위트 파프리카 가루를 소량 쓸 수 있어요. 찐 채소·죽·고기 등에 아주 살짝 섞어 색과 향을 더하고, 매운 품종은 기침이나 입 주변 자극을 줄 수 있어 피하세요. 가루를 들이마시지 않게 섞어 주고, 입 주변 접촉성 발진이 걱정되면 식전 보습제를 얇게 발라 주세요." }
 ];
 
 /* ══════════════════════════════════════════════════════════════
@@ -2190,7 +2196,7 @@ var SEED_ITEMS = [
 
 /* 이미 쓰던 기기의 냉장고에도 실제 수량·소비기한을 한 번만 채워 넣는다.
    사용자가 직접 적어 둔 값은 덮어쓰지 않고, 비어 있는 칸만 채운다. */
-var DATA_VERSION = 13;
+var DATA_VERSION = 14;
 var SEED_FIX_V2 = [
   { name: "시금치", qty: 2, unit: "단", made: "2026-11-26", exp: "2026-11-30" },
   { name: "단호박", qty: 1, unit: "개", made: "2026-11-26", exp: "2026-12-01" },
@@ -2306,6 +2312,15 @@ var SEED_FIX_V13_ALLERGY = [
   { name: "팔각(스타아니스)", status: "미시도", memo: "" },
   { name: "정향(클로브)", status: "미시도", memo: "" },
   { name: "사프란", status: "미시도", memo: "" }
+];
+/* v14: 1/1 오전 식재료 백과 456종 동기화 — 새로 추가된 5종을 알러지 목록에 미시도로 한 번만 채워 넣는다.
+   사용자가 이미 적어 둔 이름은 건드리지 않는다. */
+var SEED_FIX_V14_ALLERGY = [
+  { name: "회향씨(펜넬시드)", status: "미시도", memo: "" },
+  { name: "고수씨(코리앤더시드)", status: "미시도", memo: "" },
+  { name: "아니스(아니스시드)", status: "미시도", memo: "" },
+  { name: "수막", status: "미시도", memo: "" },
+  { name: "파프리카 가루(스위트)", status: "미시도", memo: "" }
 ];
 function applySeedFix(d){
   if(!d) return;
@@ -2451,6 +2466,18 @@ function applySeedFix(d){
   if(ver < 13){
     if(!Array.isArray(d.allergy)) d.allergy = [];
     SEED_FIX_V13_ALLERGY.forEach(function(spec){
+      var hit = null, i;
+      for(i = 0; i < d.allergy.length; i++){
+        if(String(d.allergy[i].name || "") === spec.name){ hit = d.allergy[i]; break; }
+      }
+      if(!hit){
+        d.allergy.push({ id: uid(), name: spec.name, kind: "식재료", brand: "", start: spec.start || "", end: spec.end || "", status: spec.status, memo: spec.memo || "" });
+      }
+    });
+  }
+  if(ver < 14){
+    if(!Array.isArray(d.allergy)) d.allergy = [];
+    SEED_FIX_V14_ALLERGY.forEach(function(spec){
       var hit = null, i;
       for(i = 0; i < d.allergy.length; i++){
         if(String(d.allergy[i].name || "") === spec.name){ hit = d.allergy[i]; break; }
@@ -9961,7 +9988,7 @@ function delAllergy(id){
   renderHome();
   toast("삭제했어요");
 }
-/* ── 새 재료 안내: 451종 백과 연동 + 금지·주의 경고 ── */
+/* ── 새 재료 안내: 456종 백과 연동 + 금지·주의 경고 ── */
 var FOOD_ALIAS = { "계란": "달걀", "달걀": "달걀", "우유": "생우유", "북어": "황태", "국간장": "간장", "천일염": "소금", "요플레": "요구르트" };
 var FOOD_WARN = [
   { kw: ["꿀"], level: "danger", text: "만 12개월 미만 절대 금지 — 영아 보툴리누스증 위험. 꿀이 든 과자·음료도 안 돼요." },
